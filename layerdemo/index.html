@@ -255,6 +255,19 @@ html{scroll-behavior:smooth}
 .lp-lab{font:600 12.5px 'Schibsted Grotesk',Arial,sans-serif;fill:#b84700}
 .glance-mobile{display:none}
 @media (max-width:900px){.loop-fig{display:none}.glance-mobile{display:block}}
+
+/* ---------- how the gap is closed ---------- */
+.model3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.model3 .nd{margin-right:0}
+.nd.c-or{border-top:6px solid var(--or)} .c-or .t{color:var(--sim-t)}
+.gapbox{max-width:440px;width:100%;margin:0 auto;text-align:center;background:var(--or-soft);border:2px dashed var(--or);padding:12px 16px 14px}
+.gapbox .t{display:block;font-size:12.5px;font-weight:700;color:var(--sim-t);margin-bottom:4px}
+.gapbox b{display:block;font-size:17px;line-height:1.2;margin-bottom:3px}
+.gapbox span{display:block;font-size:13.5px;color:#34342f}
+.modelbox{max-width:620px;width:100%;margin:0 auto;text-align:center;padding:16px 18px 18px}
+.modelbox .t{color:var(--or)}
+.modelbox b{font-size:20px}
+@media (max-width:900px){.model3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -485,6 +498,20 @@ html{scroll-behavior:smooth}
       <div class="out-cards two">
         <div><h3>The chemistry provides the rules</h3><p>pH decides how every compound behaves at each of the four gates. That is physical chemistry, so it holds for every patient and does not depend on data. It defines what a working gut looks like.</p></div>
         <div><h3>Patient data shows what matters</h3><p>Within those rules, many combinations are possible. Every patient&rsquo;s history shows which ones actually move the gut toward working. It feeds back into the four-gate model and is checked against it all the time, so each intervention sharpens it.</p></div>
+      </div>
+
+      <div class="outs" id="gap">
+        <h3>How the gap is closed through our real world results</h3>
+        <div class="model3">
+          <div class="nd c-rf"><span class="t">1 &middot; The chemistry</span><b>Gastro-tract chemistry</b><span>Built stop by stop, from first principles</span></div>
+          <div class="nd c-drf"><span class="t">2 &middot; Academic values</span><b>Realistic probe values</b><span>Decades of published academic data</span></div>
+          <div class="nd c-or"><span class="t">3 &middot; The real world</span><b>Prescription + feedback</b><span>3.5+ years, our team, B2C patients</span></div>
+        </div>
+        <div class="drop" aria-hidden="true">&#8964;</div>
+        <div class="gapbox"><span class="t">The gap we closed</span><b>Where the real gut differs</b><span>from chemistry and academic values</span></div>
+        <div class="drop" aria-hidden="true">&#8964;</div>
+        <div class="nd doc modelbox"><span class="t">The Orcasho model</span><b>Tuned to how the real gut behaves</b><span>and re-tuned with every patient and every cycle</span></div>
+        <p class="fine">Chemistry and published academic values are the starting point. Our own real-world data showed where the real gut departs from both, and we built that understanding into the model.</p>
       </div>
     </div>
   </div>
