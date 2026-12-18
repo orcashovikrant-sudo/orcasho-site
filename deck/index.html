@@ -1,2502 +1,399 @@
 <!DOCTYPE html>
-<!-- saved from url=(0026)https://orcasho.com/pitch/ -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orcasho</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link rel="icon" type="image/png" href="https://orcasho.com/favicon.png?v=2"> 
-<link href="./Orcasho_files/css2" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gap</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=2"> 
+<meta name="claude:search" content="A visual white paper in the style of a technical manifesto. It maps the past (one-drug, one-capsule and one-stool-sample gastrotract models), the present (a local 20-day feedback loop for supplement prescriptions, two patients in depth) and the future (a real-world AI layer general models cannot absorb). Mostly figures: charts, comparison grid, flow diagrams. Also known as a position paper.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* ─── TOKENS ─── */
-:root{
-  --ink:    #10141A;
-  --ink2:   #171C24;
-  --ink3:   #1F2530;
-  --paper:  #F2E9D8;
-  --muted:  #8B93A0;
-  --dim:    #3A424F;
-  --line:   rgba(242,233,216,.08);
-  --line2:  rgba(242,233,216,.16);
-  --blue:   #D9A441;
-  --blue2:  #F0CD82;
-  --clay:   #3F8F82;
-  --clay2:  #7FC2B6;
-  --moss:   #B65C4B;
-  --lime:   #E2C14A;
-  --df: "DM Serif Display", serif;
-  --sf: "Inter", sans-serif;
-  --mn: "JetBrains Mono", monospace;
-}
+:root{--bg:#fff;--ink:#141414;--mut:#6a6a64;--tab:#f4f4ee;--rule:#cfcfc6;--food:#b9700f;--rx:#1f4fb0;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--ink:#e9e7df;--mut:#9b9a92;--tab:#1f2326;--rule:#34393d;--food:#eba43c;--rx:#7fa8ff}}
+:root[data-theme="dark"]{--bg:#15171a;--ink:#e9e7df;--mut:#9b9a92;--tab:#1f2326;--rule:#34393d;--food:#eba43c;--rx:#7fa8ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.08rem/1.6 "TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua","EB Garamond",Georgia,serif}
+.run{font-variant:small-caps;letter-spacing:.14em;font-size:.82rem;color:var(--mut);text-align:right;padding:14px 22px;border-bottom:1px solid var(--rule)}
+article{max-width:35em;margin:0 auto;padding:0 20px 80px}
+.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font:400 2.3rem/1.2 inherit;letter-spacing:.32em;margin:.7em 0 .2em;font-variant:small-caps}
+.cover .st{font-size:1.5rem;margin:0 0 2.5rem}
+p{margin:0 0 .9em;hyphens:auto}
+h2{font:italic 400 1.75rem/1.25 inherit;margin:3.2em 0 .8em}
+.lead{font-weight:600}
+.ep{margin:1.6em 0 1.8em 2.4em;font-size:.95rem}
+.ep div{border-top:1px solid var(--ink);padding-top:.4em;text-align:right;font-variant:small-caps;letter-spacing:.05em}
+.mn{float:right;clear:right;width:12.5em;margin-right:-14.8em;font-size:.78rem;line-height:1.4;color:var(--mut)}
+.tab{background:var(--tab);padding:1.3em 1.1em 1.1em;margin:1.6em 0 .4em;display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:1.1em;text-align:center;break-inside:avoid}
+.tab h4{grid-column:1/-1;margin:0;text-align:left;font:600 .95rem/1.2 inherit}
+.tab b{display:block;font-weight:400;font-size:2rem;line-height:1.1}
+.tab span{display:block;font-size:.82rem;color:var(--mut);line-height:1.3;margin-top:.3em}
+.fig{background:var(--tab);padding:1em 1em .6em;margin:1.6em 0 .4em;break-inside:avoid}
+.fig h4{margin:0 0 .3em;font:600 .95rem/1.2 inherit}
+.fig .k{font-size:.8rem;color:var(--mut);margin:0 0 .4em}
+.fig .k i{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:-1px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.6em}
+.pair h5{margin:.2em 0 0;font:600 .85rem/1.2 inherit}
+svg{width:100%;height:auto;display:block}
+.cap{font-size:.78rem;line-height:1.4;color:var(--mut);margin:0 0 1.6em}
+.toc{margin:1.4em 0 2em;padding-left:0;list-style:none;font-style:italic}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8rem;line-height:1.35;margin:1.2em 0 .4em;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+th{border-bottom:1px solid var(--ink)}
+th,td{padding:.35em .5em;text-align:left;vertical-align:top}
+.mix td{text-align:center;font-size:.82rem}
+.mix td:first-child,.mix th:first-child{text-align:left;font-weight:600}
+.mix .t{background:var(--tab);color:var(--mut)}
+.mix .o1{background:color-mix(in srgb,var(--food) 22%,transparent)}
+.mix .o2{background:color-mix(in srgb,var(--rx) 22%,transparent)}
+.mix .o3{background:color-mix(in srgb,var(--food) 40%,transparent)}
+.bar{display:flex;height:34px;margin:.6em 0 .3em;font-size:.78rem;line-height:34px;color:#fff}
+.bar b{display:block;background:var(--rx);padding:0 8px;white-space:nowrap;font-weight:400;overflow:hidden;min-width:2.5em}
+.bar s{display:flex;flex:1;gap:3px;padding:0 3px;align-items:center;background:var(--tab)}
+.bar s u{flex:1;height:22px;background:var(--food);text-decoration:none}
+.fine{font-variant:small-caps;letter-spacing:.08em;font-size:.85rem;color:var(--mut)}
+@media (max-width:62em){.mn{float:none;width:auto;margin:0 0 1em;padding-left:.8em;border-left:2px solid var(--rule)}}
+@media print{html,body{display:none!important;visibility:hidden!important}}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.nop article,body.nop .run{visibility:hidden}
 
-/* ─── RESET ─── */
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;overflow-x:hidden;}
-body{
-  overflow-x:hidden;
-  background:var(--ink);
-  color:var(--paper);
-  font-family:var(--sf);
-  font-size:17px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-::selection{background:var(--blue);color:var(--ink);}
-
-/* ─── LAYOUT ─── */
-.wrap{
-  max-width:1080px;
-  margin:0 auto;
-  padding:0 clamp(24px,6vw,100px);
-}
-.wrap-narrow{
-  max-width:720px;
-  margin:0 auto;
-  padding:0 clamp(24px,6vw,100px);
-}
-
-/* ─── SECTIONS ─── */
-section{
-  padding:clamp(80px,10vw,160px) 0;
-  border-bottom:1px solid var(--line);
-  position:relative;
-}
-section:last-of-type{border-bottom:none;}
-
-/* ─── COVER ─── */
-.cover{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding-bottom:clamp(60px,8vw,120px);
-  position:relative;
-  overflow:hidden;
-}
-.cover-grid{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size:72px 72px;
-  opacity:.45;
-}
-.cover-glow{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 55% 60% at 30% 70%, rgba(217,164,65,.12), transparent 65%),
-    radial-gradient(ellipse 40% 45% at 75% 25%, rgba(63,143,130,.08), transparent 60%);
-}
-.cover-eyebrow{
-  font-family:var(--mn);font-size:.72rem;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--clay);margin-bottom:28px;
-}
-.cover-headline{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(3.2rem,8vw,7.5rem);line-height:1.04;
-  letter-spacing:-.01em;
-}
-.cover-headline em{font-style:normal;color:var(--blue2);}
-.cover-sub{
-  margin-top:32px;
-  font-family:var(--sf);font-weight:300;font-size:clamp(1.05rem,1.8vw,1.35rem);
-  color:var(--muted);max-width:48ch;line-height:1.6;
-}
-.cover-sub b{color:var(--paper);font-weight:400;}
-.cover-foot{
-  margin-top:64px;display:flex;gap:36px;align-items:center;flex-wrap:wrap;
-  font-family:var(--mn);font-size:.75rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);
-}
-.cover-foot span{color:var(--muted);}
-.cover-foot .dot{width:3px;height:3px;border-radius:50%;background:var(--dim);}
-
-/* ─── SECTION MARKERS ─── */
-.sec-label{
-  font-family:var(--mn);font-size:.7rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--clay);
-  display:flex;align-items:center;gap:16px;margin-bottom:40px;
-}
-.sec-label::after{content:'';flex:1;height:1px;background:var(--line2);max-width:120px;}
-
-/* ─── HEADINGS ─── */
-h2.serif{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.1;
-}
-h2.serif em{font-style:normal;color:var(--blue2);}
-h2.serif b{font-style:normal;color:var(--clay2);}
-h3.serif{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;
-}
-p.lead{
-  font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);
-  max-width:58ch;line-height:1.75;margin-top:24px;
-}
-p.lead b{color:var(--paper);font-weight:400;}
-p.body{color:var(--muted);max-width:60ch;line-height:1.75;margin-top:16px;}
-
-/* ─── THE REFRAME  cover-width statement ─── */
-.reframe{
-  padding:clamp(60px,8vw,120px) 0;
-  text-align:center;
-  border-bottom:1px solid var(--line);
-  position:relative;
-}
-.reframe-inner{max-width:900px;margin:0 auto;padding:0 clamp(24px,6vw,100px);}
-.reframe-q{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(1.7rem,4vw,3.2rem);line-height:1.3;color:var(--muted);
-}
-.reframe-a{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(2rem,4.8vw,4rem);line-height:1.2;
-  color:var(--paper);margin-top:32px;
-}
-.reframe-a em{font-style:normal;color:var(--blue2);}
-.reframe-rule{width:1px;height:56px;background:var(--line2);margin:40px auto;}
-
-/* ─── CONTROL VARIABLE DIAGRAM ─── */
-.cv-diagram{
-  margin:64px 0 0;
-  position:relative;
-}
-.cv-row{
-  display:grid;grid-template-columns:1fr auto 1fr;
-  align-items:center;gap:0;
-}
-.cv-box{
-  border:1px solid var(--line2);border-radius:3px;
-  padding:28px 32px;
-  background:var(--ink2);
-  position:relative;
-  opacity:0;transform:translateY(16px);
-  transition:opacity .7s ease,transform .7s ease;
-}
-.cv-box.vis{opacity:1;transform:none;}
-.cv-box-tag{
-  font-family:var(--mn);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:10px;
-}
-.cv-box h4{
-  font-family:var(--df);font-style:italic;font-size:1.4rem;color:var(--paper);
-}
-.cv-box p{font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.6;}
-.cv-box.center{
-  border-color:var(--blue);background:rgba(217,164,65,.07);
-  text-align:center;
-}
-.cv-box.center h4{color:var(--blue2);font-size:1.7rem;}
-.cv-arrow{
-  display:flex;flex-direction:column;align-items:center;gap:0;
-  padding:0 clamp(16px,3vw,48px);
-  font-family:var(--mn);font-size:.65rem;color:var(--muted);
-  text-align:center;
-}
-.cv-arrow svg{width:clamp(32px,5vw,64px);color:var(--line2);}
-.cv-items{
-  display:flex;flex-direction:column;gap:12px;margin-top:12px;
-}
-.cv-item{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.85rem;color:var(--muted);
-}
-.cv-item::before{
-  content:'→';color:var(--blue);flex-shrink:0;font-family:var(--mn);
-}
-.cv-center-note{
-  font-family:var(--mn);font-size:.68rem;color:var(--blue);
-  letter-spacing:.1em;text-transform:uppercase;margin-top:10px;
-}
-
-/* ─── CYCLE DIAGRAM ─── */
-.cycle-stage{
-  position:relative;width:min(540px,90vw);height:min(540px,90vw);
-  margin:0 auto;
-}
-.cycle-svg{width:100%;height:100%;}
-.cycle-label-wrap{
-  position:absolute;inset:0;
-}
-.cycle-node{
-  position:absolute;
-  width:clamp(100px,18vw,148px);
-  text-align:center;
-  opacity:0;transform:scale(.85);
-  transition:opacity .6s ease,transform .6s ease;
-}
-.cycle-node.vis{opacity:1;transform:scale(1);}
-.cycle-node-icon{
-  width:52px;height:52px;border-radius:50%;
-  border:1px solid var(--line2);
-  display:flex;align-items:center;justify-content:center;
-  margin:0 auto 10px;
-  background:var(--ink2);
-}
-.cycle-node-icon svg{width:24px;height:24px;}
-.cycle-node-title{
-  font-family:var(--sf);font-size:.8rem;font-weight:500;color:var(--paper);
-}
-.cycle-node-sub{
-  font-family:var(--mn);font-size:.64rem;color:var(--muted);
-  margin-top:3px;letter-spacing:.04em;line-height:1.4;
-}
-/* node positions (centered relative to 540px circle) */
-.cn-top{top:0;left:50%;transform:translateX(-50%);}
-.cn-right{top:50%;right:0;transform:translateY(-50%);}
-.cn-bottom{bottom:0;left:50%;transform:translateX(-50%);}
-.cn-left{top:50%;left:0;transform:translateY(-50%);}
-.cn-top.vis{transform:translateX(-50%) scale(1);}
-.cn-right.vis{transform:translateY(-50%) scale(1);}
-.cn-bottom.vis{transform:translateX(-50%) scale(1);}
-.cn-left.vis{transform:translateY(-50%) scale(1);}
-.cycle-center{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;pointer-events:none;
-}
-.cycle-center-n{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(3rem,8vw,4.8rem);color:var(--paper);
-}
-.cycle-center-l{
-  font-family:var(--mn);font-size:.7rem;color:var(--muted);
-  letter-spacing:.16em;text-transform:uppercase;margin-top:4px;
-}
-
-/* ─── IP SECTION ─── */
-.ip-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--line2);border:1px solid var(--line2);
-  border-radius:4px;overflow:hidden;margin-top:56px;
-}
-.ip-cell{
-  background:var(--ink2);padding:40px;
-  opacity:0;transform:translateY(14px);
-  transition:opacity .6s ease,transform .6s ease;
-}
-.ip-cell.vis{opacity:1;transform:none;}
-.ip-cell-tag{
-  font-family:var(--mn);font-size:.65rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--blue);margin-bottom:16px;
-}
-.ip-cell h4{font-family:var(--df);font-style:italic;font-size:1.4rem;color:var(--paper);}
-.ip-cell p{font-size:.9rem;color:var(--muted);margin-top:10px;line-height:1.7;}
-.ip-cell .ip-mono{
-  font-family:var(--mn);font-size:.82rem;color:var(--blue2);
-  margin-top:16px;padding:14px 18px;
-  border:1px solid rgba(217,164,65,.2);border-radius:3px;
-  background:rgba(217,164,65,.04);
-  line-height:1.7;
-}
-
-
-/* ─── DIFFERENTIATION SECTION ─── */
-.diff-grid{
-  display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
-  background:var(--line2);border:1px solid var(--line2);
-  border-radius:4px;overflow:hidden;margin-top:48px;
-}
-.diff-card{
-  background:var(--ink2);padding:32px 28px;
-  opacity:0;transform:translateY(14px);
-  transition:opacity .6s ease,transform .6s ease;
-}
-.diff-card.vis{opacity:1;transform:none;}
-.diff-card-tag{
-  font-family:var(--mn);font-size:.63rem;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--clay);margin-bottom:14px;
-}
-.diff-card h4{font-family:var(--df);font-style:italic;font-size:1.2rem;color:var(--paper);line-height:1.3;}
-.diff-card p{font-size:.85rem;color:var(--muted);margin-top:12px;line-height:1.7;}
-.diff-stack{
-  margin-top:40px;border:1px solid var(--line2);border-radius:4px;
-  background:var(--ink2);padding:36px 40px;
-  display:grid;grid-template-columns:1fr 1fr;gap:32px;
-  opacity:0;transform:translateY(14px);
-  transition:opacity .6s ease,transform .6s ease;
-}
-.diff-stack.vis{opacity:1;transform:none;}
-.diff-stack h4{font-family:var(--df);font-style:italic;font-size:1.35rem;color:var(--paper);margin-bottom:14px;}
-.diff-stack-list{display:flex;flex-direction:column;gap:12px;}
-.diff-stack-row{
-  display:flex;gap:12px;align-items:flex-start;
-  font-size:.86rem;color:var(--muted);line-height:1.6;
-}
-.diff-stack-row .dsr-mark{
-  flex:0 0 auto;width:20px;height:20px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--mn);font-size:.65rem;margin-top:2px;
-}
-.diff-stack-row .dsr-mark.local{background:rgba(182,92,75,.18);color:var(--moss);}
-.diff-stack-row .dsr-mark.cloud{background:rgba(217,164,65,.18);color:var(--blue);}
-.diff-stack-row b{color:var(--paper);font-weight:600;}
-@media (max-width:820px){
-  .diff-grid{grid-template-columns:1fr;}
-  .diff-stack{grid-template-columns:1fr;}
-}
-
-/* ─── VECTOR VISUAL ─── */
-.vector-strip{
-  margin-top:48px;
-  overflow-x:auto;
-  padding-bottom:8px;
-}
-.vector-cells{
-  display:flex;gap:4px;min-width:max-content;
-}
-.vec-cell{
-  display:flex;flex-direction:column;align-items:center;
-  gap:6px;padding:14px 10px;min-width:64px;
-  background:var(--ink2);border:1px solid var(--line);border-radius:3px;
-  opacity:0;transform:scaleY(.4);
-  transition:opacity .4s ease,transform .4s ease;
-}
-.vec-cell.vis{opacity:1;transform:scaleY(1);}
-.vec-cell .vi{
-  font-family:var(--mn);font-size:.72rem;
-  font-weight:500;
-}
-.vec-cell .vl{
-  font-family:var(--mn);font-size:.58rem;color:var(--muted);
-  letter-spacing:.02em;text-align:center;line-height:1.3;
-}
-.vec-cell .vb{
-  height:36px;width:4px;border-radius:2px;margin:4px 0;
-  background:var(--blue);opacity:.4;
-  transition:height .6s ease,opacity .6s ease;
-}
-
-/* ─── GROWTH CHANNEL VISUAL ─── */
-.channel-stage{
-  margin-top:64px;
-  display:flex;flex-direction:column;gap:0;
-  border:1px solid var(--line2);border-radius:4px;overflow:hidden;
-}
-.channel-row{
-  display:grid;grid-template-columns:200px 1fr auto;
-  align-items:center;gap:0;border-bottom:1px solid var(--line);
-  opacity:0;transform:translateX(-12px);
-  transition:opacity .5s ease,transform .5s ease;
-}
-.channel-row:last-child{border-bottom:none;}
-.channel-row.vis{opacity:1;transform:none;}
-.ch-name{
-  padding:22px 28px;
-  font-family:var(--sf);font-weight:500;font-size:.92rem;color:var(--paper);
-  border-right:1px solid var(--line);
-}
-.ch-name span{
-  display:block;font-family:var(--mn);font-size:.65rem;
-  color:var(--muted);letter-spacing:.06em;margin-top:3px;
-}
-.ch-bar-wrap{padding:22px 28px;flex:1;}
-.ch-bar-bg{height:8px;background:rgba(242,233,216,.05);border-radius:99px;overflow:hidden;}
-.ch-bar-fill{
-  height:100%;border-radius:99px;width:0;
-  transition:width 1.2s cubic-bezier(.22,.61,.36,1);
-}
-.ch-pct{
-  padding:22px 28px;
-  font-family:var(--mn);font-size:1.1rem;font-weight:500;
-  text-align:right;min-width:72px;
-}
-.ch-ig .ch-bar-fill{background:var(--lime);}
-.ch-ref .ch-bar-fill{background:var(--moss);}
-.ch-doc .ch-bar-fill{background:var(--clay);}
-.ch-ig .ch-pct{color:var(--lime);}
-.ch-ref .ch-pct{color:var(--moss);}
-.ch-doc .ch-pct{color:var(--clay);}
-
-/* ─── METRICS STRIP ─── */
-.metrics-strip{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-  background:var(--line2);border:1px solid var(--line2);border-radius:4px;
-  overflow:hidden;margin-top:56px;
-}
-.m-cell{
-  background:var(--ink2);padding:clamp(22px,3.5vw,40px) clamp(18px,3vw,32px);
-  opacity:0;transition:opacity .5s ease;
-}
-.m-cell.vis{opacity:1;}
-.m-n{
-  font-family:var(--df);font-weight:400;font-style:italic;
-  font-size:clamp(2rem,4.5vw,3.2rem);color:var(--paper);
-  font-variant-numeric:tabular-nums;
-}
-.m-l{
-  font-family:var(--mn);font-size:.65rem;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.5;
-}
-.m-cell:nth-child(1) .m-n{color:var(--blue2);}
-.m-cell:nth-child(2) .m-n{color:var(--clay2);}
-.m-cell:nth-child(3) .m-n{color:var(--lime);}
-.m-cell:nth-child(4) .m-n{color:var(--moss);}
-.m-cell:nth-child(5) .m-n{color:var(--blue2);}
-.m-cell:nth-child(6) .m-n{color:var(--clay2);}
-.m-cell:nth-child(7) .m-n{color:var(--lime);}
-.m-cell:nth-child(8) .m-n{color:var(--paper);}
-
-/* ─── REPEAT VOLUME FLOW ─── */
-.rf-wrap{
-  border:1px solid var(--line2);border-radius:4px;
-  background:var(--ink2);padding:clamp(28px,4vw,48px) clamp(20px,4vw,44px);
-}
-.rf-cap{
-  font-family:var(--mn);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--clay);text-align:center;margin-bottom:32px;
-}
-.rf-row{
-  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
-  align-items:center;gap:0;
-}
-.rf-node{
-  text-align:center;padding:8px 6px;
-  opacity:0;transform:translateY(10px);
-  transition:opacity .6s ease,transform .6s ease;
-}
-.rf-node.vis{opacity:1;transform:none;}
-.rf-n{
-  font-family:var(--df);font-weight:400;font-style:italic;
-  font-size:clamp(2.1rem,4.2vw,3rem);font-variant-numeric:tabular-nums;
-  line-height:1.05;
-}
-.rf-1 .rf-n{color:var(--blue2);}
-.rf-2 .rf-n{color:var(--lime);}
-.rf-3 .rf-n{color:var(--clay2);}
-.rf-l{
-  font-family:var(--mn);font-size:.68rem;letter-spacing:.04em;
-  color:var(--muted);margin-top:10px;line-height:1.55;
-  max-width:200px;margin-left:auto;margin-right:auto;
-}
-.rf-link{width:clamp(28px,4vw,64px);height:24px;color:var(--clay);}
-.rf-link svg{width:100%;height:100%;overflow:visible;}
-.rf-link path{fill:none;stroke:currentColor;stroke-width:1.5;}
-.rf-link path:first-child{opacity:.25;}
-.rf-link .rf-flow{
-  stroke-dasharray:6 10;
-  animation:rfDash 2.4s linear infinite;
-}
-@keyframes rfDash{to{stroke-dashoffset:-32;}}
-.rf-sub{
-  text-align:center;margin-top:32px;padding-top:24px;
-  border-top:1px solid var(--line2);
-  font-size:.98rem;color:var(--muted);line-height:1.6;
-}
-.rf-sub b{color:var(--paper);font-weight:600;}
-@media(max-width:720px){
-  .rf-row{grid-template-columns:1fr;}
-  .rf-link{width:24px;height:36px;margin:2px auto;transform:rotate(90deg);}
-}
-
-/* ─── REPEAT REASONS / CHURN BREAKDOWN ─── */
-.rr-wrap{
-  margin-top:28px;border:1px solid var(--line2);border-radius:4px;
-  background:var(--ink2);padding:28px 24px 24px;
-}
-.rr-cap{
-  font-family:var(--mn);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);text-align:center;margin-bottom:24px;
-}
-.rr-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
-.rr-col{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;}
-.rr-col.vis{opacity:1;transform:translateY(0);}
-.rr-col-tag{
-  font-family:var(--mn);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--clay);margin-bottom:16px;
-}
-.rr-item{
-  border:1px solid var(--line2);border-radius:4px;background:var(--ink3,rgba(255,255,255,.02));
-  padding:14px 16px;margin-bottom:12px;
-}
-.rr-item:last-child{margin-bottom:0;}
-.rr-tag{
-  display:inline-block;font-family:var(--mn);font-size:.58rem;letter-spacing:.08em;
-  text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-bottom:8px;
-}
-.rr-tag-blue{background:rgba(240,205,130,.15);color:var(--blue2);}
-.rr-tag-clay{background:rgba(127,194,182,.15);color:var(--clay2);}
-.rr-tag-moss{background:rgba(182,92,75,.15);color:var(--moss);}
-.rr-item-t{
-  font-family:var(--df);font-style:italic;font-size:1.02rem;color:var(--paper);margin-bottom:6px;
-}
-.rr-item-d{font-size:.8rem;color:var(--muted);line-height:1.6;}
-@media(max-width:640px){
-  .rr-grid{grid-template-columns:1fr;gap:24px;}
-}
-
-/* ─── PATIENT VOICE ─── */
-.pv-block{
-  margin-top:64px;
-  border-left:2px solid var(--clay);
-  padding:32px 40px;
-  background:rgba(63,143,130,.05);
-  border-radius:0 4px 4px 0;
-  max-width:700px;
-}
-.pv-quote{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(1.3rem,2.5vw,1.8rem);line-height:1.45;color:var(--paper);
-}
-.pv-attr{
-  margin-top:20px;font-family:var(--mn);font-size:.72rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--clay);
-}
-.pv-obs{
-  margin-top:20px;font-size:.9rem;color:var(--muted);line-height:1.7;
-}
-.pv-obs b{color:var(--paper);font-weight:400;}
-
-/* ─── MOAT ─── */
-.moat-compare{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--line2);border:1px solid var(--line2);border-radius:4px;
-  overflow:hidden;margin-top:56px;
-}
-.moat-col{
-  background:var(--ink2);padding:40px;
-  opacity:0;transition:opacity .6s ease;
-}
-.moat-col.vis{opacity:1;}
-.moat-col-tag{
-  font-family:var(--mn);font-size:.65rem;letter-spacing:.2em;
-  text-transform:uppercase;margin-bottom:20px;
-}
-.moat-col.left .moat-col-tag{color:var(--muted);}
-.moat-col.right .moat-col-tag{color:var(--blue);}
-.moat-col h4{
-  font-family:var(--df);font-style:italic;font-size:1.5rem;color:var(--paper);margin-bottom:20px;
-}
-.moat-items{display:flex;flex-direction:column;gap:14px;}
-.moat-item{
-  display:flex;align-items:flex-start;gap:12px;
-  font-size:.88rem;color:var(--muted);line-height:1.6;
-}
-.moat-item .mi{
-  font-family:var(--mn);font-size:.7rem;flex-shrink:0;
-  width:22px;height:22px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  margin-top:1px;
-}
-.moat-col.left .mi{border:1px solid var(--dim);color:var(--muted);}
-.moat-col.right .mi{background:rgba(217,164,65,.15);color:var(--blue2);}
-
-/* ─── ENDOSCOPY EVIDENCE ─── */
-.endo-grid{
-  display:grid;grid-template-columns:1fr 48px 1fr;
-  gap:0;align-items:start;margin-top:56px;
-}
-.endo-col{border:1px solid var(--line2);border-radius:4px;background:var(--ink2);overflow:hidden;}
-.endo-head{
-  padding:16px 24px;
-  font-family:var(--mn);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
-  border-bottom:1px solid var(--line);
-}
-.endo-col.before .endo-head{color:var(--muted);}
-.endo-col.after .endo-head{color:var(--moss);background:rgba(182,92,75,.06);}
-.endo-row{
-  display:grid;grid-template-columns:1fr 1fr;
-  padding:16px 24px;border-bottom:1px solid var(--line);gap:8px;
-  font-size:.85rem;
-}
-.endo-row:last-child{border-bottom:none;}
-.endo-site{color:var(--muted);font-family:var(--mn);font-size:.72rem;}
-.endo-val{color:var(--paper);}
-.endo-val.healed{color:var(--moss);}
-.endo-arrow{display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--line2);}
-
-/* ─── BLOOD MARKERS ─── */
-.blood-table{width:100%;border-collapse:collapse;margin-top:40px;font-size:.88rem;}
-.blood-table th{
-  font-family:var(--mn);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);text-align:left;padding:10px 16px;border-bottom:1px solid var(--line2);
-}
-.blood-table td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;}
-.blood-table td:first-child{color:var(--paper);}
-.blood-trend{
-  display:flex;align-items:center;gap:8px;
-}
-.bt-dir{font-size:1rem;}
-.bt-dir.up{color:var(--moss);}
-.bt-dir.down{color:var(--clay);}
-.bt-note{font-family:var(--mn);font-size:.7rem;color:var(--muted);}
-
-/* ─── OPERATOR MATH ─── */
-.op-math{
-  margin-top:56px;
-  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
-  align-items:center;gap:0;
-}
-.op-box{
-  border:1px solid var(--line2);border-radius:4px;background:var(--ink2);
-  padding:32px 28px;text-align:center;
-  opacity:0;transform:translateY(12px);
-  transition:opacity .5s ease,transform .5s ease;
-}
-.op-box.vis{opacity:1;transform:none;}
-.op-n{font-family:var(--df);font-style:italic;font-size:clamp(2rem,4vw,3rem);color:var(--paper);}
-.op-l{font-family:var(--mn);font-size:.65rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;}
-.op-sym{
-  font-family:var(--df);font-style:italic;font-size:2rem;
-  color:var(--line2);padding:0 clamp(12px,2vw,28px);
-}
-.op-box.result{border-color:var(--blue);background:rgba(217,164,65,.06);}
-.op-box.result .op-n{color:var(--blue2);font-size:clamp(2.4rem,5vw,3.8rem);}
-
-/* ─── SCALE ─── */
-.scale-stages{
-  display:flex;flex-direction:column;gap:1px;
-  margin-top:56px;
-  border:1px solid var(--line2);border-radius:4px;overflow:hidden;
-}
-.scale-row{
-  display:grid;grid-template-columns:clamp(100px,18vw,200px) 1fr;
-  background:var(--line2);
-  opacity:0;transform:translateX(-10px);
-  transition:opacity .5s ease,transform .5s ease;
-}
-.scale-row.vis{opacity:1;transform:none;}
-.scale-num{
-  background:var(--ink2);padding:28px;
-  font-family:var(--df);font-style:italic;font-size:clamp(1.8rem,4vw,2.8rem);
-  display:flex;align-items:center;
-}
-.scale-row:nth-child(1) .scale-num{color:var(--muted);}
-.scale-row:nth-child(2) .scale-num{color:var(--moss);}
-.scale-row:nth-child(3) .scale-num{color:var(--blue2);}
-.scale-row:nth-child(4) .scale-num{color:var(--lime);}
-.scale-body{
-  background:var(--ink2);padding:28px 36px;border-left:1px solid var(--line2);
-}
-.scale-body h4{font-family:var(--df);font-style:italic;font-size:1.2rem;color:var(--paper);}
-.scale-body p{font-size:.87rem;color:var(--muted);margin-top:6px;line-height:1.65;}
-
-/* ─── ASK ─── */
-.ask-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);
-  align-items:start;margin-top:56px;
-}
-.ask-num{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(4rem,10vw,7rem);color:var(--paper);line-height:1;
-}
-.ask-sub{
-  font-family:var(--mn);font-size:.75rem;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--muted);margin-top:8px;
-}
-.ask-alloc{display:flex;flex-direction:column;gap:0;border:1px solid var(--line2);border-radius:4px;overflow:hidden;}
-.ask-alloc-row{
-  display:grid;grid-template-columns:40px 1fr auto;
-  align-items:center;gap:16px;
-  padding:18px 24px;border-bottom:1px solid var(--line);
-}
-.ask-alloc-row:last-child{border-bottom:none;}
-.ask-dot{width:10px;height:10px;border-radius:50%;}
-.ask-alloc-label{font-size:.88rem;color:var(--muted);}
-.ask-alloc-pct{font-family:var(--mn);font-size:.9rem;color:var(--paper);}
-.inr-convert{
-  margin-top:10px;display:inline-flex;flex-direction:column;gap:2px;
-  padding:10px 16px;border:1px solid rgba(217,164,65,.3);border-radius:4px;
-  background:rgba(217,164,65,.06);
-}
-.inr-amt{font-family:var(--mn);font-size:1.05rem;color:var(--blue2);font-weight:600;}
-.inr-rate{font-family:var(--mn);font-size:.66rem;color:var(--muted);letter-spacing:.04em;}
-
-/* ─── CLOSE ─── */
-.close-sec{
-  min-height:60vh;display:flex;flex-direction:column;
-  justify-content:center;text-align:center;
-  position:relative;overflow:hidden;
-}
-.close-glow{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(217,164,65,.1),transparent 65%);
-}
-.close-inner{position:relative;z-index:2;}
-.close-wm{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(3.5rem,8vw,7rem);
-}
-.close-wm em{font-style:normal;color:var(--blue2);}
-.close-rule{width:1px;height:52px;background:var(--line2);margin:32px auto;}
-.close-q{
-  font-family:var(--df);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.6rem);
-  color:var(--muted);max-width:42ch;margin:0 auto;line-height:1.6;
-}
-.close-tags{
-  margin-top:48px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
-  font-family:var(--mn);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-}
-.close-tags span{color:var(--muted);}
-
-
-/* ─── LONGITUDINAL EVIDENCE LINK ─── */
-.longitudinal-link{
-  margin-top:40px;
-  border:1px solid rgba(217,164,65,.28);
-  border-radius:4px;
-  background:linear-gradient(135deg,rgba(217,164,65,.07),rgba(63,143,130,.04));
-  padding:24px 28px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-}
-.longitudinal-link-copy{max-width:700px;}
-.longitudinal-link-tag{
-  font-family:var(--mn);
-  font-size:.62rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--blue2);
-  margin-bottom:8px;
-}
-.longitudinal-link-title{
-  font-family:var(--df);
-  font-style:italic;
-  font-size:1.35rem;
-  color:var(--paper);
-}
-.longitudinal-link-desc{
-  margin-top:8px;
-  font-size:.84rem;
-  color:var(--muted);
-  line-height:1.65;
-}
-.longitudinal-link-btn{
-  flex:0 0 auto;
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  font-family:var(--mn);
-  font-size:.68rem;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--blue2);
-  border:1px solid rgba(217,164,65,.35);
-  padding:12px 16px;
-  border-radius:3px;
-  background:rgba(217,164,65,.05);
-  text-decoration:none;
-  transition:background .2s,border-color .2s,transform .2s;
-}
-.longitudinal-link-btn:hover{
-  background:rgba(217,164,65,.11);
-  border-color:rgba(217,164,65,.55);
-  transform:translateY(-1px);
-}
-@media(max-width:700px){
-  .longitudinal-link{
-    flex-direction:column;
-    align-items:flex-start;
-    padding:22px;
-  }
-}
-
-/* ─── PLAIN-ENGLISH CALLOUT ─── */
-.plain-en{
-  margin-top:12px;padding:10px 14px;border-radius:3px;
-  background:rgba(63,143,130,.08);border-left:2px solid var(--clay);
-  font-family:var(--sf);font-size:.82rem;color:var(--paper);line-height:1.6;
-}
-.plain-en b{color:var(--clay2);}
-
-/* ─── FLYWHEEL DIAGRAM (compounding loop) ─── */
-.flywheel-wrap{margin-top:64px;}
-.flywheel-cap{
-  font-family:var(--mn);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--clay);margin-bottom:44px;text-align:center;
-}
-
-/* -- radial ring (desktop / tablet) -- */
-.flywheel-ring{
-  position:relative;width:100%;max-width:440px;aspect-ratio:1/1;margin:0 auto;
-}
-.flywheel-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-.fw-center{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:132px;text-align:center;pointer-events:none;
-}
-.fw-center-eyebrow{
-  font-family:var(--mn);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);
-}
-.fw-center-word{
-  font-family:var(--df);font-style:italic;font-size:1.15rem;color:var(--paper);
-  margin-top:6px;line-height:1.25;
-}
-.fw-node{
-  position:absolute;width:156px;transform:translate(-50%,-50%);
-  text-align:center;opacity:0;transition:opacity .7s ease,transform .7s ease;
-}
-.fw-node.vis{opacity:1;}
-.fw-1{top:10.5%;left:50%;}
-.fw-2{top:50%;left:89%;}
-.fw-3{top:89.5%;left:50%;}
-.fw-4{top:50%;left:11%;}
-.fw-badge{
-  width:36px;height:36px;border-radius:50%;margin:0 auto 10px;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--mn);font-size:.78rem;color:var(--blue2);
-  background:var(--ink);border:1px solid rgba(217,164,65,.45);
-  box-shadow:0 0 0 8px var(--ink);
-}
-.fw-t{
-  font-family:var(--df);font-style:italic;font-size:.92rem;color:var(--paper);line-height:1.35;
-  background:var(--ink);border-radius:3px;padding:1px 5px;display:inline-block;
-}
-
-/* -- stacked list (mobile fallback) -- */
-.flywheel-list{display:none;flex-direction:column;max-width:360px;margin:0 auto;}
-.fwl-step{
-  display:flex;align-items:center;gap:16px;width:100%;
-  border:1px solid var(--line2);border-radius:4px;background:var(--ink2);
-  padding:18px 20px;
-}
-.fwl-badge{
-  width:32px;height:32px;border-radius:50%;flex:0 0 auto;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--mn);font-size:.74rem;color:var(--blue2);
-  background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.3);
-}
-.fwl-text{font-family:var(--df);font-style:italic;font-size:.92rem;color:var(--paper);line-height:1.32;text-align:left;}
-.fwl-arrow{
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--mn);color:var(--clay);font-size:1rem;padding:8px 0;
-}
-
-.flywheel-sub{
-  margin-top:40px;text-align:center;max-width:52ch;margin-left:auto;margin-right:auto;
-  font-size:.92rem;color:var(--muted);line-height:1.7;
-}
-.flywheel-sub b{color:var(--paper);}
-
-@media(max-width:720px){
-  .flywheel-ring{display:none;}
-  .flywheel-list{display:flex;}
-}
-
-/* ─── SCROLL REVEAL ─── */
-.reveal{
-  opacity:0;transform:translateY(20px);
-  transition:opacity .65s ease,transform .65s ease;
-}
-.reveal.vis{opacity:1;transform:none;}
-.reveal-delay-1{transition-delay:.1s;}
-.reveal-delay-2{transition-delay:.2s;}
-.reveal-delay-3{transition-delay:.35s;}
-
-/* ─── RESPONSIVE ─── */
-@media(max-width:900px){
-  .cv-row{grid-template-columns:1fr;}
-  .cv-arrow{display:none;}
-  .ip-grid{grid-template-columns:1fr;}
-  .moat-compare{grid-template-columns:1fr;}
-  .endo-grid{grid-template-columns:1fr;}
-  .endo-arrow{display:none;}
-  .op-math{grid-template-columns:1fr;gap:12px;}
-  .op-sym{text-align:center;}
-  .ask-grid{grid-template-columns:1fr;}
-  .metrics-strip{grid-template-columns:repeat(2,1fr);}
-  .scale-num{font-size:1.8rem;}
-}
-@media(max-width:600px){
-  .channel-row{grid-template-columns:1fr auto;}
-  .ch-bar-wrap{display:none;}
-  .scale-row{grid-template-columns:1fr;}
-  .scale-num{padding:16px 20px;}
-  .scale-body{border-left:none;border-top:1px solid var(--line2);padding:20px;}
-}
-@media(max-width:520px){
-  body{font-size:16px;}
-  .cover-foot{gap:14px 20px;}
-  .close-tags{gap:12px 16px;}
-  .cover-headline{font-size:clamp(2.3rem,10vw,3.2rem);}
-  .opt-headline{font-size:clamp(1.5rem,7vw,2rem);}
-  .opt-statement{font-size:clamp(1.5rem,7.5vw,2.1rem);}
-  .endo-row{grid-template-columns:1fr;gap:2px;padding:10px 16px;}
-  .endo-row .endo-val{margin-top:2px;}
-  section{padding:clamp(56px,10vw,160px) 0;}
-  .fw-t{font-size:.85rem;}
-  .rf-n{font-size:clamp(1.7rem,9vw,2.4rem);}
-  h2.serif{font-size:clamp(1.8rem,8vw,2.6rem)!important;}
-}
-
-/* ─── WHAT ORCASHO IS OPTIMIZING FOR ─── */
-.optimizing-sec{
-  padding:clamp(100px,13vw,180px) 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(217,164,65,.07), transparent 70%),
-    linear-gradient(180deg, var(--ink) 0%, var(--ink2) 50%, var(--ink) 100%);
-  border-bottom:1px solid var(--line);
-  position:relative;
-  text-align:center;
-}
-.optimizing-sec::before{
-  content:'';position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;opacity:.3;
-  -webkit-mask:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%);
-  mask:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%);
-}
-.opt-contrast{
-  font-family:var(--sf);font-size:clamp(1rem,1.6vw,1.15rem);
-  color:var(--muted);line-height:1.75;max-width:52ch;margin:0 auto;
-  position:relative;z-index:2;
-}
-.opt-rule{
-  width:1px;height:clamp(48px,6vw,72px);
-  background:linear-gradient(to bottom,var(--line2),var(--blue),var(--line2));
-  margin:clamp(32px,4vw,52px) auto;
-  position:relative;z-index:2;
-}
-.opt-headline{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.2;
-  color:var(--muted);
-  position:relative;z-index:2;
-  margin-bottom:clamp(28px,4vw,48px);
-}
-.opt-statement{
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(1.9rem,4.8vw,3.8rem);line-height:1.2;
-  color:var(--paper);
-  max-width:24ch;margin:0 auto;
-  position:relative;z-index:2;
-  letter-spacing:-.01em;
-}
-.opt-body{
-  margin:clamp(36px,5vw,60px) auto 0;
-  max-width:48ch;
-  position:relative;z-index:2;
-  display:flex;flex-direction:column;gap:16px;
-}
-.opt-body p{
-  font-family:var(--sf);font-size:clamp(.95rem,1.5vw,1.1rem);
-  color:var(--muted);line-height:1.75;
-}
-.opt-body p:nth-child(3){
-  color:var(--paper);font-weight:400;
-}
-.opt-quote{
-  margin:clamp(48px,6vw,80px) auto 0;
-  max-width:42ch;
-  font-family:var(--df);font-style:italic;font-weight:400;
-  font-size:clamp(1.2rem,2.4vw,1.7rem);line-height:1.55;
-  color:var(--blue2);
-  position:relative;z-index:2;
-  padding-top:clamp(32px,4vw,48px);
-}
-.opt-quote::before{
-  content:'';display:block;width:48px;height:1px;
-  background:linear-gradient(to right,transparent,var(--blue),transparent);
-  margin:0 auto clamp(24px,3vw,36px);
-}
-
-.prod-gallery{
-  margin-top:56px;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:16px;
-  align-items:start;
-}
-.pg-side{display:flex;flex-direction:column;gap:16px;}
-.pg-shot{
-  border:1px solid var(--line2);border-radius:6px;overflow:hidden;
-  background:var(--ink2);
-}
-.pg-shot img{width:100%;display:block;}
-.pg-shot figcaption{
-  padding:12px 18px;font-family:var(--mn);font-size:.67rem;
-  color:var(--muted);letter-spacing:.04em;line-height:1.5;
-  border-top:1px solid var(--line);
-}
-@media(max-width:800px){.prod-gallery{grid-template-columns:1fr;}}
-
-
-/* ─── GRAPHIC FLOWS ─── */
-.fl-tag{font-family:var(--mn);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;text-align:left}
-.fl-tag.g{color:var(--blue2)}
-.flow-row{display:flex;align-items:stretch;gap:0}
-.fl-node{flex:1;min-width:0;border:1px solid var(--line2);background:var(--ink2);border-radius:4px;padding:14px 14px;text-align:center;font-size:.78rem;color:var(--muted);line-height:1.45;display:flex;flex-direction:column;justify-content:center}
-.fl-node b{display:block;color:var(--paper);font-weight:400;font-family:var(--df);font-style:italic;font-size:1.02rem;margin-bottom:2px}
-.fl-node.hl{border-color:var(--blue);background:rgba(217,164,65,.07)}.fl-node.hl b{color:var(--blue2)}
-.fl-node.tl{border-color:rgba(63,143,130,.55);background:rgba(63,143,130,.07)}.fl-node.tl b{color:var(--clay2)}
-.fl-node.bad{border-style:dashed;opacity:.72}
-.fl-arr{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 9px;color:var(--clay);font-family:var(--mn)}
-.fl-arr::before{content:'→'}
-.fl-block{margin-top:36px;text-align:left}
-.fl-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.fl-chip{font-family:var(--mn);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2);border:1px solid rgba(217,164,65,.3);padding:4px 10px;border-radius:20px;background:rgba(217,164,65,.05)}
-.fl-chip.t{color:var(--clay2);border-color:rgba(63,143,130,.4);background:rgba(63,143,130,.06)}
-.fl-note{margin-top:10px;font-size:.8rem;color:var(--paper);line-height:1.55}
-.fl-note b{color:var(--blue2);font-weight:500}
-.mini{display:flex;flex-direction:column;gap:4px;margin-top:14px}
-.mini .fl-node{padding:8px 10px;font-size:.74rem}
-.mini .fl-node b{font-size:.9rem}
-.mini .fl-arr{padding:0;height:14px;font-size:.75rem}.mini .fl-arr::before{content:'↓'}
-.mini-lbl{font-family:var(--mn);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
-.mini-lbl.g{color:var(--blue2)}
-.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.lane{border:1px solid var(--line2);border-radius:4px;padding:16px;background:var(--ink3)}
-.lane.cloud{border-style:dashed}
-.lane .flow-row{flex-direction:column;gap:0;margin-top:10px}
-.lane .fl-node{padding:8px 10px}.lane .fl-arr{height:16px;padding:0}.lane .fl-arr::before{content:'↓'}
-.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hub .fl-node small{font-family:var(--mn);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-top:4px}
-.gap-node{margin:14px auto;max-width:420px;border:1px dashed var(--moss);border-radius:4px;padding:12px 16px;text-align:center;font-size:.82rem;color:var(--muted)}
-.gap-node b{display:block;font-family:var(--df);font-style:italic;font-weight:400;font-size:1.1rem;color:var(--moss)}
-.vline{width:1px;height:28px;background:linear-gradient(var(--line2),var(--blue));margin:0 auto}
-.sc-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
-.sc-k{font-family:var(--mn);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.sc-gate{margin-top:10px;display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--muted);line-height:1.5;padding:8px 12px;border-left:2px solid var(--clay);background:rgba(63,143,130,.06)}
-.sc-gate b{font-family:var(--mn);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay2);font-weight:400;flex:0 0 auto;margin-top:2px}
-.bigstat{display:inline-flex;align-items:center;gap:16px;margin-top:28px;border:1px solid var(--line2);border-radius:4px;padding:16px 22px;background:var(--ink2)}
-.bigstat .n{font-family:var(--df);font-style:italic;font-size:2.6rem;color:var(--clay2);line-height:1}
-.bigstat .l{font-size:.8rem;color:var(--muted);max-width:30ch;line-height:1.5}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
-.kpis div{border:1px solid var(--line2);border-radius:4px;padding:10px 12px;background:var(--ink2);font-family:var(--mn);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.kpis b{display:block;font-family:var(--df);font-style:italic;font-weight:400;font-size:1.4rem;color:var(--blue2);letter-spacing:0;text-transform:none}
-@media(max-width:820px){
-  .flow-row{flex-direction:column}.fl-arr{padding:6px 0}.fl-arr::before{content:'↓'}
-  .lanes,.hub{grid-template-columns:1fr 1fr}
-}
-@media(max-width:560px){.lanes,.hub{grid-template-columns:1fr}}
-  *:has(> a[href*="regulatory"]) {
-  display: block !important;
-  width: fit-content !important;
-  max-width: calc(100% - 32px) !important;
-  margin: 32px auto !important;
-  padding: 16px 28px !important;
-  font-size: 16px !important;
-  line-height: 1.6 !important;
-  color: #d5dbe0 !important;
-  text-align: center !important;
-  background: rgba(176, 207, 240, 0.08) !important;
-  border: 1px solid rgba(176, 207, 240, 0.35) !important;
-  border-radius: 10px !important;
-}
-*:has(> a[href*="regulatory"]) a {
-  color: #b0cff0 !important;
-  font-weight: 600 !important;
-}
-</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
-<style>
-  body, body * {
-    font-family: "Hanken Grotesk", system-ui, sans-serif !important;
-  }
-  h1, h1 *, h2, h2 *, h3, h3 *, h4, h4 * {
-    font-family: "Newsreader", Georgia, serif !important;
-  }
-</style>
-
-<style>
-/* ─── ADDED SECTIONS (synced from live pitch) ─── */
-.nx-sec .sec-label{margin-bottom:28px}
-.nx-since{margin-top:22px;font-family:var(--mn);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.nx-grid{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:4px;overflow:hidden;margin-top:44px}
-.nx-g2{grid-template-columns:1fr 1fr}.nx-g3{grid-template-columns:1fr 1fr 1fr}.nx-g4{grid-template-columns:repeat(4,1fr)}
-.nx-card{background:var(--ink2);padding:30px 28px}
-.nx-tag{font-family:var(--mn);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin-bottom:12px}
-.nx-card h4{font-family:var(--df);font-style:italic;font-weight:400;font-size:1.2rem;color:var(--paper);line-height:1.3}
-.nx-card p{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.7}
-.nx-card p b{color:var(--paper);font-weight:500}
-.nx-note{margin-top:26px;font-size:.88rem;color:var(--muted);line-height:1.75;max-width:78ch}
-.nx-note b{color:var(--paper);font-weight:500}
-.nx-note a{color:var(--blue2);text-decoration:none;border-bottom:1px solid rgba(240,205,130,.35)}
-.nx-flow .fl-node{font-size:.76rem}
-.nx-daybar{margin-top:44px}
-.nx-daybar .row{display:flex;gap:3px;height:54px}
-.nx-daybar .in{flex:0 0 6.85%;background:var(--clay);border-radius:3px}
-.nx-daybar .out{flex:1;display:grid;grid-template-columns:repeat(17,1fr);gap:3px}
-.nx-daybar .out i{background:rgba(217,164,65,.55);border-radius:3px}
-.nx-daybar .lbl{display:flex;margin-top:12px;font-family:var(--mn);font-size:.66rem;letter-spacing:.06em;color:var(--muted);line-height:1.5}
-.nx-daybar .lbl div:first-child{flex:0 0 6.85%;min-width:120px;color:var(--clay2)}
-.nx-daybar .lbl b{color:var(--paper);font-weight:500}
-.nx-path{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:44px}
-.nx-pn{border:1px solid var(--line2);background:var(--ink2);border-radius:4px;padding:14px 10px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.45}
-.nx-pn b{display:block;color:var(--paper);font-family:var(--df);font-style:italic;font-weight:400;font-size:.98rem;margin-bottom:4px}
-.nx-pn.hl{border-color:var(--blue);background:rgba(217,164,65,.07)}.nx-pn.hl b{color:var(--blue2)}
-.nx-pn.tl{border-color:rgba(63,143,130,.55);background:rgba(63,143,130,.07)}.nx-pn.tl b{color:var(--clay2)}
-.nx-span{display:grid;grid-template-columns:6fr 1fr;gap:6px;margin-top:10px;font-family:var(--mn);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
-.nx-span span{padding-top:8px;border-top:2px solid}
-.nx-span .up{color:var(--blue2);border-color:var(--blue)}.nx-span .down{color:var(--clay2);border-color:var(--clay)}
-.nx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:4px;overflow:hidden;margin-top:44px}
-.nx-stats.nx-s2{grid-template-columns:1fr 1fr}
-.nx-stat{background:var(--ink2);padding:32px 28px}
-.nx-stat .n{font-family:var(--df);font-style:italic;font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1.05;color:var(--blue2)}
-.nx-stat:nth-child(2) .n{color:var(--clay2)}.nx-stat:nth-child(3) .n{color:var(--lime)}
-.nx-stat p{margin-top:10px;font-size:.84rem;color:var(--muted);line-height:1.65}
-.nx-panel{margin-top:32px;border:1px solid var(--line2);border-radius:4px;background:var(--ink2);padding:28px 28px 22px}
-.nx-panel h5{font-family:var(--mn);font-weight:400;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.nx-bar{display:grid;grid-template-columns:110px 1fr 120px;gap:14px;align-items:center;margin:10px 0;font-size:.82rem}
-.nx-bl{color:var(--paper)}.nx-bv{font-family:var(--mn);font-size:.72rem;color:var(--muted);text-align:right}
-.nx-bt{height:10px;background:rgba(242,233,216,.06);border-radius:5px;overflow:hidden;display:flex}
-.nx-bt i{display:block;height:100%;background:var(--blue);border-radius:5px}
-.nx-bt i.b{background:var(--dim)}.nx-bt i.t{background:var(--clay)}.nx-bt i.m{background:var(--moss);border-radius:5px 0 0 5px}
-.nx-bt2{display:flex;flex-direction:column;gap:4px}
-.nx-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-family:var(--mn);font-size:.62rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.nx-legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--blue)}
-.nx-legend .b::before{background:var(--dim)}.nx-legend .t::before{background:var(--clay)}.nx-legend .m::before{background:var(--moss)}
-.nx-dots{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;max-width:520px;margin-top:36px}
-.nx-dots i{aspect-ratio:1;border-radius:50%;background:var(--blue);display:block}
-.nx-dots i.o{background:transparent;border:1px solid var(--dim)}
-.nx-big{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:12px}
-.nx-big .n{font-family:var(--df);font-style:italic;font-size:clamp(4rem,10vw,7rem);line-height:1;color:var(--blue2)}
-.nx-quote{margin-top:36px;border-left:2px solid var(--clay);padding:18px 26px;background:rgba(63,143,130,.05);font-family:var(--df);font-style:italic;font-size:1.15rem;line-height:1.5;color:var(--paper);max-width:62ch}
-@media(max-width:900px){
-  .nx-g2,.nx-g3,.nx-g4,.nx-stats,.nx-stats.nx-s2{grid-template-columns:1fr}
-  .nx-path{grid-template-columns:1fr}.nx-span{display:none}
-  .nx-flow{flex-direction:column}.nx-flow .fl-arr{padding:4px 0}.nx-flow .fl-arr::before{content:'↓'}
-  .nx-bar{grid-template-columns:90px 1fr;}.nx-bv{grid-column:1 / -1;text-align:left}
-  .nx-big{grid-template-columns:1fr;gap:12px}
-  .nx-daybar .lbl{flex-direction:column;gap:6px}
-}
+.grid td{font-size:.76rem}
+.grid .f{background:color-mix(in srgb,var(--rx) 26%,transparent)}
+.grid .h{background:color-mix(in srgb,var(--food) 20%,transparent)}
+.grid .n{background:var(--tab);color:var(--mut)}
+.lg{display:flex;align-items:center;gap:.6em;margin:.35em 0;font-size:.85rem}
+.lg i{flex:0 0 1.6em;text-align:right;font-style:normal;font-weight:600}
+.lg u{display:block;height:20px;background:var(--rx);text-decoration:none}
+.lg em{font-style:normal;color:var(--mut);font-size:.8rem;white-space:nowrap}
+.lane{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em}
+.lane div{position:relative;padding:.6em .5em;font-size:.8rem;line-height:1.3;text-align:center;background:var(--bg);border:1px solid var(--rule)}
+.lane.b div{border-color:var(--rx);border-width:1.5px}
+.lane div:not(:last-child):after{content:"\203A";position:absolute;right:-.85em;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.3rem}
+@media (max-width:40em){.lane{grid-template-columns:1fr}.lane div:not(:last-child):after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.25em;transform:translateX(-50%)}}
+.bar b{color:var(--bg)}
+.ends{display:flex;justify-content:space-between;gap:1em;font-size:.78rem;color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;margin:.4em 0 .6em}
+.three div{border-top:4px solid var(--mut);padding-top:.5em}.three .n{border-color:var(--rx)}.three .f{border-color:var(--food)}
+.three h5{margin:0;font:600 .78rem/1.2 inherit;letter-spacing:.1em;font-variant:small-caps;color:var(--mut)}
+.three b{display:block;font:400 1.6rem/1.2 inherit;margin:.15em 0}
+.three span{display:block;font-size:.8rem;line-height:1.35;color:var(--mut)}
+.gv td,.gv th{text-align:center;font-size:.8rem}.gv td:first-child{text-align:left}.gv .r{color:var(--rx)}
+.gv td:last-child,.gv th:last-child{background:color-mix(in srgb,var(--rx) 12%,transparent)}
+.o{display:inline-block;width:17px;height:17px;border-radius:50%;border:1.8px solid var(--ink);vertical-align:middle;background:transparent}
+.o.f{background:var(--ink)}.o.h{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.gv td:last-child .o{border-color:var(--rx)}.gv td:last-child .o.f{background:var(--rx)}
+.lane b{display:block;font-weight:600;font-size:.84rem}.lane small{display:block;font-size:.72rem;color:var(--mut);margin-top:.25em;line-height:1.3}
+.lane .hi{border-color:var(--rx);border-width:1.5px}
+.src div:not(:last-child):after{content:"+"!important}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;margin:.9em 0 .6em;font-size:.78rem;align-items:center}.chips span{border:1px solid var(--rule);background:var(--bg);padding:.2em .7em;border-radius:99px}
+.lp{border:1.5px dashed var(--food);padding:.5em;text-align:center;font-size:.8rem;margin:.6em 0}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:.6em;font-size:.78rem;line-height:1.3;margin-bottom:.5em}.hs div{background:var(--bg);border:1px solid var(--rule);padding:.5em}.hs b{display:block}
+.nd{margin:0 auto;max-width:27em;padding:.6em .8em;text-align:center;font-size:.82rem;line-height:1.35;background:var(--bg);border:1.5px solid var(--food)}
+.nd.m{background:var(--rx);color:var(--bg);border-color:var(--rx)}
+.dn{text-align:center;color:var(--mut);font-size:1.2rem;line-height:1.5}
+.tab.pt{grid-template-columns:1fr 1fr;text-align:left;gap:.9em}.tab.pt b{font-size:1.35rem}.tab.pt .cx{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.4}
+.tl{display:grid;grid-template-columns:6.5em 1fr;gap:.6em;align-items:center;margin:.45em 0;font-size:.82rem}
+.tl .r{display:flex;gap:3px}.tl .r span{flex:1;padding:.45em .3em;font-size:.72rem;line-height:1.25;text-align:center;background:var(--bg);border:1px solid var(--rule)}
+.tl .g{background:var(--rule)!important}
+.tl .a1{background:color-mix(in srgb,var(--food) 24%,transparent)!important}.tl .a2{background:color-mix(in srgb,var(--rx) 22%,transparent)!important}.tl .a3{background:color-mix(in srgb,var(--food) 42%,transparent)!important}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:.8em}.vs>div{padding:.6em;background:var(--bg);border-top:4px solid var(--mut)}.vs .b{border-color:var(--rx)}
+.vs h5{margin:0 0 .4em;font:600 .85rem/1.2 inherit}.vs span{display:block;font-size:.8rem;padding:.3em 0;border-bottom:1px solid var(--rule)}
+.loc{display:grid;grid-template-columns:3fr auto 2fr;gap:.6em;align-items:center}
+.loc .in{border:1.5px dashed var(--rx);padding:.6em}.loc .out{border:1px solid var(--rule);padding:.6em;background:var(--bg)}
+.loc h5{margin:0 0 .4em;font:600 .85rem/1.2 inherit}.loc span{display:block;font-size:.8rem;padding:.15em 0}.loc .x{color:var(--food);font-size:1.6rem}
+.mo{display:grid;grid-template-columns:8em 1fr;gap:.6em;align-items:center;margin:.5em 0;font-size:.82rem}
+.mo u{display:block;text-decoration:none;padding:.5em .7em;font-size:.8rem;line-height:1.3}.mo .s{width:24%;min-width:11em;background:var(--food);color:#141414}.mo .l{background:var(--rx);color:var(--bg)}
+@media (min-width:40.01em){.l3{grid-template-columns:repeat(3,1fr)}.l4{grid-template-columns:repeat(4,1fr)}.l5{grid-template-columns:repeat(5,1fr);gap:.9em}}
+@media (max-width:40em){.three,.vs,.loc,.hs,.tab.pt,.tl,.mo{grid-template-columns:1fr}.loc .x{text-align:center}.tl .r{flex-wrap:wrap}.ends{flex-direction:column;gap:.2em}.gv{font-size:.72rem}}
+.mp{display:grid;grid-template-columns:5em 1fr 1fr;gap:3px;font-size:.8rem;line-height:1.3}.mp div{padding:.5em .6em;background:var(--bg)}
+.mp .h{font-weight:600;background:none;font-variant:small-caps;letter-spacing:.06em}.mp .l{color:var(--mut);background:none;font-weight:600}.mp .r{border-left:3px solid var(--rx)}
+@media (max-width:40em){.mp{grid-template-columns:4em 1fr 1fr;font-size:.72rem}}
+.io{display:grid;grid-template-columns:1.3fr auto 1fr auto 1fr;gap:.5em;align-items:stretch}
+.io .in2{display:flex;flex-direction:column;gap:3px}.io .in2 div{background:var(--bg);border:1px solid var(--rule);padding:.35em .55em;font-size:.74rem;line-height:1.25}.io .in2 b{display:block;font-size:.8rem}
+.io .sim,.io .out2{background:var(--bg);padding:.6em;display:flex;flex-direction:column;justify-content:center;font-size:.8rem;line-height:1.35}
+.io .sim{border:1.5px solid var(--rx);text-align:center}.io .out2{border:1.5px solid var(--food)}.io .sim b,.io .out2 b{font-size:.92rem}
+.io .ar{align-self:center;color:var(--mut);font-size:1.5rem}
+@media (max-width:40em){.io{grid-template-columns:1fr}.io .ar{text-align:center;transform:rotate(90deg)}}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}.ph>div{background:var(--bg);border:1px solid var(--rule);padding:.55em;text-align:center}
+.ph em{font-style:normal;font-size:.78rem;color:var(--mut);display:block}.ph b{display:block;font-size:1.5rem;font-weight:400;margin:.1em 0}
+.ph i{display:block;height:10px;background:var(--rule);margin:.4em 0}.ph u{display:block;height:100%;background:var(--rx)}.ph span{font-size:.72rem;color:var(--mut);display:block;line-height:1.25}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}.hub>div{background:var(--bg);border:1px solid var(--rule);padding:.7em .4em;text-align:center;font-size:.82rem;line-height:1.25}
+.hub small{display:block;color:var(--mut);font-size:.68rem;margin-top:.2em}.hub .c{background:var(--rx);color:var(--bg);border-color:var(--rx);font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mt{display:grid;grid-template-columns:6.5em 1fr 1fr;gap:3px;font-size:.8rem;line-height:1.3}.mt>div{padding:.45em .6em;background:var(--bg)}
+.mt .h{font-weight:600;background:none;font-variant:small-caps;letter-spacing:.06em}.mt .l{color:var(--mut);background:none;font-weight:600}.mt .x{grid-column:1/-1;background:var(--rx);color:var(--bg);text-align:center;font-weight:600}
+@media (max-width:40em){.ph{grid-template-columns:1fr 1fr}.mt{grid-template-columns:5em 1fr 1fr;font-size:.74rem}.hub{font-size:.75rem}}
+.rp{display:grid;grid-template-columns:minmax(9em,13em) 1fr;gap:1.2em;align-items:center}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.dots i{aspect-ratio:1;background:var(--rule)}.dots i.on{background:var(--rx)}.rt{display:grid;grid-template-columns:1fr 1fr;gap:.9em}
+.rt b{display:block;font-weight:400;font-size:1.5rem;line-height:1.1}.rt span{display:block;font-size:.78rem;line-height:1.3;color:var(--mut);margin-top:.2em}
+@media (max-width:40em){.rp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="run">Relay | The Layer Beneath the Plate</div>
+<article>
 
-<!-- ═══════════════════════════════════════
-     COVER
-════════════════════════════════════════ -->
-<section class="cover">
-  <div class="cover-grid"></div>
-  <div class="cover-glow"></div>
-  <div class="wrap" style="position:relative;z-index:2;">
-    <div class="cover-eyebrow">Orcasho · Seed 2026</div>
-    <h1 class="cover-headline">
-      The upstream<br>
-      control layer<br>
-      <em>chronic care forgot.</em>
-    </h1>
-    <p class="cover-sub">
-      A closed-loop biochemical control system that stabilizes digestion and absorption
-      as the <b>upstream control point for chronic disease</b>  continuously adapting
-      patient protocols every 20 days through real-world feedback cycles.
-    </p>
-    <div class="cover-foot">
-      <span>~300 Patients</span><div class="dot"></div>
-      <span>India · US</span><div class="dot"></div>
-      <span>100% B2C</span><div class="dot"></div>
-      <span>Bootstrapped</span>
-    </div>
-    <p class="nx-since">Operating since January 2022 · launched January 2023 · funded by recurring patient revenue</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     THE REFRAME
-════════════════════════════════════════ -->
-<div class="reframe">
-  <div class="reframe-inner">
-    <p class="reframe-q">
-      Every chronic-care system you've ever seen treats gastro tract dysfunction as a symptom to suppress.
-    </p>
-    <div class="reframe-rule"></div>
-    <p class="reframe-a">
-      We treat it as a <em>control variable</em><br>to continuously manage.
-    </p>
-    <p style="margin-top:28px;font-size:.95rem;color:var(--muted);max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.75;">
-      That single reframe  from treatment target to control variable  is the
-      entire intellectual foundation of Orcasho. It makes a feedback loop possible
-      where a static protocol never can be.
-    </p>
-  </div>
+<div class="cover">
+<i>Orcasho</i>
+<h1>RELAY</h1>
+<p class="st">The Layer Beneath the Plate</p>
+<p style="font-size:.95rem">Our own AI layer for the gastrotract, built from our supplement prescriptions, our patients and our simulator. Two of our 300 patients in depth, as examples. Names withheld.</p>
+<p class="fine" style="margin-top:4rem">December 2026 | &copy; Orcasho | Proprietary</p>
 </div>
 
+<p class="lead">Frontier AI learns from text. Relay learns from patients, twenty days at a time.</p>
+<div class="tab"><div><b>~300</b><span>Patients</span></div><div><b>1,510+</b><span>Prescription to Feedback loops</span></div><div><b>20 days</b><span>Per cycle</span></div><div><b>101+</b><span>Supplement compounds</span></div></div>
+<div class="nd m" style="max-width:none;font-size:1rem;margin:1.4em 0"><b>No diet change. No restrictions.</b><br>Patients eat out, travel and keep their festivals. The protocol adapts around their lifestyle.</div>
 
-<!-- ═══ ADDED FROM LIVE PITCH: The Core Idea, in Time ═══ -->
-<section class="nx-sec" id="nx-days">
-  <div class="wrap">
-    <div class="sec-label">The Core Idea, in Time</div>
-    <h2 class="serif">A fixed protocol falls out of step with <em>a changing body.</em></h2>
-    <div class="nx-daybar reveal">
-      <div class="row"><div class="in"></div><div class="out"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="lbl"><div><b>25 days</b><br>inside the health system</div><div><b>340 days</b> outside it, where a fixed protocol drifts. Each gold block is one 20-day cycle.</div></div>
-    </div>
-  </div>
-</section>
+<div class="fig"><h4>Figure 1: Where we are on the map</h4>
+<div class="three">
+<div><h5>Past</h5><b>1 snapshot</b><span>One component, one capsule, one stool sample. The patient adapts: restrict food, avoid triggers.</span></div>
+<div class="n"><h5>Present: Relay</h5><b>20 days</b><span>Supplements chosen against the meal, alcohol, pharma medicines and the patient’s condition, re-read every cycle. The protocol adapts. No diet restrictions.</span></div>
+<div class="f"><h5>Future</h5><b>The layer</b><span>Real-world, local, ours. Other models plug into it. General AI cannot absorb it.</span></div>
+</div></div>
 
-<!-- ═══════════════════════════════════════
-     WHAT ORCASHO IS OPTIMIZING FOR
-════════════════════════════════════════ -->
-<section class="optimizing-sec">
-  <div class="wrap">
-<div class="sec-label" style="justify-content:center">The Objective</div>
-<div class="fl-block reveal"><div class="fl-tag">Typical chronic care: the patient adapts to the protocol</div><div class="flow-row"><div class="fl-node bad"><b>Restrict food</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Avoid triggers</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Change lifestyle</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Re-dose medication</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Fragile stability</b>Breaks when life varies</div></div></div>
-<div class="opt-rule"></div>
-    <h2 class="opt-headline">
-      Orcasho is designed around<br>a different objective.
-    </h2>
-    <div class="opt-statement">
-      Patient stability despite food variation, medication variation,
-      hormonal changes, travel, and day-to-day life.
-    </div>
-    <div class="fl-block reveal"><div class="fl-tag g">Orcasho: the protocol adapts to the patient</div><div class="flow-row" style="align-items:center"><div class="fl-node" style="flex:1.1"><b>Life keeps varying</b><div class="fl-chips" style="margin-top:8px"><span class="fl-chip">Food</span><span class="fl-chip">Medication</span><span class="fl-chip">Hormones</span><span class="fl-chip">Travel</span></div></div><div class="fl-arr"></div><div class="fl-node hl"><b>20-day feedback cycle</b>Protocol re-adjusts</div><div class="fl-arr"></div><div class="fl-node tl"><b>Consistent response</b>Same physiology, day after day</div></div><div class="fl-note" style="text-align:center">Goal: stability under real-world conditions, not perfect compliance.</div></div>
-<div class="fl-block"><div class="fl-tag">Same life, two systems</div><div style="border:1px solid var(--line2);background:rgba(242,233,216,.03);border-radius:6px;padding:16px 20px 10px"><svg viewBox="0 0 900 290" width="100%" role="img" aria-label="Typical chronic care: the response swings with life. Orcasho: the response stays steady, re-adjusted every 20 days." style="display:block;font-family:inherit"><text x="225" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#B65C4B">Typical chronic care: the patient adapts</text><text x="30" y="62" font-size="11.5" fill="#8B93A0">life varies (food, medication, hormones, travel)</text><path d="M30.0 110.0L36.5 99.9L43.0 91.7L49.5 86.6L56.0 85.0L62.5 86.4L69.0 89.4L75.5 92.5L82.0 94.4L88.5 94.7L95.0 93.8L101.5 92.7L108.0 92.9L114.5 95.7L121.0 101.5L127.5 109.9L134.0 119.7L140.5 129.1L147.0 136.3L153.5 139.9L160.0 139.7L166.5 136.3L173.0 131.0L179.5 125.7L186.0 121.5L192.5 119.2L199.0 118.5L205.5 118.3L212.0 117.3L218.5 114.3L225.0 108.7L231.5 100.9L238.0 92.2L244.5 84.3L251.0 78.9L257.5 77.3L264.0 79.6L270.5 85.3L277.0 92.6L283.5 100.0L290.0 105.9L296.5 109.6L303.0 111.2L309.5 111.8L316.0 112.7L322.5 115.2L329.0 119.7L335.5 125.9L342.0 132.9L348.5 138.7L355.0 142.0L361.5 141.4L368.0 136.9L374.5 129.4L381.0 120.3L387.5 111.5L394.0 104.6L400.5 100.4L407.0 98.7L413.5 98.5L420.0 98.6" fill="none" stroke="rgba(242,233,216,.38)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.0 190.0L36.5 174.2L43.0 161.3L49.5 153.2L56.0 150.7L62.5 152.9L69.0 157.6L75.5 162.4L82.0 165.5L88.5 166.0L95.0 164.5L101.5 162.8L108.0 163.2L114.5 167.5L121.0 176.6L127.5 189.9L134.0 205.3L140.5 220.1L147.0 231.3L153.5 237.0L160.0 236.6L166.5 231.3L173.0 223.1L179.5 214.6L186.0 208.1L192.5 204.5L199.0 203.3L205.5 203.0L212.0 201.5L218.5 196.7L225.0 187.9L231.5 175.7L238.0 162.0L244.5 149.6L251.0 141.2L257.5 138.6L264.0 142.3L270.5 151.1L277.0 162.7L283.5 174.3L290.0 183.5L296.5 189.3L303.0 191.9L309.5 192.9L316.0 194.3L322.5 198.1L329.0 205.2L335.5 215.1L342.0 225.9L348.5 235.2L355.0 240.2L361.5 239.4L368.0 232.3L374.5 220.4L381.0 206.1L387.5 192.4L394.0 181.5L400.5 174.8L407.0 172.2L413.5 172.0L420.0 172.2" fill="none" stroke="#B65C4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="258" font-size="12" fill="#8B93A0">fragile stability that breaks when life varies</text><text x="665" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#7FC2B6">Orcasho: the protocol adapts</text><text x="470" y="62" font-size="11.5" fill="#8B93A0">life varies (food, medication, hormones, travel)</text><path d="M470.0 110.0L476.5 99.9L483.0 91.7L489.5 86.6L496.0 85.0L502.5 86.4L509.0 89.4L515.5 92.5L522.0 94.4L528.5 94.7L535.0 93.8L541.5 92.7L548.0 92.9L554.5 95.7L561.0 101.5L567.5 109.9L574.0 119.7L580.5 129.1L587.0 136.3L593.5 139.9L600.0 139.7L606.5 136.3L613.0 131.0L619.5 125.7L626.0 121.5L632.5 119.2L639.0 118.5L645.5 118.3L652.0 117.3L658.5 114.3L665.0 108.7L671.5 100.9L678.0 92.2L684.5 84.3L691.0 78.9L697.5 77.3L704.0 79.6L710.5 85.3L717.0 92.6L723.5 100.0L730.0 105.9L736.5 109.6L743.0 111.2L749.5 111.8L756.0 112.7L762.5 115.2L769.0 119.7L775.5 125.9L782.0 132.9L788.5 138.7L795.0 142.0L801.5 141.4L808.0 136.9L814.5 129.4L821.0 120.3L827.5 111.5L834.0 104.6L840.5 100.4L847.0 98.7L853.5 98.5L860.0 98.6" fill="none" stroke="rgba(242,233,216,.38)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M470.0 190.0L476.5 189.7L483.0 189.3L489.5 189.0L496.0 188.7L502.5 188.4L509.0 188.1L515.5 187.9L522.0 187.7L528.5 187.5L535.0 187.3L541.5 187.2L548.0 187.1L554.5 187.0L561.0 187.0L567.5 187.0L574.0 187.1L580.5 187.2L587.0 187.3L593.5 187.4L600.0 187.6L606.5 187.8L613.0 188.1L619.5 188.3L626.0 188.6L632.5 188.9L639.0 189.2L645.5 189.6L652.0 189.9L658.5 190.2L665.0 190.6L671.5 190.9L678.0 191.2L684.5 191.5L691.0 191.8L697.5 192.0L704.0 192.3L710.5 192.5L717.0 192.6L723.5 192.8L730.0 192.9L736.5 193.0L743.0 193.0L749.5 193.0L756.0 193.0L762.5 192.9L769.0 192.8L775.5 192.6L782.0 192.4L788.5 192.2L795.0 192.0L801.5 191.7L808.0 191.5L814.5 191.2L821.0 190.8L827.5 190.5L834.0 190.2L840.5 189.8L847.0 189.5L853.5 189.2L860.0 188.9" fill="none" stroke="#7FC2B6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="470" y="258" font-size="12" fill="#8B93A0">a consistent response, day after day</text><line x1="548" x2="548" y1="140" y2="215" stroke="#E2C14A" stroke-dasharray="3 4"/><text x="548" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2C14A">20d</text><line x1="626" x2="626" y1="140" y2="215" stroke="#E2C14A" stroke-dasharray="3 4"/><text x="626" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2C14A">20d</text><line x1="704" x2="704" y1="140" y2="215" stroke="#E2C14A" stroke-dasharray="3 4"/><text x="704" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2C14A">20d</text><line x1="782" x2="782" y1="140" y2="215" stroke="#E2C14A" stroke-dasharray="3 4"/><text x="782" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E2C14A">20d</text></svg></div></div>
-<div class="opt-quote">
-      "Patients should not need to organize their lives around their condition.
-      The system should organize itself around the patient."
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     01  THE MECHANISM
-════════════════════════════════════════ -->
-<section id="mechanism">
-  <div class="wrap">
-    <div class="sec-label">01  Mechanism</div>
-    <h2 class="serif">The gastro tract is <em>upstream.</em><br>Everything else flows from it.</h2>
-    <p class="lead">
-      Digestion and absorption sit upstream of medication response, nutrient assimilation,
-      blood marker variation, and hormonal balance. <b>If the upstream is unstable,
-      nothing downstream can be reliably managed.</b>
-    </p>
-    <div class="plain-en" style="max-width:640px;">In plain terms: <b>if digestion is broken, nothing else can be fixed reliably</b>  medicines don't absorb properly, blood markers stay erratic, hormones stay off. Fix the gastro tract first, and everything downstream gets easier to manage.</div>
-
-    <div class="cv-diagram">
-      <div class="cv-row">
-        <div class="cv-box" id="cv-upstream">
-          <div class="cv-box-tag">Upstream  what Orcasho controls</div>
-          <h4>Digestive &amp; Absorption State</h4>
-          <div class="cv-items">
-            <div class="cv-item">Enzymatic environment</div>
-            <div class="cv-item">Mucosal integrity</div>
-            <div class="cv-item">Motility &amp; transit consistency</div>
-            <div class="cv-item">Ionic equilibrium (15 markers)</div>
-          </div>
-        </div>
-
-        <div class="cv-arrow">
-          <svg viewBox="0 0 24 64" fill="none" stroke="currentColor" stroke-width="1.5">
-            <line x1="12" y1="4" x2="12" y2="56"></line>
-            <path d="M6 50l6 10 6-10"></path>
-          </svg>
-          <div style="font-size:.65rem;color:var(--blue);margin-top:4px;">controls</div>
-        </div>
-
-        <div class="cv-box center" id="cv-center">
-          <div class="cv-box-tag">The 20-day feedback loop</div>
-          <h4>Protocol Adaptation</h4>
-          <div class="cv-center-note">Continuously adjusting</div>
-          <p style="font-size:.82rem;color:var(--muted);margin-top:10px;">
-            Every cycle: patient feedback → biochemical profile update → next intervention selected
-          </p>
-        </div>
-
-        <div class="cv-arrow">
-          <svg viewBox="0 0 24 64" fill="none" stroke="currentColor" stroke-width="1.5">
-            <line x1="12" y1="4" x2="12" y2="56"></line>
-            <path d="M6 50l6 10 6-10"></path>
-          </svg>
-          <div style="font-size:.65rem;color:var(--moss);margin-top:4px;">stabilizes</div>
-        </div>
-
-        <div class="cv-box" id="cv-downstream">
-          <div class="cv-box-tag">Downstream  what changes as a result</div>
-          <h4>Systemic Response</h4>
-          <div class="cv-items">
-            <div class="cv-item">Medication absorption consistency</div>
-            <div class="cv-item">Blood marker stabilization</div>
-            <div class="cv-item">Hormonal balance (TSH, lipids)</div>
-            <div class="cv-item">Food &amp; variation tolerance</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: Where Each Layer Sits on the Path ═══ -->
-<section class="nx-sec" id="nx-path">
-  <div class="wrap">
-    <div class="sec-label">Where Each Layer Sits on the Path</div>
-    <h2 class="serif">Cause on the left, effect on the right. <em>A stool test can only be taken from the far end.</em></h2>
-    <div class="nx-path reveal">
-      <div class="nx-pn"><b>Food + medicines</b>PPI, antacid, metformin, normal diet</div>
-      <div class="nx-pn hl"><b>Stomach gate</b>acid, chloride, buffering</div>
-      <div class="nx-pn"><b>Transit</b>the handoff from stomach to gastro tract</div>
-      <div class="nx-pn hl"><b>Duodenum</b>bicarbonate meets the acid</div>
-      <div class="nx-pn hl"><b>Small intestine</b>CO₂, ions, absorption</div>
-      <div class="nx-pn hl"><b>Colon microbiome</b>who thrives, given everything upstream</div>
-      <div class="nx-pn tl"><b>Stool sample</b>the only thing a microbiome test reads</div>
-    </div>
-    <div class="nx-span"><span class="up">Upstream: the cause</span><span class="down">Downstream: the effect</span></div>
-    <p class="nx-note reveal">Contents travel left to right through the gastro tract. Orcasho reads and adjusts the four highlighted gates, and sees it before: the simulator predicts every gate from the record, then feedback returns about every 20 days. A microbiome test sees it after, as a snapshot from one stool sample.</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     02  THE CYCLE
-════════════════════════════════════════ -->
-<section id="cycle">
-  <div class="wrap">
-    <div class="sec-label">02  The Feedback Loop</div>
-    <h2 class="serif">Not a protocol.<br>A <em>control system.</em></h2>
-    <p class="lead">
-      Every 20 days the system reads the patient's response across food variation,
-      medication changes, symptom shifts, and daily-life variation  then generates
-      the next protocol. The patient doesn't adapt to the system. <b>The system adapts to the patient.</b>
-    </p>
-    <div class="plain-en" style="max-width:640px;">In plain terms: <b>think of it like a thermostat, not a prescription pad.</b> Every 20 days it checks how the patient is actually doing and re-adjusts  it never just hands over one fixed plan and walks away.</div>
-  </div>
-  <div class="wrap" style="max-width:640px;margin-top:64px;">
-    <div class="cycle-stage">
-      <svg viewBox="0 0 540 540" class="cycle-svg">
-        <!-- outer ring -->
-        <circle cx="270" cy="270" r="230" fill="none" stroke="rgba(242,233,216,.06)" stroke-width="1"></circle>
-        <!-- animated dashed arc -->
-        <circle id="cycleArc" cx="270" cy="270" r="230" fill="none" stroke="rgba(217,164,65,.35)" stroke-width="2" stroke-dasharray="8 14" transform="rotate(-90 270 270)">
-          <animatetransform attributeName="transform" type="rotate" from="-90 270 270" to="270 270 270" dur="18s" repeatCount="indefinite"></animatetransform>
-        </circle>
-        <!-- inner ring -->
-        <circle cx="270" cy="270" r="105" fill="none" stroke="rgba(242,233,216,.06)" stroke-width="1"></circle>
-      </svg>
-      <div class="cycle-label-wrap">
-        <div class="cycle-node cn-top" id="cn1">
-          <div class="cycle-node-icon" style="color:var(--clay)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          </div>
-          <div class="cycle-node-title">Patient Feedback</div>
-          <div class="cycle-node-sub">Symptoms · Food response<br>Medication reaction</div>
-        </div>
-        <div class="cycle-node cn-right" id="cn2">
-          <div class="cycle-node-icon" style="color:var(--blue)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 9h6M9 13h4"></path></svg>
-          </div>
-          <div class="cycle-node-title">Biochemical Profile</div>
-          <div class="cycle-node-sub">15-dimensional<br>ionic state vector</div>
-        </div>
-        <div class="cycle-node cn-bottom" id="cn3">
-          <div class="cycle-node-icon" style="color:var(--moss)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"></path></svg>
-          </div>
-          <div class="cycle-node-title">Protocol Selected</div>
-          <div class="cycle-node-sub">From 70–100 compounds<br>via cosine similarity</div>
-        </div>
-        <div class="cycle-node cn-left" id="cn4">
-          <div class="cycle-node-icon" style="color:var(--lime)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"></path><path d="M12 8v4l3 3"></path></svg>
-          </div>
-          <div class="cycle-node-title">20-Day Cycle</div>
-          <div class="cycle-node-sub">At home · No clinical<br>visit required</div>
-        </div>
-        <div class="cycle-center">
-          <div class="cycle-center-n">20</div>
-          <div class="cycle-center-l">days per cycle</div>
-        </div>
-        <div style="position:absolute;left:50%;bottom:-42px;transform:translateX(-50%);white-space:nowrap;font-family:var(--mn);font-size:.66rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;">One treatment cycle = 3 months · Protocol adjusted every 20 days</div>
-      </div>
-    </div>
-  </div>
-<!-- ===== HOW EVERY PRESCRIPTION IS MADE (paste inside <section id="cycle">, after the cycle diagram) =====
-     Uses the page's own classes (fl-block, flow-row, fl-node, fl-arr, fl-tag, h3.serif, p.lead, reveal)
-     and its color variables, so it takes on whichever palette the file already has.
-     Works unchanged in both 23d.html and 23p.html. -->
-<style>
-.ocx-wrap{max-width:1080px;margin:96px auto 0;padding:0 clamp(24px,6vw,100px)}
-.ocx-wrap p.lead{margin-top:14px;font-size:clamp(.98rem,1.4vw,1.08rem)}
-.ocx-wrap .fl-block{margin-top:34px}
-.ocx-wrap .ocx-lane + .ocx-lane{margin-top:30px;padding-top:28px;border-top:1px solid var(--line)}
-.ocx-stack{flex:1.15;min-width:0;display:flex;flex-direction:column;gap:10px}
-.ocx-stack .fl-node{flex:1}
-.ocx-wrap .fl-node.ocx-sim{flex:1.1}
-.ocx-wrap .fl-node.ocx-past{border-color:var(--clay);background:var(--ink3);background:color-mix(in srgb,var(--clay) 9%,transparent)}
-.ocx-wrap .fl-node.ocx-past b{color:var(--clay2)}
-.ocx-return{margin-top:14px;display:flex;align-items:center;gap:12px;border:1px dashed var(--line2);border-radius:4px;
-  padding:10px 14px;font-family:var(--mn);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);line-height:1.5}
-.ocx-return::before{content:'\21BA';flex:0 0 auto;color:var(--clay2);font-size:1.05rem;letter-spacing:0}
-</style>
-
-<div class="ocx-wrap">
-  <h3 class="serif reveal">How every prescription is made</h3>
-  <p class="lead reveal">Before the first prescription the simulator has the history of all patients. From then on that history stays in place, and each prescription is predicted against it together with this patient’s own past.</p>
-
-  <div class="fl-block ocx-lane reveal">
-    <div class="fl-tag">Before the first prescription</div>
-    <div class="flow-row">
-      <div class="fl-node"><b>History of all patients</b>prescriptions, feedback, language reads</div>
-      <div class="fl-arr"></div>
-      <div class="fl-node hl ocx-sim"><b>Simulator</b>runs on history only, predicts</div>
-      <div class="fl-arr"></div>
-      <div class="fl-node tl"><b>Prescription 1</b>the predicted combination</div>
-    </div>
-  </div>
-
-  <div class="fl-block ocx-lane reveal">
-    <div class="fl-tag g">Every prescription after that</div>
-    <div class="flow-row">
-      <div class="ocx-stack">
-        <div class="fl-node"><b>History of all patients</b>kept behind, always there</div>
-        <div class="fl-node ocx-past"><b>This patient’s own past</b>earlier prescriptions, feedback, doses, details</div>
-      </div>
-      <div class="fl-arr"></div>
-      <div class="fl-node hl ocx-sim"><b>Simulator</b>runs on history and this patient’s past, predicts</div>
-      <div class="fl-arr"></div>
-      <div class="fl-node tl"><b>Prescription n</b>the predicted combination</div>
-      <div class="fl-arr"></div>
-      <div class="fl-node ocx-past"><b>Real feedback</b>scores, language read</div>
-    </div>
-    <div class="ocx-return">Feedback joins this patient’s past for the next prescription</div>
-  </div>
+<h2>I. The Problem</h2>
+<p class="lead">Supplements are sold one component at a time. Nobody shows what the same pill does inside different people (Figure 2), or how one drug behaves from one person and one day to the next (Figure 3).</p>
+<div class="fig"><h4>Figure 2: One pill, four stomachs</h4>
+<div class="ph">
+<div><em>Very high acid</em><b>pH 1.0</b><i><u style="width:1%"></u></i><span>Under 1% of an acid group charged</span></div>
+<div><em>Healthy, fasted</em><b>pH 2.5</b><i><u style="width:2%"></u></i><span>2% charged</span></div>
+<div><em>Low acid</em><b>pH 4.5</b><i><u style="width:67%"></u></i><span>67% charged</span></div>
+<div><em>On a PPI</em><b>pH 5.0</b><i><u style="width:86%"></u></i><span>86% charged</span></div>
 </div>
-<!-- ===== end block ===== -->
+<p class="k" style="margin:.6em 0 0">Same pill, same dose. Charge decides how a compound dissolves, binds and moves, and the stomach sets the charge. Bars show the charged share of a typical acid group at each pH.</p></div>
 
-</section>
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: How the Data Enters the Simulation ═══ -->
-<section class="nx-sec" id="nx-sim">
-  <div class="wrap">
-    <div class="sec-label">How the Data Enters the Simulation</div>
-    <h2 class="serif">Real record in. <em>Mechanistic simulation out.</em></h2>
-<div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>Prescription history</b>Repeated real-world combinations and their observed frequencies</div><div class="fl-arr"></div><div class="fl-node "><b>Response learning</b>A Random Forest finds recurring prescription-to-response relationships</div><div class="fl-arr"></div><div class="fl-node "><b>Python aggregation</b>Frequencies, patterns and response weights become structured inputs</div><div class="fl-arr"></div><div class="fl-node hl"><b>Four-gate simulation</b>Candidate combinations compared gate by gate: stomach, duodenum, small intestine, colon</div></div></div><p class="nx-note reveal">The percentages are observed inputs from the real prescription-response record, not simulation outputs. The simulation uses those empirical inputs together with the mechanistic model. The detailed encoding, thresholds and scoring are confidential.</p><p class="nx-note reveal">Supplements are the compounds in our library, the delivery vehicles. How each one is broken down and encoded is Orcasho IP and is not shown. Full overview: <a href="https://orcasho.com/interventionlayer/">orcasho.com/interventionlayer</a></p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     03  THE IP
-════════════════════════════════════════ -->
-<section id="ip">
-  <div class="wrap">
-    <div class="sec-label">03  Intellectual Property</div>
-    <h2 class="serif">Biochemistry translated into<br><em>a feedback algorithm.</em></h2>
-    <p class="lead" style="margin-top:16px">Chemistry training applied to physiology: symptom becomes control variable.</p><div class="fl-block reveal"><div class="flow-row"><div class="fl-node "><b>Patient</b>Symptoms + labs</div><div class="fl-arr"></div><div class="fl-node hl"><b>15-D ionic vector</b>Measurable state</div><div class="fl-arr"></div><div class="fl-node hl"><b>Cosine match</b>vs 70 to 100 compounds</div><div class="fl-arr"></div><div class="fl-node hl"><b>Protocol</b>Top-k combination</div><div class="fl-arr"></div><div class="fl-node tl"><b>Response logged</b>Every 20 days</div><div class="fl-arr"></div><div class="fl-node tl"><b>Memory</b>Fingerprint + cross-patient patterns</div></div></div>
-
-    <div class="ip-grid">
-      <div class="ip-cell" id="ip1">
-        <div class="ip-cell-tag">Layer 1  Representation</div>
-        <h4>Patient as a biochemical state vector</h4>
-        <p>A 15-number biochemical position, not a symptom list.</p>
-        <div class="ip-mono">
-          H⁺ · HCO₃⁻ · Na⁺ · K⁺ · Cl⁻ · Ca²⁺ · Mg²⁺<br>
-          NH₄⁺ · CO₂ · ROS · pH buffer<br>
-          O₂⁻ · Zn²⁺ · Fe²⁺/³⁺ · Mn²⁺
-        </div>
-        <div class="plain-en">In plain terms: <b>we turn a patient's body into 15 numbers</b> instead of a vague symptom list  so "better" or "worse" becomes something we can actually measure.</div>
-      </div>
-      <div class="ip-cell" id="ip2">
-        <div class="ip-cell-tag">Layer 2  Selection</div>
-        <h4>Compound selection via cosine similarity</h4>
-        <p>Pick the compounds whose ionic direction points closest to the target.</p>
-        <div class="ip-mono">
-          target_vector = Σ(symptom_vectors)<br>
-          score = cosine_similarity(compound_ions, target)<br>
-          protocol = top_k(score, library)
-        </div>
-        <div class="plain-en">In plain terms: <b>the system does the matching math for you</b>  picking whichever combination of safe compounds points closest to where that patient needs to go.</div>
-      </div>
-      <div class="ip-cell" id="ip3">
-        <div class="ip-cell-tag">Layer 3  Memory</div>
-        <h4>Within-patient intervention-response history</h4>
-        <p>Each cycle adds what changed and what worked. 10 to 20 cycles build a fingerprint.</p>
-        <div class="plain-en">In plain terms: <b>the system remembers every patient's history</b> and uses it  a new competitor starting today has zero of this memory, no matter how much money they raise.</div>
-      </div>
-      <div class="ip-cell" id="ip4">
-        <div class="ip-cell-tag">Layer 4  Scale</div>
-        <h4>Pattern recognition across patients</h4>
-        <p>300: patterns visible. 3,000: predictions. 30,000: predictive infrastructure.</p>
-        <div class="plain-en">In plain terms: <b>more patients literally makes the product better</b> for every patient after them  this is the compounding effect the rest of this deck keeps coming back to.</div>
-      </div>
-    </div>
-
-    <!-- vector strip -->
-    <div style="margin-top:48px;">
-      <div style="font-family:var(--mn);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">
-        Example: GERD (severity 4→3) target vector  15 ionic markers
-      </div>
-      <div class="vector-strip">
-        <div class="vector-cells" id="vecCells">
-          <!-- generated by JS -->
-        <div class="vec-cell" style="transition-delay: 0s;">
-      <div class="vi" style="color:var(--clay)">-0.70</div>
-      <div class="vb" style="height:25.2px;background:var(--clay);opacity:.55;" id="vb0"></div>
-      <div class="vl">H⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.03s;">
-      <div class="vi" style="color:var(--blue)">+0.70</div>
-      <div class="vb" style="height:25.2px;background:var(--blue);opacity:.55;" id="vb1"></div>
-      <div class="vl">HCO₃⁻</div>
-    </div><div class="vec-cell" style="transition-delay: 0.06s;">
-      <div class="vi" style="color:var(--blue)">+0.40</div>
-      <div class="vb" style="height:14.4px;background:var(--blue);opacity:.55;" id="vb2"></div>
-      <div class="vl">Na⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.09s;">
-      <div class="vi" style="color:var(--blue)">+0.30</div>
-      <div class="vb" style="height:10.799999999999999px;background:var(--blue);opacity:.55;" id="vb3"></div>
-      <div class="vl">K⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.12s;">
-      <div class="vi" style="color:var(--blue)">+0.50</div>
-      <div class="vb" style="height:18px;background:var(--blue);opacity:.55;" id="vb4"></div>
-      <div class="vl">Cl⁻</div>
-    </div><div class="vec-cell" style="transition-delay: 0.15s;">
-      <div class="vi" style="color:var(--blue)">+0.60</div>
-      <div class="vb" style="height:21.599999999999998px;background:var(--blue);opacity:.55;" id="vb5"></div>
-      <div class="vl">Ca²⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.18s;">
-      <div class="vi" style="color:var(--blue)">+0.40</div>
-      <div class="vb" style="height:14.4px;background:var(--blue);opacity:.55;" id="vb6"></div>
-      <div class="vl">Mg²⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.21s;">
-      <div class="vi" style="color:var(--clay)">-0.30</div>
-      <div class="vb" style="height:10.799999999999999px;background:var(--clay);opacity:.55;" id="vb7"></div>
-      <div class="vl">NH₄⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.24s;">
-      <div class="vi" style="color:var(--blue)">0.00</div>
-      <div class="vb" style="height:4px;background:var(--blue);opacity:.55;" id="vb8"></div>
-      <div class="vl">CO₂</div>
-    </div><div class="vec-cell" style="transition-delay: 0.27s;">
-      <div class="vi" style="color:var(--clay)">-0.50</div>
-      <div class="vb" style="height:18px;background:var(--clay);opacity:.55;" id="vb9"></div>
-      <div class="vl">ROS</div>
-    </div><div class="vec-cell" style="transition-delay: 0.3s;">
-      <div class="vi" style="color:var(--blue)">+0.70</div>
-      <div class="vb" style="height:25.2px;background:var(--blue);opacity:.55;" id="vb10"></div>
-      <div class="vl">pH buf</div>
-    </div><div class="vec-cell" style="transition-delay: 0.33s;">
-      <div class="vi" style="color:var(--clay)">-0.40</div>
-      <div class="vb" style="height:14.4px;background:var(--clay);opacity:.55;" id="vb11"></div>
-      <div class="vl">O₂⁻</div>
-    </div><div class="vec-cell" style="transition-delay: 0.36s;">
-      <div class="vi" style="color:var(--blue)">+0.30</div>
-      <div class="vb" style="height:10.799999999999999px;background:var(--blue);opacity:.55;" id="vb12"></div>
-      <div class="vl">Zn²⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.39s;">
-      <div class="vi" style="color:var(--blue)">+0.20</div>
-      <div class="vb" style="height:7.2px;background:var(--blue);opacity:.55;" id="vb13"></div>
-      <div class="vl">Fe²⁺</div>
-    </div><div class="vec-cell" style="transition-delay: 0.42s;">
-      <div class="vi" style="color:var(--blue)">+0.20</div>
-      <div class="vb" style="height:7.2px;background:var(--blue);opacity:.55;" id="vb14"></div>
-      <div class="vl">Mn²⁺</div>
-    </div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="fig"><h4>Figure 3: The same metformin, two different days</h4>
+<div class="mt">
+<div class="h"></div><div class="h">Person A</div><div class="h">Person B</div>
+<div class="l">Stomach acid</div><div>Very high</div><div>Low</div>
+<div class="l">Food</div><div>South Indian, home-cooked</div><div>Western, fatty</div>
+<div class="l">Age</div><div>30s</div><div>70s</div>
+<div class="l">Location</div><div>India</div><div>UK</div>
+<div class="l">Also taking</div><div>Cholesterol medicine</div><div>A PPI</div>
+<div class="l">This week</div><div>Well</div><div>Fever</div>
+<div class="x">Same metformin. Different reaction. Change the food and it changes again.</div>
+</div></div>
 
 
-<!-- ═══════════════════════════════════════
-     03.5  DIFFERENTIATION
-════════════════════════════════════════ -->
-<section id="differentiation">
-  <div class="wrap">
-    <div class="sec-label">Category Reality Check</div>
-    <h2 class="serif">We get compared to the wrong companies.<br><em>Here's why that's a category error.</em></h2>
-    <p class="lead" style="margin-top:16px">Three labels get reached for by default. None fits.</p>
+<h2>II. The Solution</h2>
+<p class="lead">We replace one component with the whole history (Figure 4). The simulator reads everything the person lives with (Figure 5) and re-chooses the supplements every twenty days (Figure 6).</p>
+<div class="fig"><h4>Figure 4: From one component to the whole history</h4>
+<p class="k" style="margin:.3em 0">Supplement industry</p>
+<div class="lane l4 a"><div>One component, for example magnesium</div><div>One dose, the same for everyone</div><div>Hope it works</div><div>No view of ion transfer in the gastrotract</div></div>
+<p class="k" style="margin:.8em 0 .3em">Relay</p>
+<div class="lane l4 b"><div>The person’s full history</div><div>Every item simulated together, gate by gate</div><div>We see how each one interacts with the rest</div><div>The right supplements, re-read every 20 days</div></div>
+<p class="k" style="margin:.6em 0 0">Vitamin D with metformin, with a fever, with a different meal: each case is simulated on its own. Any person, any meal, any combination.</p></div>
 
-    <div class="diff-grid" id="diffGrid">
-      <div class="diff-card" id="dc1">
-        <div class="diff-card-tag">Not Drug Discovery</div>
-        <h4>We don't discover molecules. We combine what already exists.</h4>
-        <div class="mini-lbl">Typical</div><div class="mini"><div class="fl-node bad"><b>Novel molecule</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Wet lab + 7 to 10 yr approval</b></div></div><div class="mini-lbl g">Orcasho</div><div class="mini"><div class="fl-node hl"><b>70 to 100 existing safe compounds</b></div><div class="fl-arr"></div><div class="fl-node hl"><b>Proprietary selection engine</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Re-optimized every 20 days</b></div></div><div class="fl-note">IP is the <b>selection and adaptation engine</b>. ~300 patients in under two years.</div>
-      </div>
-      <div class="diff-card" id="dc2">
-        <div class="diff-card-tag">Not Generic AI</div>
-        <h4>The AI is not a wrapper. It's not even the core.</h4>
-        <div class="mini-lbl">Typical</div><div class="mini"><div class="fl-node bad"><b>Prompt</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>General-purpose LLM</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Generic answer</b></div></div><div class="mini-lbl g">Orcasho</div><div class="mini"><div class="fl-node hl"><b>15-D state model</b></div><div class="fl-arr"></div><div class="fl-node hl"><b>Compound-selection math</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Runs on our own infrastructure</b></div></div><div class="fl-note">The AI is <b>proprietary and local</b>. Cloud AI never touches the decision layer.</div>
-      </div>
-      <div class="diff-card" id="dc3">
-        <div class="diff-card-tag">Not a Gastro-Tract Health App</div>
-        <h4>We are not a probiotic subscription or a symptom tracker.</h4>
-        <div class="mini-lbl">Typical</div><div class="mini"><div class="fl-node bad"><b>Static product</b></div><div class="fl-arr"></div><div class="fl-node bad"><b>Ship and stop</b></div></div><div class="mini-lbl g">Orcasho</div><div class="mini"><div class="fl-node hl"><b>Protocol</b></div><div class="fl-arr"></div><div class="fl-node hl"><b>Patient response</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Blood work + hospital records</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Protocol changes</b></div></div><div class="fl-note">A <b>closed loop</b>, verified beyond self-report.</div>
-      </div>
-    </div>
-
-    <div class="diff-stack" id="diffStack"><div><h4>Built from patients. Not from the internet.</h4><div class="mini"><div class="fl-node hl"><b>~300 patients</b></div><div class="fl-arr"></div><div class="fl-node "><b>9 to 24 months of 20-day cycles</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Proprietary longitudinal dataset</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Sharper model for the next patient</b></div></div><div class="fl-note">Nothing in the core model is scraped. A competitor cannot download this.</div></div><div class="lanes"><div class="lane"><div class="fl-tag g">Local / proprietary</div><div class="flow-row"><div class="fl-node hl"><b>State model</b></div><div class="fl-arr"></div><div class="fl-node hl"><b>Selection engine</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Protocol</b></div></div></div><div class="lane cloud"><div class="fl-tag">Cloud AI, workflow only</div><div class="flow-row"><div class="fl-node "><b>Reminders</b></div><div class="fl-arr"></div><div class="fl-node "><b>Support triage</b></div><div class="fl-arr"></div><div class="fl-node "><b>Scheduling</b></div></div></div></div></div>
-  </div>
-</section>
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: Built In-House ═══ -->
-<section class="nx-sec" id="nx-local">
-  <div class="wrap">
-    <div class="sec-label">Built In-House</div>
-    <h2 class="serif">Everything runs locally. <em>No external APIs.</em></h2>
-<div class="nx-grid nx-g3"><div class="nx-card reveal"><div class="nx-tag">Kept completely local</div><h4>Decoding, modelling, simulation</h4><p>Prescription decoding. The Random Forest analysis. The state model and compound selection. The four-gate simulation. The reading of consultation feedback. No external API or third-party model is called at any step of the decoding pipeline.</p></div><div class="nx-card reveal"><div class="nx-tag">Our own language model</div><h4>Built for Orcasho feedback</h4><p>Consultation feedback is Orcasho’s own, collected the Orcasho way, so we built our own language model that follows the Orcasho framework and decodes feedback into response signals. The model and its method are Orcasho IP.</p></div><div class="nx-card reveal"><div class="nx-tag">Why it matters</div><h4>Not on the internet, not rented</h4><p>The record is not on the internet and the models are not rented. A competitor cannot download it, call it or reproduce it.</p></div></div>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: Alongside PK/PD, PBPK and Microbiome Tests ═══ -->
-<section class="nx-sec" id="nx-alongside">
-  <div class="wrap">
-    <div class="sec-label">Alongside PK/PD, PBPK and Microbiome Tests</div>
-    <h2 class="serif">Not instead of them. <em>Alongside them.</em></h2>
-<div class="nx-grid nx-g3"><div class="nx-card reveal"><div class="nx-tag">PK/PD and PBPK</div><h4>Size a drug</h4><p>Dose in, blood level out, for one drug and an average virtual patient. They need a dose and a time, and do not follow the patient over time.</p></div><div class="nx-card reveal"><div class="nx-tag">Orcasho</div><h4>Finds the question</h4><p>We read everything the patient takes together, as they are (their real medicines, PPI taper and diet), see which way each item pushes the gastro tract at four stops, and redo it every 20 days. We find the pair, the stop and the moment that need modelling, hand them over, and learn from what the patient reports.</p></div><div class="nx-card reveal"><div class="nx-tag">Microbiome tests</div><h4>Read downstream</h4><p>A stool read shows the downstream footprint. Orcasho works upstream, at the four gates, with no dietary restriction. A stool read cannot see the cause, and the two layers complement each other.</p></div></div>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: Who Comes to Us ═══ -->
-<section class="nx-sec" id="nx-who">
-  <div class="wrap">
-    <div class="sec-label">Who Comes to Us</div>
-    <h2 class="serif">Many streams. <em>One entry point: gastro tract dysfunction.</em></h2>
-<div class="nx-grid nx-g3"><div class="nx-card reveal"><div class="nx-tag">Life stage and hormones</div><h4></h4><p>Pre-pregnancy, pregnancy, post-pregnancy, PCOS and PCOD, age-linked decline.</p></div><div class="nx-card reveal"><div class="nx-tag">Medicines carried</div><h4></h4><p>Immunosuppressants, blood pressure, cholesterol, thyroid, diabetes, heavy medication history.</p></div><div class="nx-card reveal"><div class="nx-tag">Conditions</div><h4></h4><p>Autoimmune, psychiatric, post-chemotherapy recovery, sleep disruption.</p></div></div><div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>After the usual routes</b>Pharmaceutical and Ayurvedic medicines, microbiome tests, dietitians, other tests. The problem is still there.</div><div class="fl-arr"></div><div class="fl-node hl"><b>Entry: gastro tract dysfunction</b>Reflux, bloating, constipation, bowel irregularity</div><div class="fl-arr"></div><div class="fl-node tl"><b>Stage 1: stabilize the gastro tract</b>Everything else is built on a stable gastro tract</div><div class="fl-arr"></div><div class="fl-node tl"><b>Stage 2: support chronic care</b>Supplement combinations support the medicines they already take</div></div></div><p class="nx-note reveal">Each patient carries a different mix. The loop works around the gastro tract first, then moves outward, one 20-day cycle at a time, with a doctor signing every prescription. Medicine changes follow clinical feedback and are decided by the doctor, never the model.</p>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: Clinical Use Case ═══ -->
-<section class="nx-sec" id="nx-usecase">
-  <div class="wrap">
-    <div class="sec-label">Clinical Use Case</div>
-    <h2 class="serif">Start with the gastro tract. <em>Then support what it affects.</em></h2>
-<div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">Where we start</div><h4>Chronic, long-standing cases</h4><p>Adults with chronic reflux, bloating, constipation or burning, symptoms for six months or more despite standard care, many on PPIs or antacids.</p></div><div class="nx-card reveal"><div class="nx-tag">How we go</div><h4>One three-month programme</h4><p>A three-month programme is four to five 20-day cycles: foundation for acid and stomach, rotate and keep what adapted, small intestine strength, absorption of food and medicines, then downstream markers.</p></div></div><div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node hl"><b>Cycle 1</b>Acid and stomach foundation</div><div class="fl-arr"></div><div class="fl-node "><b>Cycle 2</b>Rotate, keep what adapted</div><div class="fl-arr"></div><div class="fl-node "><b>Cycle 3</b>Small intestine strength</div><div class="fl-arr"></div><div class="fl-node "><b>Cycle 4</b>Absorption of food and medicines</div><div class="fl-arr"></div><div class="fl-node tl"><b>Cycle 5</b>Downstream markers</div></div></div><p class="nx-note reveal">The order is set per patient by the model and the doctor. The sequence above is illustrative.</p>
-  </div>
-</section>
-
-<section class="nx-sec" id="nx-compare">
-  <div class="wrap">
-    <div class="sec-label">How We Compare</div>
-    <h2 class="serif">Every patient is their own comparison, <em>from a long-standing start.</em></h2>
-    <div class="nx-stats nx-s2 reveal">
-      <div class="nx-stat"><div class="n">Years</div><p>These are the patients who come to us: suffering for a minimum of six months, and often for many years, despite standard care. Most arrive after years, with PPIs for 6, 10 or 15. The most chronic of the chronic.</p></div>
-      <div class="nx-stat"><div class="n">~300</div><p>patients and 1,510+ feedback entries show the same pattern through travel, holidays, illness and eating out.</p></div>
-    </div>
-    <p class="nx-note reveal">The starting state is recorded at intake: medicines, doses, conditions, food pattern, routes tried. Each cycle is read against it.</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     04  HOW WE GREW (B2C)
-════════════════════════════════════════ -->
-<section id="growth">
-  <div class="wrap">
-    <div class="sec-label">04  Growth Model</div>
-    <h2 class="serif">Built B2C first.<br><em>Entirely on word of mouth.</em></h2>
-    <p class="lead">
-      No institutional partnership, no clinical trial infrastructure, no sales team.
-      Orcasho's first 300 patients came through Instagram content, patient referrals,
-      and doctor referrals. 39%  a verified figure  came through patient referrals alone,
-      with no referral incentive in place. The system's outcomes drove the growth.
-    </p>
-
-    <div class="channel-stage" id="channels">
-      <div class="channel-row ch-ig" id="ch1">
-        <div class="ch-name">Instagram &amp; Social<span>Primary acquisition</span></div>
-        <div class="ch-bar-wrap"><div class="ch-bar-bg"><div class="ch-bar-fill" data-w="51" style="width:0%"></div></div></div>
-        <div class="ch-pct">~51%</div>
-      </div>
-      <div class="channel-row ch-ref" id="ch2">
-        <div class="ch-name">Patient Referrals<span>Outcome-driven · zero CAC</span></div>
-        <div class="ch-bar-wrap"><div class="ch-bar-bg"><div class="ch-bar-fill" data-w="39" style="width:0%"></div></div></div>
-        <div class="ch-pct">39%</div>
-      </div>
-      <div class="channel-row ch-doc" id="ch3">
-        <div class="ch-name">Doctor Referrals<span>Clinical confidence</span></div>
-        <div class="ch-bar-wrap"><div class="ch-bar-bg"><div class="ch-bar-fill" data-w="10" style="width:0%"></div></div></div>
-        <div class="ch-pct">~10%</div>
-      </div>
-    </div>
-
-    <div class="bigstat reveal"><div class="n">39%</div><div class="l">referred by another patient, with no referral incentive</div></div>
-
-    <div class="flywheel-wrap" id="flywheel">
-      <div class="flywheel-cap">The Compounding Loop  More Patients = More Data</div>
-
-      <!-- radial diagram: desktop / tablet -->
-      <div class="flywheel-ring">
-        <svg viewBox="0 0 460 460">
-          <circle cx="230" cy="230" r="180" fill="none" stroke="rgba(242,233,216,.08)" stroke-width="1"></circle>
-          <circle id="fwArc" cx="230" cy="230" r="180" fill="none" stroke="rgba(217,164,65,.35)" stroke-width="2" stroke-dasharray="6 12">
-            <animatetransform attributeName="transform" type="rotate" from="0 230 230" to="360 230 230" dur="26s" repeatCount="indefinite"></animatetransform>
-          </circle>
-          <path d="M255,62 A170,170 0 0,1 398,205" fill="none" stroke="rgba(217,164,65,.55)" stroke-width="2" marker-end="url(#fwArrow)"></path>
-          <path d="M398,255 A170,170 0 0,1 255,398" fill="none" stroke="rgba(217,164,65,.55)" stroke-width="2" marker-end="url(#fwArrow)"></path>
-          <path d="M205,398 A170,170 0 0,1 62,255" fill="none" stroke="rgba(217,164,65,.55)" stroke-width="2" marker-end="url(#fwArrow)"></path>
-          <path d="M62,205 A170,170 0 0,1 205,62" fill="none" stroke="rgba(217,164,65,.55)" stroke-width="2" marker-end="url(#fwArrow)"></path>
-          <defs>
-            <marker id="fwArrow" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
-              <path d="M0,0 L9,4.5 L0,9 z" fill="rgba(217,164,65,.9)"></path>
-            </marker>
-          </defs>
-        </svg>
-        <div class="fw-center">
-          <div class="fw-center-eyebrow">No Ceiling</div>
-          <div class="fw-center-word">Self-<br>Reinforcing</div>
-        </div>
-        <div class="fw-node fw-1"><div class="fw-badge">1</div><div class="fw-t">More Patients Join</div></div>
-        <div class="fw-node fw-2"><div class="fw-badge">2</div><div class="fw-t">More 20-Day Cycles → More Data</div></div>
-        <div class="fw-node fw-3"><div class="fw-badge">3</div><div class="fw-t">Sharper, More Personalized Protocols</div></div>
-        <div class="fw-node fw-4"><div class="fw-badge">4</div><div class="fw-t">Better Outcomes → Word of Mouth</div></div>
-      </div>
-
-      <!-- stacked fallback: mobile -->
-      <div class="flywheel-list">
-        <div class="fwl-step reveal"><div class="fwl-badge">1</div><div class="fwl-text">More Patients Join</div></div>
-        <div class="fwl-arrow">↓</div>
-        <div class="fwl-step reveal"><div class="fwl-badge">2</div><div class="fwl-text">More 20-Day Cycles → More Data</div></div>
-        <div class="fwl-arrow">↓</div>
-        <div class="fwl-step reveal"><div class="fwl-badge">3</div><div class="fwl-text">Sharper, More Personalized Protocols</div></div>
-        <div class="fwl-arrow">↓</div>
-        <div class="fwl-step reveal"><div class="fwl-badge">4</div><div class="fwl-text">Better Outcomes → Word of Mouth</div></div>
-        <div class="fwl-arrow">↺ back to Step 1</div>
-      </div>
-
-      <p class="flywheel-sub">Every new patient makes the system smarter for the next one. No institutional partner needed.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     05  PROOF
-════════════════════════════════════════ -->
-<section id="proof">
-  <div class="wrap">
-    <div class="sec-label">05  Clinical Evidence</div>
-    <h2 class="serif">Not self-report.<br><em>Independent clinical documentation.</em></h2>
-    <p class="lead">
-      Two patients. Two independent hospital systems.
-      No financial relationship with Orcasho.
-      The findings document what happens when the upstream control variable stabilizes.
-    </p>
-
-    <!-- Longitudinal clinical outcomes report -->
-    <div class="longitudinal-link reveal">
-      <div class="longitudinal-link-copy">
-        <div class="longitudinal-link-tag">Supporting Longitudinal Evidence · 2024–2026</div>
-        <div class="longitudinal-link-title">Longitudinal Clinical Outcomes Report</div>
-        <div class="longitudinal-link-desc">
-          A separate clinical outcomes report covering 4 patients observed for 9–24 months,
-          with patient-level blood-marker trajectories, independent endoscopic findings,
-          treatment-cycle logs, and cohort-level outcome summaries. The report identifies
-          the clinical and diagnostic facilities from which the underlying data were sourced.
-        </div>
-      </div>
-      <a class="longitudinal-link-btn"
-         href="https://orcasho.com/longitudinal/"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Open Orcasho Longitudinal Clinical Outcomes Report">
-        Open the longitudinal report →
-      </a>
-    </div>
-
-    <div style="margin-top:28px;padding:18px 20px;border:1px solid rgba(242,201,76,.45);border-radius:14px;background:rgba(242,201,76,.08);box-shadow:inset 4px 0 0 #f2c94c;">
-      <div style="margin-top:28px;padding:18px 20px;border:1px solid rgba(255,214,10,.55);background:rgba(255,214,10,.08);border-radius:12px;line-height:1.7;max-width:72ch;">
-  <p style="margin:0;font-size:.86rem;color:var(--text);">
-    <strong style="color:#ffd60a;">These are four patients randomly taken from ~300 patients</strong>, presented to explain the effects.
-    <strong style="color:#ffd60a;">They illustrate the pattern and are not the full cohort.</strong>
-  </p>
+<div class="fig"><h4>Figure 5: What the simulator reads, and what it chooses</h4>
+<div class="io">
+<div class="in2">
+<div><b>Food and alcohol</b>Indian, Japanese, Mexican, Russian and US dishes, beer and wine. Bland, spicy or fatty. Timing around the meal.</div>
+<div><b>Pharma medicines</b>PPIs, metformin, statins, blood pressure, thyroid. Dose and frequency. Interactions flagged.</div>
+<div><b>The patient</b>Reflux, bloating, constipation. Stomach acid level. Own past and feedback.</div>
+<div><b>Supplements</b>The candidates: 101+ compounds, dose and number of pills.</div>
+<div><b>The gastrotract reference</b>Probe values from healthy volunteers set the pH at each gate.</div>
 </div>
-    </div>
+<div class="ar">›</div>
+<div class="sim"><b>Simulator</b>Stomach › Duodenum<br>Small intestine › Colon<br>Markers at each gate<br><i>Runs locally</i></div>
+<div class="ar">›</div>
+<div class="out2"><b>Supplements: the actuators</b>The next combination, chosen from the 101+ compounds. A doctor signs it.</div>
+</div>
+<div class="lp" style="margin-top:.8em">Everything is read. Only supplements are chosen. The model never changes a pharma medicine. Any change is the patient’s own decision, read from the blood report.</div></div>
+<div class="fig"><h4>Figure 6: One 20-day cycle</h4>
+<div class="lane l5 b">
+<div><b>1 Feedback</b><small>A care team member speaks with the patient. Our own language analysis reads it with the last prescription.</small></div>
+<div><b>2 Simulator</b><small>Predicts the next supplement combination from the patient’s state and the record.</small></div>
+<div><b>3 Doctor</b><small>Verifies and signs the supplements.</small></div>
+<div><b>4 Real life</b><small>20 days, no diet restrictions. Food and travel carry on. Medicines carry on, and the patient decides any change from the blood report.</small></div>
+<div><b>5 Response</b><small>Read against the day-one target, hit or miss.</small></div>
+</div>
+<div class="chips"><span>Stomach</span>›<span>Duodenum</span>›<span>Small intestine</span>›<span>Colon</span><em style="font-size:.76rem;color:var(--mut)">the four gates the simulator runs</em></div>
+<div class="lp">↺ Back to 1, about every 20 days. Every cycle joins the history of all patients.</div>
+<div class="hs"><div><b>Prescription 1</b>The history of all patients</div><div><b>Every prescription after</b>That history plus this patient’s own past</div></div></div>
 
-    <!-- Patient voice -->
-    <div class="pv-block reveal">
-      <div class="pv-quote">"I'm not excited because I feel better. I'm excited because I feel the same way two days in a row  for the first time in three years."</div>
-      <div class="pv-attr">Ms. P · 38F · Breast cancer survivor · Tamoxifen · After Cycle 3</div>
-      <div class="pv-obs">
-        <b>Key observation:</b> Stability reported despite normal variation in food intake, medication schedules, and daily living conditions. The protocol adapted around her life  not the other way around.
-      </div>
-    </div>
+<h2>III. The Gap</h2>
+<p class="lead">Chemistry alone is not the real gastrotract. We closed the difference with real patients (Figure 7), in a space no trial can walk (Figure 8). Care sees 25 days a year and life is the other 340 (Figure 9). Other tools model one slice each (Figure 10), and a trial freezes the mix while life moves (Figure 11).</p>
+<div class="fig"><h4>Figure 7: How the gap between chemistry and the real gastrotract is closed</h4>
+<div class="lane l3 src">
+<div><b>1 · Chemistry</b><small>Gastrotract chemistry built gate by gate from first principles</small></div>
+<div><b>2 · Academic values</b><small>Realistic probe values from decades of published data</small></div>
+<div class="hi"><b>3 · The real world</b><small>Prescription plus feedback, 3.5+ years, our team, B2C patients</small></div>
+</div>
+<div class="dn">↓</div>
+<div class="nd"><b>The gap we closed</b><br>Where the real gastrotract differs from chemistry and from academic values</div>
+<div class="dn">↓</div>
+<div class="nd m"><b>The Orcasho model</b><br>Tuned to the real gastrotract, and re-tuned with every patient and every cycle</div></div>
+<div class="tab" style="grid-template-columns:1fr"><h4>Figure 8: The search space</h4>
+<div><b>4 × 10²⁴</b><span>Ways to pick 3 to 27 supplements from 101, before dose, timing, the meal or pharma medicines. The library is already larger.</span></div></div>
+<p class="cap">No trial can walk that space and no static dataset covers it. Only a simulator whose rules are physical chemistry, calibrated by a loop that keeps meeting patients, can search it.</p>
+<div class="fig"><h4>Figure 9: A year of a patient’s life</h4>
+<div class="bar"><b style="flex:0 0 7%">25</b><s class="cyc"></s></div>
+<div class="ends"><span>Days care can see</span><span>340 days of real life. Each orange block is one Relay cycle</span></div></div>
+<div class="fig"><h4>Figure 10: Five conditions of real life, scored</h4>
+<div class="tw"><table class="gv">
+<tr><th></th><th>PK and PBPK</th><th>Capsule twin</th><th>Microbiome test</th><th class="r">Relay</th></tr>
+<tr><td>Food changes daily</td><td><i class="o h"></i></td><td><i class="o h"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>A combination of 10 to 27 supplements</td><td><i class="o"></i></td><td><i class="o h"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Nothing inside the gastrotract at home</td><td><i class="o f"></i></td><td><i class="o"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Decision repeats for 9 to 24 months</td><td><i class="o"></i></td><td><i class="o h"></i></td><td><i class="o"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Judged against own baseline</td><td><i class="o"></i></td><td><i class="o f"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Pharma medicines taken too</td><td><i class="o h"></i></td><td><i class="o"></i></td><td><i class="o"></i></td><td><i class="o f"></i></td></tr>
+</table></div>
+<p class="k" style="margin-top:.6em"><i class="o f" style="width:11px;height:11px;margin:0 4px 0 0"></i>Built <i class="o h" style="width:11px;height:11px;margin:0 4px 0 12px"></i>Partly <i class="o" style="width:11px;height:11px;margin:0 4px 0 12px"></i>Not built</p></div>
+<p class="cap">In our December 2026 review of PK and PBPK, capsule twin and microbiome approaches, we found none that models a multi-supplement prescription along the whole gastrotract, tests it against meals and closes the loop with patient reports.</p>
+<div class="fig"><h4>Figure 11: Life keeps changing. A trial freezes the mix.</h4>
+<div class="tl"><em>Real life</em><div class="r"><span>Reflux</span><span>Food changes</span><span>New medicine</span><span>Fever, travel</span><span>Something new</span></div></div>
+<div class="tl"><em>Controlled trial</em><div class="r"><span class="g">Supplement mix ABC, held fixed</span></div></div>
+<div class="tl"><em>Orcasho</em><div class="r"><span class="a1">ABC</span><span class="a2">ABD</span><span class="a3">BDE</span><span class="a1">CDE</span><span class="a2">Next</span></div></div>
+<p class="k" style="margin:.5em 0 0">Day 0, 20, 40, 60, then onward.</p></div>
+<p class="cap">94.3% of real patients take other medicines, and many trials exclude them (Tan et al., Lancet Healthy Longevity, 2022). Regulators now accept changes planned in advance (FDA 2019 and 2024, ICH draft 2025).</p>
 
-    <!-- Endoscopy evidence -->
-    <div style="margin-top:64px;">
-      <div style="font-family:var(--mn);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:8px;">Case 1  Mrs Swapna, 39F · GERD Grade A · Two independent hospitals · 8 months</div>
-      <div class="endo-grid">
-        <div class="endo-col before">
-          <div class="endo-head">Before · June 2025 · Hospital 1</div>
-          <div class="endo-row"><span class="endo-site">OG Junction</span><span class="endo-val">Hyperemic · GERD Grade A</span></div>
-          <div class="endo-row"><span class="endo-site">Fundus</span><span class="endo-val">Erosions noted</span></div>
-          <div class="endo-row"><span class="endo-site">Pylorus</span><span class="endo-val">Edematous</span></div>
-          <div class="endo-row"><span class="endo-site">Duodenum D1</span><span class="endo-val">Duodenitis ++</span></div>
-          <div class="endo-row"><span class="endo-site">Antrum</span><span class="endo-val">Gastritis ++</span></div>
-        </div>
-        <div class="endo-arrow">→</div>
-        <div class="endo-col after">
-          <div class="endo-head">After · March 2026 · Sparsh Hospital</div>
-          <div class="endo-row"><span class="endo-site">OG Junction</span><span class="endo-val healed">Normal · No reflux finding</span></div>
-          <div class="endo-row"><span class="endo-site">Fundus</span><span class="endo-val healed">Normal · 100% healed</span></div>
-          <div class="endo-row"><span class="endo-site">Pylorus</span><span class="endo-val healed">Normal · 100% healed</span></div>
-          <div class="endo-row"><span class="endo-site">Duodenum D1</span><span class="endo-val healed">Normal · 100% healed</span></div>
-          <div class="endo-row"><span class="endo-site">Antrum</span><span class="endo-val">Partial improvement</span></div>
-        </div>
-      </div>
-    </div>
+<h2>IV. The Proof: Two Patients</h2>
+<p class="lead">Two of our 300, taken as examples (Figure 12). Neither was put on a diet: Patient 1’s food barely moved, Patient 2’s changed completely with a move to the UK, and the result held. Before the prescription the plate decided the result. After it, every meal gave nearly the same one (Figure 13), and the stomach resilience rose (Figure 14).</p>
+<div class="fig"><h4>Figure 12: The two patients</h4>
+<div class="pair">
+<div class="tab pt"><h4>Patient 1 · India</h4>
+<div><b>1.4 → 9.5</b><span>Stomach resilience over 385 days</span></div>
+<div><b>20 → 10 mg</b><span>PPI, cut by the patient, step by step</span></div>
+<div><b>21%</b><span>Of meals eaten out</span></div>
+<div><b>1.000</b><span>Dose held through a week of dengue</span></div>
+<p class="cx">Arrived with a failed eradication kit, 13 years of daily antacid and severe constipation. The diet barely moved. Antacid is now once or twice in 20 days.</p></div>
+<div class="tab pt"><h4>Patient 2 · Malaysia to the UK</h4>
+<div><b>1.2 → 8.6</b><span>Stomach resilience over 263 days</span></div>
+<div><b>4 → 0</b><span>Daily acid symptoms</span></div>
+<div><b>26%</b><span>Of meals eaten out</span></div>
+<div><b>0.981</b><span>Dose held through three days of diarrhoea</span></div>
+<p class="cx">Arrived with severe reflux, very high acid and 4 months of PPIs and antacids. She stopped them herself on day 1. Her food changed completely in the move (Indian home-style 69% to 53%, 18% Western added) and the resilience kept rising.</p></div>
+</div></div>
+<div class="fig"><h4>Figure 13: Every meal, one result</h4>
+<p class="k"><i style="background:var(--food)"></i>Food alone<i style="background:var(--rx)"></i>With the prescription. Score for how settled the gastrotract is, 0 to 1.</p>
+<div class="pair"><div><h5>Patient 1</h5><svg id="m1" viewBox="0 0 360 265" role="img" aria-label="Patient 1 gastrotract score by meal. Food alone: spicy 0.355, fatty 0.236, feast 0.170, restaurant 0.203. With prescription: 0.239, 0.228, 0.228, 0.231."></svg></div>
+<div><h5>Patient 2</h5><svg id="m2" viewBox="0 0 360 265" role="img" aria-label="Patient 2 gastrotract score by meal. Food alone: spicy 0.301, fatty 0.106, feast 0.120, restaurant 0.183. With prescription: 0.206, 0.196, 0.186, 0.198."></svg></div></div></div>
+<p class="cap">Food alone ranged 0.10 to 0.44 (Patient 1) and 0.03 to 0.42 (Patient 2). With the prescription: 0.22 to 0.24 and 0.19 to 0.22. Restaurant against home meals: 0.231 and 0.233, 0.198 and 0.208. 2,837 and 1,821 engine runs.</p>
+<div class="fig"><h4>Figure 14: The stomach resilience rose, and the acid symptoms and acid medicine came down</h4>
+<h5>Patient 1</h5><svg id="ppi" viewBox="0 0 700 330" role="img" aria-label="Patient 1 stomach resilience rising from 1.4 to 9.5 over 385 days, with antacid and PPI reductions marked"></svg>
+<h5>Patient 2</h5><svg id="vrx" viewBox="0 0 700 330" role="img" aria-label="Patient 2 stomach resilience rising from 1.2 to 8.6 over 263 days, with acid symptoms going from four to none"></svg></div>
+<div class="tab"><h4>Figure 15: The numbers that hold across both patients</h4>
+<div><b>18x</b><span>Stomach resilience with the supplements against the meal alone (9.52 against 0.54, 8.54 against 0.48)</span></div>
+<div><b>≤ 0.01</b><span>Gap between restaurant and home meals</span></div>
+</div>
+<div class="fig"><h4>Figure 16: Repeat orders, 91 for every 100 new patients</h4>
+<div class="rp"><div class="dots" id="dots"></div>
+<div class="rt">
+<div><b>0.91</b><span>Repeat orders per new patient</span></div>
+<div><b>267 of 293</b><span>Repeat orders on first orders, since January 2023</span></div>
+<div><b>38%</b><span>Of patients (112 of 293) ordered again at least once</span></div>
+<div><b>48%</b><span>Of all 560 orders are repeat orders</span></div>
+</div></div>
+<p class="k" style="margin:.7em 0 0">Each filled square is one repeat order for every 100 first orders.</p></div>
+<p class="cap">Every patient is counted, including those who miss their target.</p>
 
-    <!-- Blood markers -->
-    <div style="margin-top:64px;">
-      <div style="font-family:var(--mn);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:8px;">Case 2  Ms. Prabha, 38F · Post-chemo · Active Tamoxifen · Apollo Diagnostics · 12 months</div>
-      <p style="font-size:.88rem;color:var(--muted);margin-bottom:4px;">Tamoxifen is known to worsen lipid and thyroid markers. No dietary intervention prescribed.</p>
-      <table class="blood-table">
-        <tbody><tr><th>Marker</th><th>Oct 2024</th><th>Jun 2025</th><th>Oct 2025</th><th>Direction</th></tr>
-        <tr>
-          <td>TSH</td><td>10.0</td><td>6.68</td><td>5.42</td>
-          <td><div class="blood-trend"><span class="bt-dir down">↓</span><span class="bt-note">Without dose change</span></div></td>
-        </tr>
-        <tr>
-          <td>HDL Cholesterol</td><td>53</td><td>70</td><td>71</td>
-          <td><div class="blood-trend"><span class="bt-dir up">↑</span><span class="bt-note">Anti-atherogenic rise</span></div></td>
-        </tr>
-        <tr>
-          <td>LDL Cholesterol</td><td>91.1</td><td>93.1</td><td>73.4</td>
-          <td><div class="blood-trend"><span class="bt-dir down">↓</span><span class="bt-note">Optimal range</span></div></td>
-        </tr>
-        <tr>
-          <td>Albumin</td><td>3.47</td><td>4.00</td><td>4.10</td>
-          <td><div class="blood-trend"><span class="bt-dir up">↑</span><span class="bt-note">Normalized</span></div></td>
-        </tr>
-        <tr>
-          <td>Total T3</td><td>75</td><td>99.24</td><td>111.4</td>
-          <td><div class="blood-trend"><span class="bt-dir up">↑</span><span class="bt-note">Despite medication taper</span></div></td>
-        </tr>
-      </tbody></table>
-      <p style="margin-top:12px;font-size:.82rem;color:var(--muted);font-family:var(--mn);">
-        These improvements are consistent with the hypothesis that stabilizing digestive processing may improve downstream physiological function.
-      </p>
-    </div>
-  </div>
-</section>
+<h2>V. The Moat</h2>
+<p class="lead">Frontier labs are building intelligence that learns by doing. So are we, in the real world (Figure 17).</p>
+<p>Leopold Aschenbrenner’s <i>Situational Awareness</i> (June 2024) argues that frontier models are hitting a data wall, so labs move to self-play, reinforcement learning and simulated worlds, and guard their weights above all. We are building the same kind of intelligence, for one domain. Where they simulate, we have patients. It holds whatever else the patient takes (cholesterol, blood pressure or thyroid medicines), whatever the meal, whatever the country.</p>
+<div class="fig"><h4>Figure 17: The same recipe, in the real world</h4>
+<div class="mp">
+<div class="h"></div><div class="h">A frontier lab</div><div class="h">Relay, our own intelligence</div>
+<div class="l">The wall</div><div>Internet text runs out</div><div class="r">Our data was never online</div>
+<div class="l">Learning</div><div>Self-play and RL: try, fail, feedback</div><div class="r">20-day loop: supplements, reply, next supplements</div>
+<div class="l">The world</div><div>Simulated environments</div><div class="r">A real patient with real food and medicines</div>
+<div class="l">The twin</div><div>Simulation for physical science</div><div class="r">Four-gate simulator, tuned on real patients</div>
+<div class="l">Weights</div><div>Guarded by the lab</div><div class="r">Set by us, run locally</div>
+</div>
+<p class="k" style="margin:.5em 0 0">Left column: ideas from Aschenbrenner, <i>Situational Awareness</i>, 2024 (data wall, learning by doing, weights).</p></div>
+<div class="fig"><h4>Figure 18: Real patients, living in the real world</h4>
+<div class="mp">
+<div class="h"></div><div class="h">Physical AI and hospital records</div><div class="h">Relay</div>
+<div class="l">The source</div><div>Sensors and machines, or records kept to a standard</div><div class="r">A real patient living in the real world</div>
+<div class="l">The protocol</div><div>Standard protocols and standard medications</div><div class="r">No standard. We adapt to the real world and its real changes</div>
+<div class="l">Over time</div><div>Records with gaps</div><div class="r">9 to 24 months of the same people, across hundreds of patients, a reply every 20 days</div>
+<div class="l">The limit</div><div>You cannot put a sensor into a patient</div><div class="r">Nobody can buy the record</div>
+</div>
+<p class="k" style="margin:.5em 0 0">Others plug frontier models into sensors and machines to pull in physical-world data. Hospital records are built to a standard, so they follow the standard. Ours follows the patient.</p></div>
+<p>The combination space is new. Nobody else treats supplements as one combination against the meal and the patient’s pharma medicines, and nobody holds the record of changing one item and waiting twenty days.</p>
+<div class="fig"><h4>Figure 19: Where the line is</h4>
+<div class="loc">
+<div class="in"><h5>Local, always</h5><span>Every decision</span><span>The simulator</span><span>The feedback record</span></div>
+<div class="x">✕</div>
+<div class="out"><h5>Cloud AI, workflow only</h5><span>Reminders</span><span>Support triage</span><span>Scheduling</span></div>
+</div></div>
+<p class="cap">Cloud AI never touches the decision. What stays undisclosed is listed in Figure 21.</p>
+<div class="fig"><h4>Figure 20: Time is the moat</h4>
+<div class="mo"><em>Copy the infrastructure</em><div><u class="s">Intake, dashboard, go-to-market</u></div></div>
+<div class="mo"><em>Build the record</em><div><u class="l">3.5+ years of 20-day cycles · about 300 patients · 1,510+ Prescription to Feedback loops</u></div></div>
+<p class="k" style="margin:.4em 0 0">Capital buys the first bar. Only time buys the second, because biology does not run faster with more money.</p></div>
+<div class="fig"><h4>Figure 21: How to read the terms</h4>
+<div class="vs">
+<div><h5>Standard terms, used as in any textbook</h5><span>pH</span><span>Charge</span><span>Acid level</span><span>Probe values</span></div>
+<div class="b"><h5>Orcasho terms, named here and not defined</h5><span>The scores and units we report (stomach resilience, settled score, dose held)</span><span>Markers</span><span>Chemical encoding and mappings</span><span>Thresholds, scoring, parameters and weights</span><span>Selection rules</span><span>The language analysis and its method</span></div>
+</div>
+<div class="lp" style="margin-top:.8em">&copy; Orcasho 2026. Relay, its simulator and its methods are proprietary and protected. This paper reports structure and results, not implementation. No licence to use or reproduce any method is given or implied.</div></div>
+<p class="fine" style="margin-top:2em">Relay | December 2026 | Protocol details withheld</p>
+</article>
 
-
-<!-- ═══ ADDED FROM LIVE PITCH: Two Patients, from About 300 ═══ -->
-<section class="nx-sec" id="nx-outcomes">
-  <div class="wrap">
-    <div class="sec-label">Outcomes</div>
-    <h2 class="serif">Every patient has a target <em>from day one.</em></h2>
-<div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>Intake</b>Starting state recorded: medicines, doses, conditions, food pattern</div><div class="fl-arr"></div><div class="fl-node "><b>Target</b>Set from that starting state, for example PPI use down within a set number of days</div><div class="fl-arr"></div><div class="fl-node "><b>Every 20 days</b>Feedback read against the target, medicine use and symptoms logged</div><div class="fl-arr"></div><div class="fl-node "><b>Hit or miss</b>Recorded for every patient, above or below the target</div><div class="fl-arr"></div><div class="fl-node hl"><b>Next cycle</b>The protocol adjusts</div></div></div>
-<div class="nx-grid nx-g3" style="margin-top:28px"><div class="nx-card reveal"><h4>What is tracked</h4><p>PPI, antacid, laxative and metformin use and frequency, symptom scores, and blood markers where the patient shares them.</p></div><div class="nx-card reveal"><h4>Who is counted</h4><p>Every patient, including the ones who miss the target or land above or below it.</p></div><div class="nx-card reveal"><h4>Why it holds in the real world</h4><p>Patients pay for these outcomes. A missed target shows up in renewals, so the commercial record is a check on the clinical one.</p></div></div>
-    <!-- Optional: add the share of patients who met their intake target here, with n -->
-    <p class="nx-note reveal">Real-world observational data, not a controlled trial. A prospective pilot with outcomes agreed in advance is planned.</p>
-  </div>
-</section>
-
-<section class="nx-sec" id="nx-patients">
-  <div class="wrap">
-    <div class="sec-label">Two Patients, from About 300</div>
-    <h2 class="serif">How they started, <em>and how they stayed stable.</em></h2>
-<div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">Patient A · with us 11 months</div><h4>H. pylori, severe reflux and burning</h4><p><b>Before:</b> PPIs every day and sometimes two a day, plus antacids. Constipation scored 2 out of 10.<br><br><b>During:</b> 14 prescriptions, one about every 20 days, with no dietary restriction. Eating out, travel and plans not followed only dipped the score to about 7.4 or 7.5 out of 10.<br><br><b>After:</b> average score 5.7 up to a best of 8.7. Every PPI, antacid and laxative mention was a reduction.</p></div><div class="nx-card reveal"><div class="nx-tag">Patient B · with us 32 months</div><h4>Daily PPIs and daily laxatives</h4><p><b>Before:</b> PPIs every day and sometimes two a day. No stool without a daily laxative. A heavy stomach after every meal.<br><br><b>During:</b> 42 prescriptions, one about every 20 days, from Feb 2024 to Oct 2026, with no dietary restriction. Travel, holidays, drinking and eating out, including abroad, all carried on.<br><br><b>After:</b> motions stabilized with no constipation from mid-2024. Relief through all of it: stool every day, no acidity, no burning or reflux. Bloating after meals persists, milder and shorter.</p></div></div><div class="nx-grid nx-g2" style="margin-top:28px">
-   <div class="nx-card reveal" style="padding:24px 24px 14px"><div class="nx-tag">Patient A: score out of 10</div><div class="nx-bar"><span class="nx-bl">Reflux</span><div class="nx-bt2"><div class="nx-bt"><i class="b" style="width:65.0%"></i></div><div class="nx-bt"><i style="width:95.0%"></i></div></div><span class="nx-bv">6.5 to 9.5</span></div><div class="nx-bar"><span class="nx-bl">Burning</span><div class="nx-bt2"><div class="nx-bt"><i class="b" style="width:35.0%"></i></div><div class="nx-bt"><i style="width:95.0%"></i></div></div><span class="nx-bv">3.5 to 9.5</span></div><div class="nx-bar"><span class="nx-bl">Constipation</span><div class="nx-bt2"><div class="nx-bt"><i class="b" style="width:20%"></i></div><div class="nx-bt"><i style="width:95.0%"></i></div></div><span class="nx-bv">2 to 9.5</span></div><div class="nx-legend"><span class="b">Before</span><span>After</span></div></div>
-   <div class="nx-card reveal" style="padding:24px 24px 14px"><div class="nx-tag">Patient B: 36 feedback entries since mid-2024</div>
-     <div class="nx-bar" style="grid-template-columns:1fr"><div class="nx-bt" style="height:16px"><i class="m" style="width:16.7%;border-radius:8px 0 0 8px"></i><i class="t" style="width:83.3%;border-radius:0 8px 8px 0"></i></div></div>
-     <div class="nx-legend"><span class="m">PPI used (6 entries)</span><span class="t">No PPI (30 entries)</span></div>
-     <p style="font-size:.82rem;color:var(--muted);line-height:1.65;margin-top:14px">None of the last 16 entries (Nov 2025 to Oct 2026) mention a PPI.</p></div>
- </div><p class="nx-note reveal">Stable irrespective of food changes, travel, eating out and eating abroad, with no dietary restriction: the protocol adapts to the patient, not the other way round. A prescription is renewed every 20 days, so 42 prescriptions is about 32 months with us.</p>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: Evidence in the Record ═══ -->
-<section class="nx-sec" id="nx-evidence">
-  <div class="wrap">
-    <div class="sec-label">Evidence in the Record</div>
-    <h2 class="serif">Better or stable, <em>and fewer medicines.</em></h2>
-<div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">Symptom better or stable</div><div class="nx-bar"><span class="nx-bl">Reflux</span><div class="nx-bt"><i class="" style="width:95%"></i></div><span class="nx-bv">95% (n=1,279)</span></div><div class="nx-bar"><span class="nx-bl">Burning</span><div class="nx-bt"><i class="" style="width:95%"></i></div><span class="nx-bv">95% (n=597)</span></div><div class="nx-bar"><span class="nx-bl">Bloating</span><div class="nx-bt"><i class="" style="width:97%"></i></div><span class="nx-bv">97% (n=964)</span></div><div class="nx-bar"><span class="nx-bl">Constipation</span><div class="nx-bt"><i class="" style="width:92%"></i></div><span class="nx-bv">92% (n=465)</span></div></div><div class="nx-card reveal"><div class="nx-tag">Patient is cutting down</div><div class="nx-bar"><span class="nx-bl">PPI</span><div class="nx-bt"><i class="t" style="width:96%"></i></div><span class="nx-bv">96% (n=241)</span></div><div class="nx-bar"><span class="nx-bl">Antacid</span><div class="nx-bt"><i class="t" style="width:96%"></i></div><span class="nx-bv">96% (n=277)</span></div><div class="nx-bar"><span class="nx-bl">Laxative</span><div class="nx-bt"><i class="t" style="width:94%"></i></div><span class="nx-bv">94% (n=138)</span></div><div class="nx-bar"><span class="nx-bl">Painkiller</span><div class="nx-bt"><i class="t" style="width:96%"></i></div><span class="nx-bv">96% (n=27)</span></div></div></div><p class="nx-note reveal">Better or stable: no worsening flagged in the patient’s reply. Cutting down: the share of medicine mentions saying the patient is reducing that medicine. The clearest outcomes are things patients do less of. All of it is in the patients’ own words, over 36 months and counting, with no dietary restriction. Stabilizing the upstream gastro tract is what shows up downstream.</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     06  TRACTION
-════════════════════════════════════════ -->
-<section id="traction">
-  <div class="wrap">
-    <div class="sec-label">06  Traction</div>
-    <h2 class="serif">Bootstrapped.<br><em>Already working at scale.</em></h2>
-    <div class="metrics-strip" id="metricsStrip">
-      <div class="m-cell"><div class="m-n" data-c="300" data-s="">0</div><div class="m-l">patients managed</div></div>
-      <div class="m-cell"><div class="m-n" data-c="96" data-s="%">0</div><div class="m-l">of PPI mentions show the patient cutting down (n=241)</div></div>
-      <div class="m-cell"><div class="m-n" data-c="70" data-s="%+">0</div><div class="m-l">positive blood marker shifts</div></div>
-      <div class="m-cell"><div class="m-n" data-c="39" data-s="%">0</div><div class="m-l">growth via patient referral</div></div>
-      <div class="m-cell"><div class="m-n" data-c="75" data-s="%">0</div><div class="m-l">gross margin</div></div>
-      <div class="m-cell"><div class="m-n" data-c="0" data-s="">0</div><div class="m-l">serious adverse events across ~300 patients</div></div>
-    </div>
-
-    <div class="rf-wrap" style="margin-top:36px;">
-      <div class="rf-cap">How Repeat Volume Turns Into Unit Economics</div>
-      <div class="rf-row">
-        <div class="rf-node rf-1">
-          <div class="rf-n">38%</div>
-          <div class="rf-l">of patients (112 of 293) ordered again at least once since January 2023, placing 267 repeat orders, about 0.91 for every new patient</div>
-        </div>
-        <div class="rf-link rf-l1">
-          <svg viewBox="0 0 64 24" preserveAspectRatio="none">
-            <path d="M0,12 L64,12"></path>
-            <path class="rf-flow" d="M0,12 L64,12"></path>
-          </svg>
-        </div>
-        <div class="rf-node rf-2">
-          <div class="rf-n">7x</div>
-          <div class="rf-l">return on acquisition cost once a patient retains</div>
-        </div>
-        <div class="rf-link rf-l2">
-          <svg viewBox="0 0 64 24" preserveAspectRatio="none">
-            <path d="M0,12 L64,12"></path>
-            <path class="rf-flow" d="M0,12 L64,12"></path>
-          </svg>
-        </div>
-        <div class="rf-node rf-3">
-          <div class="rf-n">&lt;1 mo</div>
-          <div class="rf-l">to recover acquisition cost on a retained patient</div>
-        </div>
-      </div>
-      <div class="rf-sub">Repeat orders compound into <b>7x CAC return</b>, recovered in <b>under a month</b>.</div>
-    </div>
-
-    <div class="cob-wrap" style="margin-top:36px;position:relative;padding:28px 24px 20px;border:1px solid var(--line2);border-radius:6px;background:rgba(236,231,222,.02);">
-      <div style="font-family:var(--mn);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Cumulative orders by patient sequence</div>
-      <div style="font-size:.82rem;color:var(--muted);margin-bottom:18px;max-width:640px;">As the book fills, the return-visit line (green) tracks the new-patient line (faint). The shaded area under green fills most of the triangle under the faint line, so repeat orders have built up to nearly match first orders.</div>
-      <svg viewBox="0 0 1020 420" style="width:100%;height:auto;display:block;" preserveAspectRatio="xMidYMid meet">
-        <line x1="70" y1="20" x2="70" y2="380" stroke="rgba(236,231,222,.18)" stroke-width="1"/>
-        <line x1="70" y1="380" x2="990" y2="380" stroke="rgba(236,231,222,.18)" stroke-width="1"/>
-        <g font-family="var(--mn)" font-size="11" fill="rgba(236,231,222,.45)">
-          <text x="60" y="384" text-anchor="end">0</text>
-          <text x="60" y="324" text-anchor="end">50</text>
-          <text x="60" y="264" text-anchor="end">100</text>
-          <text x="60" y="204" text-anchor="end">150</text>
-          <text x="60" y="144" text-anchor="end">200</text>
-          <text x="60" y="84" text-anchor="end">250</text>
-          <text x="60" y="24" text-anchor="end">300</text>
-          <text x="70" y="400" text-anchor="middle">1</text>
-          <text x="156" y="400" text-anchor="middle">26</text>
-          <text x="243" y="400" text-anchor="middle">51</text>
-          <text x="330" y="400" text-anchor="middle">76</text>
-          <text x="416" y="400" text-anchor="middle">101</text>
-          <text x="503" y="400" text-anchor="middle">126</text>
-          <text x="589" y="400" text-anchor="middle">151</text>
-          <text x="676" y="400" text-anchor="middle">176</text>
-          <text x="763" y="400" text-anchor="middle">201</text>
-          <text x="849" y="400" text-anchor="middle">226</text>
-          <text x="936" y="400" text-anchor="middle">251</text>
-          <text x="990" y="400" text-anchor="middle">291</text>
-        </g>
-        <polygon points="70.0,380.0 73.1,380.0 76.3,380.0 79.4,380.0 82.6,380.0 85.7,378.8 88.8,377.6 92.0,377.6 95.1,377.6 98.2,377.6 101.4,375.2 104.5,374.0 107.7,374.0 110.8,374.0 113.9,374.0 117.1,372.8 120.2,370.4 123.3,369.2 126.5,369.2 129.6,356.0 132.8,356.0 135.9,354.8 139.0,354.8 142.2,342.8 145.3,342.8 148.4,341.6 151.6,341.6 154.7,340.4 157.9,339.2 161.0,339.2 164.1,334.4 167.3,318.8 170.4,310.4 173.6,310.4 176.7,310.4 179.8,310.4 183.0,309.2 186.1,308.0 189.2,304.4 192.4,304.4 195.5,304.4 198.7,304.4 201.8,302.0 204.9,300.8 208.1,300.8 211.2,298.4 214.3,297.2 217.5,297.2 220.6,297.2 223.8,296.0 226.9,296.0 230.0,287.6 233.2,287.6 236.3,287.6 239.4,287.6 242.6,287.6 245.7,287.6 248.9,285.2 252.0,285.2 255.1,285.2 258.3,285.2 261.4,285.2 264.6,281.6 267.7,276.8 270.8,274.4 274.0,270.8 277.1,270.8 280.2,268.4 283.4,268.4 286.5,268.4 289.7,268.4 292.8,268.4 295.9,268.4 299.1,268.4 302.2,267.2 305.3,267.2 308.5,266.0 311.6,266.0 314.8,266.0 317.9,264.8 321.0,264.8 324.2,264.8 327.3,263.6 330.4,263.6 333.6,263.6 336.7,263.6 339.9,263.6 343.0,263.6 346.1,262.4 349.3,262.4 352.4,262.4 355.6,262.4 358.7,262.4 361.8,262.4 365.0,262.4 368.1,262.4 371.2,262.4 374.4,262.4 377.5,262.4 380.7,262.4 383.8,262.4 386.9,262.4 390.1,262.4 393.2,262.4 396.3,262.4 399.5,262.4 402.6,261.2 405.8,260.0 408.9,260.0 412.0,258.8 415.2,258.8 418.3,258.8 421.4,258.8 424.6,258.8 427.7,258.8 430.9,258.8 434.0,258.8 437.1,258.8 440.3,257.6 443.4,246.8 446.6,240.8 449.7,240.8 452.8,239.6 456.0,239.6 459.1,239.6 462.2,239.6 465.4,239.6 468.5,236.0 471.7,233.6 474.8,233.6 477.9,233.6 481.1,232.4 484.2,232.4 487.3,232.4 490.5,232.4 493.6,232.4 496.8,221.6 499.9,220.4 503.0,220.4 506.2,220.4 509.3,220.4 512.4,219.2 515.6,219.2 518.7,219.2 521.9,219.2 525.0,219.2 528.1,218.0 531.3,218.0 534.4,214.4 537.6,214.4 540.7,213.2 543.8,212.0 547.0,212.0 550.1,212.0 553.2,212.0 556.4,212.0 559.5,212.0 562.7,208.4 565.8,208.4 568.9,208.4 572.1,208.4 575.2,207.2 578.3,203.6 581.5,203.6 584.6,202.4 587.8,202.4 590.9,202.4 594.0,202.4 597.2,202.4 600.3,202.4 603.4,197.6 606.6,197.6 609.7,196.4 612.9,189.2 616.0,189.2 619.1,185.6 622.3,182.0 625.4,182.0 628.6,180.8 631.7,180.8 634.8,180.8 638.0,180.8 641.1,180.8 644.2,173.6 647.4,173.6 650.5,173.6 653.7,173.6 656.8,173.6 659.9,173.6 663.1,173.6 666.2,173.6 669.3,170.0 672.5,167.6 675.6,167.6 678.8,167.6 681.9,166.4 685.0,166.4 688.2,166.4 691.3,166.4 694.4,165.2 697.6,164.0 700.7,161.6 703.9,159.2 707.0,158.0 710.1,156.8 713.3,156.8 716.4,156.8 719.6,155.6 722.7,155.6 725.8,155.6 729.0,154.4 732.1,153.2 735.2,153.2 738.4,152.0 741.5,152.0 744.7,152.0 747.8,152.0 750.9,152.0 754.1,150.8 757.2,149.6 760.3,149.6 763.5,149.6 766.6,142.4 769.8,141.2 772.9,141.2 776.0,141.2 779.2,141.2 782.3,141.2 785.4,141.2 788.6,140.0 791.7,140.0 794.9,140.0 798.0,137.6 801.1,136.4 804.3,136.4 807.4,136.4 810.6,136.4 813.7,136.4 816.8,132.8 820.0,128.0 823.1,128.0 826.2,122.0 829.4,120.8 832.5,119.6 835.7,117.2 838.8,117.2 841.9,111.2 845.1,108.8 848.2,106.4 851.3,106.4 854.5,106.4 857.6,101.6 860.8,101.6 863.9,101.6 867.0,101.6 870.2,96.8 873.3,96.8 876.4,96.8 879.6,96.8 882.7,95.6 885.9,95.6 889.0,94.4 892.1,94.4 895.3,90.8 898.4,89.6 901.6,89.6 904.7,89.6 907.8,84.8 911.0,84.8 914.1,82.4 917.2,82.4 920.4,82.4 923.5,80.0 926.7,78.8 929.8,77.6 932.9,77.6 936.1,75.2 939.2,75.2 942.3,75.2 945.5,74.0 948.6,71.6 951.8,71.6 954.9,71.6 958.0,70.4 961.2,69.2 964.3,69.2 967.4,69.2 970.6,68.0 973.7,68.0 976.9,68.0 990.0,66.8 990.0,380.0 70.0,380.0" fill="rgba(224,176,128,.16)" stroke="none"></polygon>
-        <polyline points="70.0,378.8 73.1,377.6 76.3,376.4 79.4,375.2 82.6,374.0 85.7,372.8 88.8,371.6 92.0,370.4 95.1,369.2 98.2,368.0 101.4,366.8 104.5,365.6 107.7,364.4 110.8,363.2 113.9,362.0 117.1,360.8 120.2,359.6 123.3,358.4 126.5,357.2 129.6,356.0 132.8,354.8 135.9,353.6 139.0,352.4 142.2,351.2 145.3,350.0 148.4,348.8 151.6,347.6 154.7,346.4 157.9,345.2 161.0,344.0 164.1,342.8 167.3,341.6 170.4,340.4 173.6,339.2 176.7,338.0 179.8,336.8 183.0,335.6 186.1,334.4 189.2,333.2 192.4,332.0 195.5,330.8 198.7,329.6 201.8,328.4 204.9,327.2 208.1,326.0 211.2,324.8 214.3,323.6 217.5,322.4 220.6,321.2 223.8,320.0 226.9,318.8 230.0,317.6 233.2,316.4 236.3,315.2 239.4,314.0 242.6,312.8 245.7,311.6 248.9,310.4 252.0,309.2 255.1,308.0 258.3,306.8 261.4,305.6 264.6,304.4 267.7,303.2 270.8,302.0 274.0,300.8 277.1,299.6 280.2,298.4 283.4,297.2 286.5,296.0 289.7,294.8 292.8,293.6 295.9,292.4 299.1,291.2 302.2,290.0 305.3,288.8 308.5,287.6 311.6,286.4 314.8,285.2 317.9,284.0 321.0,282.8 324.2,281.6 327.3,280.4 330.4,279.2 333.6,278.0 336.7,276.8 339.9,275.6 343.0,274.4 346.1,273.2 349.3,272.0 352.4,270.8 355.6,269.6 358.7,268.4 361.8,267.2 365.0,266.0 368.1,264.8 371.2,263.6 374.4,262.4 377.5,261.2 380.7,260.0 383.8,258.8 386.9,257.6 390.1,256.4 393.2,255.2 396.3,254.0 399.5,252.8 402.6,251.6 405.8,250.4 408.9,249.2 412.0,248.0 415.2,246.8 418.3,245.6 421.4,244.4 424.6,243.2 427.7,242.0 430.9,240.8 434.0,239.6 437.1,238.4 440.3,237.2 443.4,236.0 446.6,234.8 449.7,233.6 452.8,232.4 456.0,231.2 459.1,230.0 462.2,228.8 465.4,227.6 468.5,226.4 471.7,225.2 474.8,224.0 477.9,222.8 481.1,221.6 484.2,220.4 487.3,219.2 490.5,218.0 493.6,216.8 496.8,215.6 499.9,214.4 503.0,213.2 506.2,212.0 509.3,210.8 512.4,209.6 515.6,208.4 518.7,207.2 521.9,206.0 525.0,204.8 528.1,203.6 531.3,202.4 534.4,201.2 537.6,200.0 540.7,198.8 543.8,197.6 547.0,196.4 550.1,195.2 553.2,194.0 556.4,192.8 559.5,191.6 562.7,190.4 565.8,189.2 568.9,188.0 572.1,186.8 575.2,185.6 578.3,184.4 581.5,183.2 584.6,182.0 587.8,180.8 590.9,179.6 594.0,178.4 597.2,177.2 600.3,176.0 603.4,174.8 606.6,173.6 609.7,172.4 612.9,171.2 616.0,170.0 619.1,168.8 622.3,167.6 625.4,166.4 628.6,165.2 631.7,164.0 634.8,162.8 638.0,161.6 641.1,160.4 644.2,159.2 647.4,158.0 650.5,156.8 653.7,155.6 656.8,154.4 659.9,153.2 663.1,152.0 666.2,150.8 669.3,149.6 672.5,148.4 675.6,147.2 678.8,146.0 681.9,144.8 685.0,143.6 688.2,142.4 691.3,141.2 694.4,140.0 697.6,138.8 700.7,137.6 703.9,136.4 707.0,135.2 710.1,134.0 713.3,132.8 716.4,131.6 719.6,130.4 722.7,129.2 725.8,128.0 729.0,126.8 732.1,125.6 735.2,124.4 738.4,123.2 741.5,122.0 744.7,120.8 747.8,119.6 750.9,118.4 754.1,117.2 757.2,116.0 760.3,114.8 763.5,113.6 766.6,112.4 769.8,111.2 772.9,110.0 776.0,108.8 779.2,107.6 782.3,106.4 785.4,105.2 788.6,104.0 791.7,102.8 794.9,101.6 798.0,100.4 801.1,99.2 804.3,98.0 807.4,96.8 810.6,95.6 813.7,94.4 816.8,93.2 820.0,92.0 823.1,90.8 826.2,89.6 829.4,88.4 832.5,87.2 835.7,86.0 838.8,84.8 841.9,83.6 845.1,82.4 848.2,81.2 851.3,80.0 854.5,78.8 857.6,77.6 860.8,76.4 863.9,75.2 867.0,74.0 870.2,72.8 873.3,71.6 876.4,70.4 879.6,69.2 882.7,68.0 885.9,66.8 889.0,65.6 892.1,64.4 895.3,63.2 898.4,62.0 901.6,60.8 904.7,59.6 907.8,58.4 911.0,57.2 914.1,56.0 917.2,54.8 920.4,53.6 923.5,52.4 926.7,51.2 929.8,50.0 932.9,48.8 936.1,47.6 939.2,46.4 942.3,45.2 945.5,44.0 948.6,42.8 951.8,41.6 954.9,40.4 958.0,39.2 961.2,38.0 964.3,36.8 967.4,35.6 970.6,34.4 973.7,33.2 976.9,32.0 990.0,30.8" fill="none" stroke="rgba(236,231,222,.35)" stroke-width="1.6"></polyline>
-        <polyline points="70.0,380.0 73.1,380.0 76.3,380.0 79.4,380.0 82.6,380.0 85.7,378.8 88.8,377.6 92.0,377.6 95.1,377.6 98.2,377.6 101.4,375.2 104.5,374.0 107.7,374.0 110.8,374.0 113.9,374.0 117.1,372.8 120.2,370.4 123.3,369.2 126.5,369.2 129.6,356.0 132.8,356.0 135.9,354.8 139.0,354.8 142.2,342.8 145.3,342.8 148.4,341.6 151.6,341.6 154.7,340.4 157.9,339.2 161.0,339.2 164.1,334.4 167.3,318.8 170.4,310.4 173.6,310.4 176.7,310.4 179.8,310.4 183.0,309.2 186.1,308.0 189.2,304.4 192.4,304.4 195.5,304.4 198.7,304.4 201.8,302.0 204.9,300.8 208.1,300.8 211.2,298.4 214.3,297.2 217.5,297.2 220.6,297.2 223.8,296.0 226.9,296.0 230.0,287.6 233.2,287.6 236.3,287.6 239.4,287.6 242.6,287.6 245.7,287.6 248.9,285.2 252.0,285.2 255.1,285.2 258.3,285.2 261.4,285.2 264.6,281.6 267.7,276.8 270.8,274.4 274.0,270.8 277.1,270.8 280.2,268.4 283.4,268.4 286.5,268.4 289.7,268.4 292.8,268.4 295.9,268.4 299.1,268.4 302.2,267.2 305.3,267.2 308.5,266.0 311.6,266.0 314.8,266.0 317.9,264.8 321.0,264.8 324.2,264.8 327.3,263.6 330.4,263.6 333.6,263.6 336.7,263.6 339.9,263.6 343.0,263.6 346.1,262.4 349.3,262.4 352.4,262.4 355.6,262.4 358.7,262.4 361.8,262.4 365.0,262.4 368.1,262.4 371.2,262.4 374.4,262.4 377.5,262.4 380.7,262.4 383.8,262.4 386.9,262.4 390.1,262.4 393.2,262.4 396.3,262.4 399.5,262.4 402.6,261.2 405.8,260.0 408.9,260.0 412.0,258.8 415.2,258.8 418.3,258.8 421.4,258.8 424.6,258.8 427.7,258.8 430.9,258.8 434.0,258.8 437.1,258.8 440.3,257.6 443.4,246.8 446.6,240.8 449.7,240.8 452.8,239.6 456.0,239.6 459.1,239.6 462.2,239.6 465.4,239.6 468.5,236.0 471.7,233.6 474.8,233.6 477.9,233.6 481.1,232.4 484.2,232.4 487.3,232.4 490.5,232.4 493.6,232.4 496.8,221.6 499.9,220.4 503.0,220.4 506.2,220.4 509.3,220.4 512.4,219.2 515.6,219.2 518.7,219.2 521.9,219.2 525.0,219.2 528.1,218.0 531.3,218.0 534.4,214.4 537.6,214.4 540.7,213.2 543.8,212.0 547.0,212.0 550.1,212.0 553.2,212.0 556.4,212.0 559.5,212.0 562.7,208.4 565.8,208.4 568.9,208.4 572.1,208.4 575.2,207.2 578.3,203.6 581.5,203.6 584.6,202.4 587.8,202.4 590.9,202.4 594.0,202.4 597.2,202.4 600.3,202.4 603.4,197.6 606.6,197.6 609.7,196.4 612.9,189.2 616.0,189.2 619.1,185.6 622.3,182.0 625.4,182.0 628.6,180.8 631.7,180.8 634.8,180.8 638.0,180.8 641.1,180.8 644.2,173.6 647.4,173.6 650.5,173.6 653.7,173.6 656.8,173.6 659.9,173.6 663.1,173.6 666.2,173.6 669.3,170.0 672.5,167.6 675.6,167.6 678.8,167.6 681.9,166.4 685.0,166.4 688.2,166.4 691.3,166.4 694.4,165.2 697.6,164.0 700.7,161.6 703.9,159.2 707.0,158.0 710.1,156.8 713.3,156.8 716.4,156.8 719.6,155.6 722.7,155.6 725.8,155.6 729.0,154.4 732.1,153.2 735.2,153.2 738.4,152.0 741.5,152.0 744.7,152.0 747.8,152.0 750.9,152.0 754.1,150.8 757.2,149.6 760.3,149.6 763.5,149.6 766.6,142.4 769.8,141.2 772.9,141.2 776.0,141.2 779.2,141.2 782.3,141.2 785.4,141.2 788.6,140.0 791.7,140.0 794.9,140.0 798.0,137.6 801.1,136.4 804.3,136.4 807.4,136.4 810.6,136.4 813.7,136.4 816.8,132.8 820.0,128.0 823.1,128.0 826.2,122.0 829.4,120.8 832.5,119.6 835.7,117.2 838.8,117.2 841.9,111.2 845.1,108.8 848.2,106.4 851.3,106.4 854.5,106.4 857.6,101.6 860.8,101.6 863.9,101.6 867.0,101.6 870.2,96.8 873.3,96.8 876.4,96.8 879.6,96.8 882.7,95.6 885.9,95.6 889.0,94.4 892.1,94.4 895.3,90.8 898.4,89.6 901.6,89.6 904.7,89.6 907.8,84.8 911.0,84.8 914.1,82.4 917.2,82.4 920.4,82.4 923.5,80.0 926.7,78.8 929.8,77.6 932.9,77.6 936.1,75.2 939.2,75.2 942.3,75.2 945.5,74.0 948.6,71.6 951.8,71.6 954.9,71.6 958.0,70.4 961.2,69.2 964.3,69.2 967.4,69.2 970.6,68.0 973.7,68.0 976.9,68.0 990.0,66.8" fill="none" stroke="var(--clay2, #e0b080)" stroke-width="2.2"></polyline>
-        <line x1="990" y1="30.8" x2="1005" y2="30.8" stroke="var(--clay2, #e0b080)" stroke-width="1.5" stroke-dasharray="3 4" opacity=".55"/>
-        <circle cx="1005" cy="30.8" r="5" fill="var(--ink2)" stroke="var(--clay2, #e0b080)" stroke-width="2"/>
-        <text x="500" y="412" text-anchor="middle" font-family="var(--mn)" font-size="11" fill="rgba(236,231,222,.45)">Patient sequence #</text>
-      </svg>
-      <div style="display:flex;gap:22px;justify-content:center;margin-top:10px;font-family:var(--mn);font-size:.68rem;color:var(--muted);">
-        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;border:2px solid rgba(236,231,222,.45);display:inline-block;"></span>Cumulative new-patient orders</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;border:2px solid var(--clay2, #e0b080);display:inline-block;"></span>Cumulative retention orders</span>
-      </div>
-    </div>
-
-    <div class="rr-wrap" id="rrWrap">
-      <div class="rr-cap">Why Repeat Volume Exists  And Where It Leaks</div>
-      <div class="rr-grid">
-        <div class="rr-col rr-stay" id="rrStay">
-          <div class="rr-col-tag">Why patients keep renewing</div>
-          <div class="rr-item">
-            <span class="rr-tag rr-tag-blue">Type 1</span>
-            <div class="rr-item-t">Already stable</div>
-            <div class="rr-item-d">Symptoms have largely resolved  they continue for the freedom to eat normally again, or to protect absorption of chronic-care medications, visible in their blood markers.</div>
-          </div>
-          <div class="rr-item">
-            <span class="rr-tag rr-tag-clay">Type 2</span>
-            <div class="rr-item-t">80–90% healed</div>
-            <div class="rr-item-d">Meaningful improvement, not full resolution  they continue to close the remaining gap to stability.</div>
-          </div>
-        </div>
-
-        <div class="rr-col rr-churn" id="rrChurn">
-          <div class="rr-col-tag">Where churn comes from</div>
-          <div class="rr-item">
-            <span class="rr-tag rr-tag-blue">Type 1</span>
-            <div class="rr-item-t">Healed</div>
-            <div class="rr-item-d">Symptoms have resolved  they no longer feel a need to continue.</div>
-          </div>
-          <div class="rr-item">
-            <span class="rr-tag rr-tag-clay">Type 2</span>
-            <div class="rr-item-t">Drop off mid-cycle</div>
-            <div class="rr-item-d">Stop partway through, with no stated reason.</div>
-          </div>
-          <div class="rr-item">
-            <span class="rr-tag rr-tag-moss">Type 3</span>
-            <div class="rr-item-t">Financial strain</div>
-            <div class="rr-item-d">Unable to continue for cost reasons  likely underrepresented, since some "no stated reason" drop-offs are financial too.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: What Is Compounding ═══ -->
-<section class="nx-sec" id="nx-compound">
-  <div class="wrap">
-    <div class="sec-label">What Is Compounding</div>
-    <h2 class="serif">Upstream stability leads to downstream results, <em>and results lead to compounding economics.</em></h2>
-    <div class="nx-big reveal"><div class="n">91</div><div><p style="color:var(--paper);font-size:1.1rem;line-height:1.5">For every 100 new patients, around 91 repeat orders.</p>
-      <p style="color:var(--muted);font-size:.86rem;line-height:1.7;margin-top:8px;max-width:56ch">Each filled dot is one repeat order per 100 first orders (267 repeat orders on 293 first orders). At patient level, 112 of 293 patients (38%) ordered again, and repeat orders are 48% of all 560 orders. That is what turns clinical repeatability into a 7x return on acquisition cost, recovered in under a month.</p></div></div>
-    <div class="nx-dots reveal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
-<div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>Upstream</b>Digestive and absorption efficiency stabilized, with no dietary restriction</div><div class="fl-arr"></div><div class="fl-node "><b>Downstream</b>Medicines absorb consistently, blood markers and hormones settle, symptoms ease</div><div class="fl-arr"></div><div class="fl-node hl"><b>Clinical repeatability</b>The same result repeats across patients, so patients keep renewing</div><div class="fl-arr"></div><div class="fl-node hl"><b>Compounding economics</b>A 7x return on acquisition cost, recovered in under a month</div><div class="fl-arr"></div><div class="fl-node tl"><b>More patients</b>More 20-day cycles, more real-world data, a sharper layer</div></div></div><p class="nx-note reveal">Better or stable outcomes in the record and independent blood-marker and endoscopy results show the downstream effect. Repeat orders show it holds, and that is what turns into unit economics.</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     07  OPERATIONAL EFFICIENCY
-════════════════════════════════════════ -->
-<section id="ops">
-  <div class="wrap">
-    <div class="sec-label">07  Operational Leverage</div>
-    <h2 class="serif">One operator.<br><em>~1,200 patients/month.</em></h2>
-    <p class="lead">
-      90% of decisions are automated. Human time is reserved for edge cases and escalations.
-      Patient growth does not require proportional headcount.
-    </p>
-
-    <div class="op-math" id="opMath">
-      <div class="op-box" id="op1">
-        <div class="op-n">10 min</div>
-        <div class="op-l">per consultation</div>
-      </div>
-      <div class="op-sym">×</div>
-      <div class="op-box" id="op2">
-        <div class="op-n">1.5×</div>
-        <div class="op-l">per month (every 20d)</div>
-      </div>
-      <div class="op-sym">×</div>
-      <div class="op-box" id="op3">
-        <div class="op-n">50%</div>
-        <div class="op-l">pickup rate</div>
-      </div>
-      <div class="op-sym">=</div>
-      <div class="op-box result" id="op4">
-        <div class="op-n">7.5 min</div>
-        <div class="op-l">per patient per month<br>→ ~1,200 patients / operator</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: B2C in India: the Evidence ═══ -->
-<section class="nx-sec" id="nx-b2c">
-  <div class="wrap">
-    <div class="sec-label">B2C in India: the Evidence</div>
-    <h2 class="serif">Every 20-day cycle adds <em>real-world evidence.</em></h2>
-<div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">What we collect</div><h4>Given, to whom, what changed</h4><p>What was given, to which patient state, what changed, and what was tried next. Patients keep their medicines and eat freely, with no dietary restriction. 1,510+ feedback entries over 36 months, 101 compounds in the framework.</p></div><div class="nx-card reveal"><div class="nx-tag">Beyond self-report</div><h4>Scored twice, checked independently</h4><p>Prescriptions paired with feedback by date, each entry scored twice (a number and a language read), plus blood markers and endoscopy from independent facilities.</p></div></div><p class="nx-note reveal">B2C in India is live, with no marketing spend behind it, and every cycle makes the record deeper.</p>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: B2B in the US: Where We Fit ═══ -->
-<section class="nx-sec" id="nx-b2b">
-  <div class="wrap">
-    <div class="sec-label">B2B in the US: Where We Fit</div>
-    <h2 class="serif">The patient spends 340 days a year <em>outside the health system.</em></h2>
-<div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">What is missing</div><h4>No workflow to refer into</h4><p>In India there is no chronic-care workflow a doctor can refer into, so we became that layer ourselves. In the US value-based care networks already have the structure, but not the execution between visits.</p></div><div class="nx-card reveal"><div class="nx-tag">Where we fit</div><h4>Execution layer in the patient’s home</h4><p>The same engine that runs at home in B2C moves the execution layer into the patient’s home and updates a physician dashboard. Full visibility and control, no execution burden, fewer unnecessary visits.</p></div></div><p class="nx-note reveal">Where we approach: value-based care networks (Kaiser Permanente-style), accountable care organizations and payer innovation teams, opening with the 340 days. A 3 to 6 month US pilot. More detail: <a href="https://orcasho.com/b2b/">orcasho.com/b2b</a></p>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: Two Routes, One Layer ═══ -->
-<section class="nx-sec" id="nx-routes">
-  <div class="wrap">
-    <div class="sec-label">Two Routes, One Layer</div>
-    <h2 class="serif">B2C and B2B both <em>multiply patients.</em></h2>
-<div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>B2C, India</b>Evidence and volume today</div><div class="fl-arr"></div><div class="fl-node "><b>B2C, US</b>Patients already served</div><div class="fl-arr"></div><div class="fl-node "><b>B2B, US pilots</b>The same engine inside physician workflows</div><div class="fl-arr"></div><div class="fl-node hl"><b>More patients, more cycles</b>Every route adds labelled intervention-response data</div><div class="fl-arr"></div><div class="fl-node tl"><b>The intervention layer</b>Built from real-world data</div></div></div><p class="nx-note reveal">It is all about multiplying patients. B2C proves the system and funds the data. B2B opens the US route to many more patients. Both are routes to the same destination: a real-world intervention layer. B2B detail: <a href="https://orcasho.com/b2b/">orcasho.com/b2b</a></p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     08  THE MOAT
-════════════════════════════════════════ -->
-<section id="moat">
-  <div class="wrap">
-    <div class="sec-label">08  Why This Is Hard to Replicate</div>
-    <h2 class="serif">Time is the moat.<br><em>Biology doesn't run faster with more capital.</em></h2>
-    <p class="lead" style="margin-top:16px">A competitor with the same compounds, model and 10x funding still has to live through the same cycles.</p><div class="fl-block reveal"><div class="fl-tag g">Capital buys the left side. Only time buys the right.</div><div class="flow-row"><div class="fl-node bad"><b>Day 0</b>Copy infrastructure</div><div class="fl-arr"></div><div class="fl-node hl"><b>Cycle 1</b>20 days</div><div class="fl-arr"></div><div class="fl-node hl"><b>Cycles 10 to 20</b>Per patient</div><div class="fl-arr"></div><div class="fl-node tl"><b>9 to 24 months</b>Per retained patient</div><div class="fl-arr"></div><div class="fl-node tl"><b>Longitudinal intelligence</b>Cannot be compressed</div></div></div>
-
-    <div class="moat-compare" id="moatCompare">
-      <div class="moat-col left" id="mc1">
-        <div class="moat-col-tag">What a competitor can replicate</div>
-        <h4>The infrastructure layer</h4>
-        <div class="moat-items">
-          <div class="moat-item"><span class="mi">✓</span>The 20-day cycle structure</div>
-          <div class="moat-item"><span class="mi">✓</span>The patient intake process</div>
-          <div class="moat-item"><span class="mi">✓</span>The dashboard interface</div>
-          <div class="moat-item"><span class="mi">✓</span>The go-to-market motion</div>
-        </div>
-      </div>
-      <div class="moat-col right" id="mc2">
-        <div class="moat-col-tag">What they cannot replicate</div>
-        <h4>The longitudinal intelligence</h4>
-        <div class="moat-items">
-          <div class="moat-item"><span class="mi">→</span>The supplement library  compound selection refined over 300 patients × 10–20 cycles each</div>
-          <div class="moat-item"><span class="mi">→</span>The ionic model architecture  15-dimensional state vector calibrated to real biological response, not theory</div>
-          <div class="moat-item"><span class="mi">→</span>Within-patient response patterns accumulated across years of continuous feedback</div>
-          <div class="moat-item"><span class="mi">→</span>Cross-patient pattern recognition at depth  9–24 months of per-patient history per patient</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: How the Layer Came Out ═══ -->
-<section class="nx-sec" id="nx-emerged">
-  <div class="wrap">
-    <div class="sec-label">How the Layer Came Out</div>
-    <h2 class="serif">We were building a treatment system. <em>The data started looking like a layer.</em></h2>
-<div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>Real patient</b>State, food and medicines</div><div class="fl-arr"></div><div class="fl-node "><b>Prescription</b>Combination chosen for 20 days</div><div class="fl-arr"></div><div class="fl-node "><b>Response</b>Recorded each cycle</div><div class="fl-arr"></div><div class="fl-node "><b>Next combination</b>Adapts to what changed</div><div class="fl-arr"></div><div class="fl-node hl"><b>Intervention layer</b>The sequence becomes a reference record</div></div></div><div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">How it happened</div><h4></h4><p>As the record accumulated, we realized each cycle recorded what was given, to which patient state, what changed and what was tried next. The same chemical language began to describe not only supplements but also medications and food constituents.</p></div><div class="nx-card reveal"><div class="nx-tag">Where it goes</div><h4></h4><p>Bring external molecules, strains, foods and products into the framework, generate explicit hypotheses, and test them prospectively against what happens in real humans.</p></div></div><p class="nx-note reveal">The layer was not the original destination. It emerged from running the adaptive loop in the real world. <a href="https://orcasho.com/interventionlayer/">orcasho.com/interventionlayer</a></p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     09  SCALE
-════════════════════════════════════════ -->
-<section id="scale">
-  <div class="wrap">
-    <div class="sec-label">09 - The Intelligence Curve</div>
-    <h2 class="serif">Three thresholds.<br><em>Each unlocks something the last couldn't do.</em></h2>
-    <p class="lead">
-      Patient count isn't just a traction metric. At each threshold the accumulated
-      longitudinal dataset crosses a qualitative capability boundary.
-    </p>
-
-    <div class="scale-stages" id="scaleStages">
-      <div class="scale-row">
-        <div class="scale-num">300</div>
-        <div class="scale-body">
-          <h4>Working system</h4>
-          <p>Individual response patterns visible. Proof that the upstream hypothesis holds across diverse demographics, conditions, and geographies. This is where we are now.</p>
-          <p style="margin-top:12px;font-family:var(--mn);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);line-height:1.7;">Who values it: <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--sf);font-size:.8rem;">Seed and Series A investors, clinical partners, first health-system pilots. To prove at this stage: reproducible benefit in the GI beachhead (PPI step-down, reflux, bloating), with dropouts included.</span></p>
-        </div>
-      </div>
-      <div class="scale-row">
-        <div class="scale-num">3K</div>
-        <div class="scale-body">
-          <h4>Pattern recognition layer emerges</h4>
-          <p>Cross-patient biochemical similarity becomes queryable. The system begins predicting which protocol modifications will work for a new patient based on profile matching with prior patients.</p>
-          <p style="margin-top:12px;font-family:var(--mn);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);line-height:1.7;">Who values it: <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--sf);font-size:.8rem;">Licensing and pilot revenue from consumer-health groups, GI and metabolic pharma, nutrition brands. To prove: prediction that beats a static protocol on held-out patients.</span></p>
-        </div>
-      </div>
-      <div class="scale-row">
-        <div class="scale-num">30K</div>
-        <div class="scale-body">
-          <h4>Predictive infrastructure</h4>
-          <p>The longitudinal intervention-response dataset becomes licensable - to health systems, payers, pharma companies modeling real-world supplement-drug interaction patterns. The data layer acquires value independent of any single patient interaction.</p>
-          <p style="margin-top:12px;font-family:var(--mn);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);line-height:1.7;">Who values it: <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--sf);font-size:.8rem;">Strategic acquirers or multi-year licensees: pharma, AI drug discovery, RWD and digital-twin platforms, microbiome and consumer-health majors. To prove: one externally owned molecule integrated prospectively.</span></p>
-        </div>
-      </div>
-      <div class="scale-row">
-        <div class="scale-num">∞</div>
-        <div class="scale-body">
-          <h4>The foundational layer hypothesis</h4>
-          <p>If stabilizing digestion and absorption acts as a consistent upstream control point across chronic populations, Orcasho becomes the substrate through which every downstream chronic care intervention is optimized - not a point solution, but an infrastructure layer.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Intervention Layer: investor briefing link -->
-    <div class="reveal" id="interventionLayerBrief" style="margin-top:72px;padding-top:56px;border-top:1px solid var(--line2);">
-      <div style="font-family:var(--mn);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:18px;">The intervention layer</div>
-      <h3 class="serif" style="font-family:var(--df);font-weight:400;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.2;color:var(--paper);">The Intervention Layer, and the exit it makes possible.<br><em style="font-style:normal;color:var(--blue2);">A product competes. A layer is what other industries plug into.</em></h3>
-      <div class="fl-block reveal"><div class="fl-tag">Every industry owns an asset</div><div class="hub"><div class="fl-node"><b>Drug developers</b>owns<small>molecules</small></div><div class="fl-node"><b>Supplement brands</b>owns<small>formulas</small></div><div class="fl-node"><b>Microbiome cos.</b>owns<small>strains</small></div><div class="fl-node"><b>Diagnostics cos.</b>owns<small>measurements</small></div></div><div class="vline"></div><div class="gap-node"><b>Nobody owns the changing human context</b>that connects them</div><div class="vline"></div><div class="fl-tag g">Orcasho record, 9 to 24 months per retained patient</div><div class="flow-row"><div class="fl-node hl"><b>Real patient</b></div><div class="fl-arr"></div><div class="fl-node hl"><b>20-day prescription</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Response</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>Next combination</b></div></div><div class="fl-chips" style="margin-top:22px"><span class="fl-chip">GI acid suppression</span><span class="fl-chip">AI drug discovery</span><span class="fl-chip">Pharma</span><span class="fl-chip">Microbiome</span><span class="fl-chip">Supplements</span><span class="fl-chip">Diagnostics and RWD</span><span class="fl-chip">Personalised nutrition</span></div></div>
-      <p style="margin-top:24px;font-size:.8rem;color:var(--muted);line-height:1.6;max-width:70ch;">
-        Inside: the four-gate chemistry model, how the data compounds, what each industry is missing, the licensing and acquisition paths, and the 21 testable hypotheses. Scale thresholds are company projections.
-      </p>
-
-      <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-        <a href="https://orcasho.com/layerdemo" target="_blank" rel="noopener"
-          style="display:inline-flex;align-items:center;gap:10px;
-                 font-family:var(--mn);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
-                 color:var(--ink);border:1px solid var(--blue);
-                 padding:13px 22px;border-radius:3px;background:var(--blue);
-                 text-decoration:none;cursor:pointer;
-                 transition:opacity .2s,transform .2s;">
-          See the live demo →
-        </a>
-        <a href="https://orcasho.com/layer" target="_blank" rel="noopener"
-          style="display:inline-flex;align-items:center;gap:10px;
-                 font-family:var(--mn);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
-                 color:var(--blue2);border:1px solid rgba(91,155,214,.3);
-                 padding:12px 22px;border-radius:3px;background:rgba(91,155,214,.05);
-                 text-decoration:none;cursor:pointer;
-                 transition:background .2s,border-color .2s;">
-          Read the Intervention Layer briefing  →
-        </a>
-      </div>
-      <p style="margin-top:16px;font-size:.82rem;color:var(--muted);line-height:1.6;">
-        <b style="color:var(--paper);font-weight:500;">Click the live demo</b> to see how the intervention layer works in practice, including the simulation and directional comparison.
-      </p>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- ═══ ADDED FROM LIVE PITCH: Regulatory Map ═══ -->
-<section class="nx-sec" id="nx-reg">
-  <div class="wrap">
-    <div class="sec-label">Regulatory Map</div>
-    <h2 class="serif">Three sides, <em>each with its own rule.</em></h2>
-<div class="nx-grid nx-g3"><div class="nx-card reveal"><div class="nx-tag">Product side</div><h4></h4><p>We never make, open, relabel or repackage. The ingredients are ordinary retail products, any brand. Manufacturing, licensing and labelling stay with those brands.</p></div><div class="nx-card reveal"><div class="nx-tag">Software and outcomes</div><h4></h4><p>Doctor-facing, with a visible basis, and the doctor decides and signs, in line with the FDA’s 2026 clinical decision support direction. We follow FDA principles on patient-reported outcomes and real-world AI performance, and we do not claim an FDA-qualified endpoint.</p></div><div class="nx-card reveal"><div class="nx-tag">Service side</div><h4></h4><p>Registered doctors in each country, honest claims, patient data protection, mapped for India, the US and Malaysia.</p></div></div><p class="nx-note reveal">The invention is the sequence, not the pill. Every three months the combinations rotate: keep what adapted, add what reaches new parts of the system. Open items with counsel: the US clinician route, classification review before US direct-to-patient scale, India seller registration for sealed boxes. A map, not legal advice. <a href="https://orcasho.com/regulatory/">orcasho.com/regulatory</a></p>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: Real-World Adaptive Systems and the FDA ═══ -->
-<section class="nx-sec" id="nx-fda">
-  <div class="wrap">
-    <div class="sec-label">Real-World Adaptive Systems and the FDA</div>
-    <h2 class="serif">Orcasho is a process, not a product. <em>Regulation is moving toward systems built like ours.</em></h2>
-<div class="fl-block reveal"><div class="flow-row nx-flow"><div class="fl-node "><b>Retail brands</b>Make, license and label the supplements</div><div class="fl-arr"></div><div class="fl-node hl"><b>Orcasho</b>Designs the combination and the 20-day rotation. Makes nothing.</div><div class="fl-arr"></div><div class="fl-node "><b>Doctor</b>Reviews and signs every prescription</div><div class="fl-arr"></div><div class="fl-node tl"><b>Patient</b>Gives feedback, the loop runs again</div></div></div><div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">Where FDA direction points</div><h4></h4><p>Jan 2026: updated clinical decision support guidance, so doctor-facing software that shows its basis and leaves the decision to the doctor can sit outside the device definition. Dec 2024: planned change-control for AI-enabled software. Sep 2025: a request for comment on monitoring real-world AI performance and drift.</p></div><div class="nx-card reveal"><div class="nx-tag">How Orcasho maps to it</div><h4></h4><p>A doctor reviews and signs every prescription. The basis is visible. Every prescription and feedback pair updates the real-world layer. The change rule is fixed in advance.</p></div></div><p class="nx-note reveal">What we do not claim: FDA approval or endorsement, or an FDA-qualified endpoint. The real-world AI paper is a request for comment, not final guidance. We confirm classification with counsel before any US direct-to-patient scale.</p>
-  </div>
-</section>
-
-<!-- ═══ ADDED FROM LIVE PITCH: The Founder ═══ -->
-<section class="nx-sec" id="nx-founder">
-  <div class="wrap">
-    <div class="sec-label">The Founder</div>
-    <h2 class="serif">A physical chemist who thinks <em>in ions and control systems.</em></h2>
-<div class="nx-grid nx-g2"><div class="nx-card reveal"><div class="nx-tag">Trained in first principles</div><h4></h4><p>Marie Skłodowska-Curie ITN Fellow (EU Horizon 2020, IPPAD, awarded 2016), a network of about 15 researchers with an acceptance rate below 2%. Elected ESR representative by the other fellows.</p></div><div class="nx-card reveal"><div class="nx-tag">Research at the frontier</div><h4></h4><p>Argonne National Laboratory (synchrotron X-ray imaging of fuel sprays), Afton Chemical, and FAU Erlangen. Published in an ACS journal in 2019.</p></div><div class="nx-card reveal"><div class="nx-tag">Built it himself</div><h4></h4><p>Vikrant Mahesh Babu built the full ionic model and algorithm solo, and a closed-loop system of about 300 patients on minimal capital.</p></div><div class="nx-card reveal"><div class="nx-tag">Why this problem, from here</div><h4></h4><p>Ions behaving under changing conditions is the physics he trained on, and a body with changing food and medicines is the same kind of problem. Indian chronic care is episodic, one visit and then silence, so the gap is lived first-hand.</p></div></div><p class="nx-note reveal">Profile: <a href="https://orcasho.com/founder-profile/">orcasho.com/founder-profile</a></p>
-  </div>
-</section>
-
-<section id="ask">
-  <div class="wrap">
-    <div class="sec-label">10  The Ask</div>
-    <h2 class="serif">Seed round.<br><em>$2M.</em></h2>
-
-    <div class="ask-grid">
-      <div>
-        <div class="ask-num reveal" data-usd="2000000">$2M</div>
-        <div class="inr-convert reveal reveal-delay-1" id="inrConvert">
-          <span class="inr-amt" id="inrAmt">≈ ₹ Cr</span>
-          <span class="inr-rate" id="inrRate">fetching live USD → INR rate…</span>
-        </div>
-        <div class="ask-sub reveal reveal-delay-1" style="margin-top:14px;">Seed · 2026</div>
-        <div class="kpis"><div><b>~300</b>patients</div><div><b>75%</b>gross margin</div><div><b>7:1</b>LTV:CAC</div><div><b>$1,200</b>monthly burn</div></div><div class="mini" style="margin-top:20px"><div class="fl-node hl"><b>$2M seed</b></div><div class="fl-arr"></div><div class="fl-node "><b>18 months runway</b></div><div class="fl-arr"></div><div class="fl-node tl"><b>3,000 patients</b>Pattern recognition becomes the product</div><div class="fl-arr"></div><div class="fl-node tl"><b>Flywheel compounds on its own</b>100% B2C</div></div>
-      </div>
-      <div class="ask-alloc reveal reveal-delay-2">
-        <div class="ask-alloc-row">
-          <div class="ask-dot" style="background:var(--blue)"></div>
-          <div class="ask-alloc-label">Product &amp; Technology</div>
-          <div class="ask-alloc-pct">40%</div>
-        </div>
-        <div class="ask-alloc-row">
-          <div class="ask-dot" style="background:var(--clay)"></div>
-          <div class="ask-alloc-label">Go-to-Market · US &amp; India</div>
-          <div class="ask-alloc-pct">35%</div>
-        </div>
-        <div class="ask-alloc-row">
-          <div class="ask-dot" style="background:var(--moss)"></div>
-          <div class="ask-alloc-label">Patient Success &amp; Data Operations</div>
-          <div class="ask-alloc-pct">25%</div>
-        </div>
-        <p style="margin-top:18px;font-size:14px;line-height:1.6;opacity:.8">Includes a US clinical lead, a pilot partner, and prospective outcomes and safety data.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     CLOSE
-════════════════════════════════════════ -->
-<section class="close-sec">
-  <div class="close-glow"></div>
-  <div class="close-inner">
-    <div class="close-wm">Orca<em>sho</em></div>
-    <div class="close-rule"></div>
-    <div class="close-q">
-      Patients should not need to organize their lives around their condition.
-      The system should organize itself around the patient.
-    </div>
-    <div class="close-tags">
-      <span>orcasho.com</span>
-      <span class="dot" style="width:3px;height:3px;border-radius:50%;background:var(--dim);display:inline-block;vertical-align:middle;"></span>
-      <span>Seed  2026</span>
-      <span class="dot" style="width:3px;height:3px;border-radius:50%;background:var(--dim);display:inline-block;vertical-align:middle;"></span>
-      <span>India · United States</span>
-    </div>
-  </div>
-</section>
 
 <script>
-/* ── INTERSECTION OBSERVER ── */
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(!e.isIntersecting) return;
-    const el = e.target;
-    el.classList.add('vis');
-    // trigger child animations
-    const id = el.id;
-    if(id === 'cv-upstream' || id === 'cv-center' || id === 'cv-downstream'){
-      // nothing extra needed
-    }
-    if(id === 'channels') animChannels();
-    if(id === 'metricsStrip') animCounts();
-    if(id === 'opMath') animOps();
-    if(id === 'scaleStages') animScale();
-    if(id === 'permRow') animPerm();
-    if(id === 'moatCompare') animMoat();
-    if(id === 'rrWrap') animRR();
-  });
-},{threshold:0.18});
-
-/* ── OBSERVE EVERYTHING ── */
-document.addEventListener('DOMContentLoaded',()=>{
-  // basic reveal
-  document.querySelectorAll('.reveal, .cv-box, .ip-cell, .channel-row, .m-cell, .op-box, .scale-row, .perm-cell, .moat-col, .vec-cell, .diff-card, .diff-stack, .fw-node, .rf-node').forEach(el=>io.observe(el));
-  // compound elements
-  ['channels','metricsStrip','opMath','scaleStages','permRow','moatCompare','rrWrap'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) io.observe(el);
-  });
-
-  // cycle nodes
-  const cycleObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        ['cn1','cn2','cn3','cn4'].forEach((id,i)=>{
-          setTimeout(()=>document.getElementById(id)?.classList.add('vis'),100+i*180);
-        });
-      }
-    });
-  },{threshold:0.3});
-  const cycleSection = document.getElementById('cycle');
-  if(cycleSection) cycleObs.observe(cycleSection);
-
-  // vector cells
-  buildVectorCells();
-  const vecObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        document.querySelectorAll('.vec-cell').forEach((c,i)=>{
-          setTimeout(()=>{
-            c.classList.add('vis');
-          }, 30*i);
-        });
-      }
-    });
-  },{threshold:0.3});
-  const vecWrap = document.querySelector('.vector-strip');
-  if(vecWrap) vecObs.observe(vecWrap);
-});
-
-/* ── VECTOR CELLS ── */
-const GERD_VEC = [
-  {l:'H⁺',v:-0.700,n:'H+'},{l:'HCO₃⁻',v:0.700,n:'HCO3'},{l:'Na⁺',v:0.400,n:'Na+'},
-  {l:'K⁺',v:0.300,n:'K+'},{l:'Cl⁻',v:0.500,n:'Cl-'},{l:'Ca²⁺',v:0.600,n:'Ca2+'},
-  {l:'Mg²⁺',v:0.400,n:'Mg2+'},{l:'NH₄⁺',v:-0.300,n:'NH4+'},{l:'CO₂',v:0.000,n:'CO2'},
-  {l:'ROS',v:-0.500,n:'ROS'},{l:'pH buf',v:0.700,n:'pHbuf'},{l:'O₂⁻',v:-0.400,n:'O2-'},
-  {l:'Zn²⁺',v:0.300,n:'Zn2+'},{l:'Fe²⁺',v:0.200,n:'Fe2+'},{l:'Mn²⁺',v:0.200,n:'Mn2+'}
-];
-function buildVectorCells(){
-  const wrap = document.getElementById('vecCells');
-  if(!wrap) return;
-  GERD_VEC.forEach((d,i)=>{
-    const pos = d.v >= 0;
-    const mag = Math.abs(d.v);
-    const height = Math.max(4, mag * 36);
-    const color = pos ? 'var(--blue)' : 'var(--clay)';
-    const cell = document.createElement('div');
-    cell.className = 'vec-cell';
-    cell.style.transitionDelay = (i*0.03)+'s';
-    cell.innerHTML = `
-      <div class="vi" style="color:${color}">${d.v > 0 ? '+' : ''}${d.v.toFixed(2)}</div>
-      <div class="vb" style="height:${height}px;background:${color};opacity:.55;" id="vb${i}"></div>
-      <div class="vl">${d.l}</div>
-    `;
-    wrap.appendChild(cell);
-    io.observe(cell);
-  });
+const NS="http://www.w3.org/2000/svg",FF='Palatino Linotype,Palatino,EB Garamond,Georgia,serif';
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function T(p,x,y,s,o={}){return el(p,'text',{x,y,'font-size':o.size||13,'text-anchor':o.a||'middle',fill:o.c||'var(--ink)','font-weight':o.w||400,'font-family':FF},s)}
+document.querySelectorAll('.cyc').forEach(c=>{for(let i=0;i<17;i++)c.appendChild(document.createElement('u'))});
+function meals(id,rows){
+ const s=document.getElementById(id),base=225,sc=180/0.4;
+ el(s,'line',{x1:30,x2:352,y1:base,y2:base,stroke:'var(--rule)'});
+ [.1,.2,.3,.4].forEach(v=>{const y=base-v*sc;el(s,'line',{x1:30,x2:352,y1:y,y2:y,stroke:'var(--rule)','stroke-dasharray':'3 4'});T(s,24,y+4,v.toFixed(1),{a:'end',size:12,c:'var(--mut)'})});
+ rows.forEach((m,i)=>{const cx=76+i*84;
+  [[m[1],'var(--food)',-17],[m[2],'var(--rx)',17]].forEach(b=>{const h=b[0]*sc;el(s,'rect',{x:cx+b[2]-15,y:base-h,width:30,height:h,fill:b[1]});T(s,cx+b[2],base-h-6,b[0].toFixed(2),{size:12.5,w:600})});
+  T(s,cx,base+22,m[0],{size:13.5})});
 }
+meals('m1',[['Spicy',.355,.239],['Fatty',.236,.228],['Feast',.170,.228],['Restaurant',.203,.231]]);
+meals('m2',[['Spicy',.301,.206],['Fatty',.106,.196],['Feast',.120,.186],['Restaurant',.183,.198]]);
 
-/* ── CHANNEL BARS ── */
-function animChannels(){
-  document.querySelectorAll('.channel-row').forEach((row,i)=>{
-    setTimeout(()=>{
-      row.classList.add('vis');
-      const fill = row.querySelector('.ch-bar-fill');
-      if(fill) fill.style.width = fill.dataset.w + '%';
-    }, i*120);
-  });
+function area(s,days,buf,X,Y,end,lab){
+ el(s,'line',{x1:50,x2:670,y1:150,y2:150,stroke:'var(--rule)'});
+ [0,5,10].forEach(v=>{el(s,'line',{x1:50,x2:670,y1:Y(v),y2:Y(v),stroke:'var(--rule)','stroke-dasharray':'3 4'});T(s,42,Y(v)+4,v,{a:'end',size:12,c:'var(--mut)'})});
+ let d='M'+X(days[0])+' '+Y(buf[0]);for(let i=1;i<days.length;i++)d+=' L'+X(days[i])+' '+Y(buf[i]);
+ el(s,'path',{d:d+' L'+X(end)+' 150 L'+X(0)+' 150 Z',fill:'var(--rx)',opacity:.14});
+ el(s,'path',{d:d,fill:'none',stroke:'var(--rx)','stroke-width':3.5,'stroke-linejoin':'round'});
+ T(s,58,22,lab,{a:'start',size:13,c:'var(--rx)',w:600});
 }
-
-/* ── COUNT-UP ── */
-function animCounts(){
-  document.querySelectorAll('.m-n').forEach((el,i)=>{
-    el.closest('.m-cell').classList.add('vis');
-    const target = parseFloat(el.dataset.c);
-    const suf = el.dataset.s || '';
-    const dur = 1200;
-    const start = performance.now();
-    function f(now){
-      const p = Math.min((now-start)/dur, 1);
-      const e = 1 - Math.pow(1-p, 3);
-      el.textContent = Math.round(target*e) + suf;
-      if(p < 1) requestAnimationFrame(f);
-      else el.textContent = target + suf;
-    }
-    setTimeout(()=>requestAnimationFrame(f), i*80);
-  });
-}
-
-/* ── OPS MATH ── */
-function animOps(){
-  ['op1','op2','op3','op4'].forEach((id,i)=>{
-    setTimeout(()=>document.getElementById(id)?.classList.add('vis'), i*180);
-  });
-}
-
-/* ── SCALE STAGES ── */
-function animScale(){
-  document.querySelectorAll('.scale-row').forEach((r,i)=>{
-    setTimeout(()=>r.classList.add('vis'), i*150);
-  });
-}
-
-/* ── PERM ── */
-function animPerm(){
-  ['pc1','pc2','pc3'].forEach((id,i)=>{
-    setTimeout(()=>document.getElementById(id)?.classList.add('vis'), i*150);
-  });
-}
-
-/* ── MOAT ── */
-function animMoat(){
-  ['mc1','mc2'].forEach((id,i)=>{
-    setTimeout(()=>document.getElementById(id)?.classList.add('vis'), i*200);
-  });
-}
-
-/* ── REPEAT REASONS / CHURN BREAKDOWN ── */
-function animRR(){
-  ['rrStay','rrChurn'].forEach((id,i)=>{
-    setTimeout(()=>document.getElementById(id)?.classList.add('vis'), i*200);
-  });
-}
-
-/* ── LIVE USD → INR CONVERTER ── */
+function events(s,X,ev){ev.forEach(e=>{const x=X(e[0]);
+ el(s,'line',{x1:x,x2:x,y1:150,y2:e[3]-16,stroke:'var(--food)','stroke-width':1.5});el(s,'circle',{cx:x,cy:150,r:5,fill:'var(--food)'});
+ const a=e[4]||'start',o=a=='start'?-4:0;T(s,x+o,e[3]-2,e[1],{a,size:13.5,w:600,c:'var(--food)'});if(e[2])T(s,x+o,e[3]+15,e[2],{a,size:12.5,c:'var(--mut)'})})}
 (function(){
-  const FALLBACK_RATE = 87.0; // used only if the live lookup fails (e.g. offline)
-  const amtEl = document.getElementById('inrAmt');
-  const rateEl = document.getElementById('inrRate');
-  if(!amtEl) return;
-
-  function render(rate, isLive){
-    const usd = parseFloat(document.querySelector('.ask-num')?.dataset.usd || '2000000');
-    const inr = usd * rate;
-    const inCr = inr / 1e7; // 1 crore = 10,000,000
-    amtEl.textContent = '≈ ₹' + inCr.toFixed(2) + ' Cr';
-    rateEl.textContent = (isLive ? 'live rate' : 'approx. rate') + ' · $1 = ₹' + rate.toFixed(2);
-  }
-
-  render(FALLBACK_RATE, false);
-
-  fetch('https://open.er-api.com/v6/latest/USD')
-    .then(r => r.json())
-    .then(data => {
-      const rate = data && data.rates && data.rates.INR;
-      if(rate) render(rate, true);
-    })
-    .catch(() => { /* keep fallback rendering */ });
+ const s=document.getElementById('ppi'),X=d=>50+d/385*620,Y=v=>150-v/10*120;
+ const days=[0,7,28,80,110,133,162,184,205,227,247,248,273,299,322,343,363,385],buf=[1.35,3.99,4.61,3.94,4.00,4.64,5.73,6.45,6.41,6.41,6.61,6.55,6.55,6.74,6.98,8.18,9.52,9.53];
+ area(s,days,buf,X,Y,385,'Stomach resilience (higher = steadier)');
+ T(s,X(0)+4,Y(1.35)-10,'1.4',{a:'start',size:14,w:600,c:'var(--rx)'});T(s,X(385),Y(9.53)-10,'9.5',{a:'end',size:14,w:600,c:'var(--rx)'});
+ events(s,X,[[27,'Antacid every morning','for 13 years',210],[131,'Antacid 1 to 2 times','in 20 days',210],[183,'PPI 20 mg','almost daily',262,'middle'],[204,'PPI cut to 10 mg','',296],[268,'5 mg trial, nausea,','back to 10 mg, settled',230,'middle']]);
+ ['Oct 2025','Feb 2026','Jun 2026','Oct 2026'].forEach((m,i)=>T(s,X([0,113,226,350][i]),168,m,{size:12,c:'var(--mut)'}));
 })();
-
+(function(){
+ const s=document.getElementById('vrx'),X=d=>50+d/263*620,Y=v=>150-v/10*120;
+ const days=[0,6,28,55,81,106,121,142,168,191,212,236,263],buf=[1.22,2.49,4.80,3.48,3.49,5.13,5.15,6.48,7.12,7.81,8.48,8.60,8.60];
+ const dd=[0],bb=[buf[0]];for(let i=1;i<days.length;i++){dd.push(days[i],days[i]);bb.push(buf[i-1],buf[i])}
+ area(s,dd,bb,X,Y,263,'Stomach resilience (higher = steadier)');
+ T(s,X(0)+4,Y(1.22)-10,'1.2',{a:'start',size:14,w:600,c:'var(--rx)'});T(s,X(263),Y(8.6)-10,'8.6',{a:'end',size:14,w:600,c:'var(--rx)'});
+ T(s,670,14,'Off PPIs and antacids from day 1',{a:'end',size:12.5,c:'var(--mut)'});
+ events(s,X,[[0,'All 4 acid symptoms','present at first call',295],[27,'Burning and tongue','swelling gone',255],[55,'Acidity down to 1 to 2','times in 20 days',215],[141,'No acid symptoms','from 14 Aug on',255],[190,'Moved to the UK,','food changed',215]]);
+ [['Apr',6],['Jun',67],['Aug',128],['Oct',189],['Dec',250]].forEach(m=>T(s,X(m[1]),168,m[0],{size:12,c:'var(--mut)'}));
+})();
+(function(){const d=document.getElementById('dots');if(!d)return;for(let i=0;i<100;i++){const e=document.createElement('i');if(i<91)e.className='on';d.appendChild(e)}})();
 </script>
-
-<!-- Regulatory link -->
-<div style="text-align:center;padding:20px 16px 28px;font:11px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit;opacity:.65;">
-  Prepared from our FDA and service-side regulatory research for the US, India and Malaysia.
-  <a href="https://orcasho.com/regulatory/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Read the regulatory brief</a>
-</div>
-<!-- /Regulatory link -->
-</body></html>
+<script>
+(function(){
+var d=document;
+function stop(e){e.preventDefault();e.stopPropagation();return false}
+d.addEventListener('contextmenu',stop,true);
+['copy','cut','dragstart','selectstart'].forEach(function(t){d.addEventListener(t,stop,true)});
+d.addEventListener('keydown',function(e){
+ var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+ if(m&&['p','s','u'].indexOf(k)>-1||k==='f12'||(m&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)||k==='printscreen'){stop(e)}
+},true);
+window.addEventListener('beforeprint',function(){d.body.classList.add('nop')});
+window.addEventListener('afterprint',function(){d.body.classList.remove('nop')});
+window.print=function(){};
+})();
+</script>
+</body>
+</html>
