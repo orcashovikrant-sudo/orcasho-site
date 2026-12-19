@@ -153,15 +153,15 @@ body.nop article,body.nop .run{visibility:hidden}
 </div></div>
 
 <h2>I. The Problem</h2>
-<p class="lead">Supplements are sold one component at a time. Nobody shows what the same pill does inside different people (Figure 2), or how one drug behaves from one person and one day to the next (Figure 3).</p>
+<p class="lead">Oral compounds, supplements and drugs alike, are dosed one component at a time. Nobody shows what the same pill does inside different people (Figure 2), or how one drug behaves from one person and one day to the next (Figure 3).</p>
 <div class="fig"><h4>Figure 2: One pill, four stomachs</h4>
 <div class="ph">
-<div><em>Very high acid</em><b>pH 1.0</b><i><u style="width:1%"></u></i><span>Under 1% of an acid group charged</span></div>
-<div><em>Healthy, fasted</em><b>pH 2.5</b><i><u style="width:2%"></u></i><span>2% charged</span></div>
-<div><em>Low acid</em><b>pH 4.5</b><i><u style="width:67%"></u></i><span>67% charged</span></div>
-<div><em>On a PPI</em><b>pH 5.0</b><i><u style="width:86%"></u></i><span>86% charged</span></div>
+<div><em>Very high acid</em><b>pH 1.0</b><i><u style="width:1%"></u></i><span>Under 1% changed</span></div>
+<div><em>Healthy, fasted</em><b>pH 2.5</b><i><u style="width:2%"></u></i><span>2% changed</span></div>
+<div><em>Low acid</em><b>pH 4.5</b><i><u style="width:67%"></u></i><span>67% changed</span></div>
+<div><em>On a PPI</em><b>pH 5.0</b><i><u style="width:86%"></u></i><span>86% changed</span></div>
 </div>
-<p class="k" style="margin:.6em 0 0">Same pill, same dose. Charge decides how a compound dissolves, binds and moves, and the stomach sets the charge. Bars show the charged share of a typical acid group at each pH.</p></div>
+<p class="k" style="margin:.6em 0 0">Same pill, same dose. How far a compound changes decides how it dissolves, binds and moves, and the pH of the stomach sets how far. Bars show how much of the compound changes at each pH.</p></div>
 
 <div class="fig"><h4>Figure 3: The same metformin, two different days</h4>
 <div class="mt">
@@ -179,11 +179,11 @@ body.nop article,body.nop .run{visibility:hidden}
 <h2>II. The Solution</h2>
 <p class="lead">We replace one component with the whole history (Figure 4). The simulator reads everything the person lives with (Figure 5) and re-chooses the supplements every twenty days (Figure 6).</p>
 <div class="fig"><h4>Figure 4: From one component to the whole history</h4>
-<p class="k" style="margin:.3em 0">Supplement industry</p>
-<div class="lane l4 a"><div>One component, for example magnesium</div><div>One dose, the same for everyone</div><div>Hope it works</div><div>No view of ion transfer in the gastrotract</div></div>
+<p class="k" style="margin:.3em 0">How oral compounds are dosed today</p>
+<div class="lane l4 a"><div>One compound, for example magnesium or metformin</div><div>One dose, the same for everyone</div><div>Hope it works</div><div>No view of ion transfer in the gastrotract</div></div>
 <p class="k" style="margin:.8em 0 .3em">Relay</p>
 <div class="lane l4 b"><div>The person’s full history</div><div>Every item simulated together, gate by gate</div><div>We see how each one interacts with the rest</div><div>The right supplements, re-read every 20 days</div></div>
-<p class="k" style="margin:.6em 0 0">Vitamin D with metformin, with a fever, with a different meal: each case is simulated on its own. Any person, any meal, any combination.</p></div>
+<p class="k" style="margin:.6em 0 0">A supplement with a drug, with a fever, with a different meal: each case is simulated on its own. Any person, any meal, any combination.</p></div>
 
 <div class="fig"><h4>Figure 5: What the simulator reads, and what it chooses</h4>
 <div class="io">
@@ -322,8 +322,8 @@ body.nop article,body.nop .run{visibility:hidden}
 <p class="k" style="margin:.4em 0 0">Capital buys the first bar. Only time buys the second, because biology does not run faster with more money.</p></div>
 <div class="fig"><h4>Figure 21: How to read the terms</h4>
 <div class="vs">
-<div><h5>Standard terms, used as in any textbook</h5><span>pH</span><span>Charge</span><span>Acid level</span><span>Probe values</span></div>
-<div class="b"><h5>Orcasho terms, named here and not defined</h5><span>The scores and units we report (stomach resilience, settled score, dose held)</span><span>Markers</span><span>Chemical encoding and mappings</span><span>Thresholds, scoring, parameters and weights</span><span>Selection rules</span><span>The language analysis and its method</span></div>
+<div><h5>Standard terms, used as in any textbook</h5><span>pH</span><span>Absorption</span><span>Acid level</span><span>Probe values</span></div>
+<div class="b"><h5>Orcasho terms, named here and not defined</h5><span>The scores and units we report (stomach resilience, settled score, dose held)</span><span>Markers</span><span>Internal encodings and mappings</span><span>Thresholds, scoring, parameters and weights</span><span>Selection rules</span><span>The language analysis and its method</span></div>
 </div>
 <div class="lp" style="margin-top:.8em">&copy; Orcasho 2026. Relay, its simulator and its methods are proprietary and protected. This paper reports structure and results, not implementation. No licence to use or reproduce any method is given or implied.</div></div>
 <p class="fine" style="margin-top:2em">Relay | December 2026 | Protocol details withheld</p>
