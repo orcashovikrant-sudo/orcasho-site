@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gap</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=2"> 
+<meta name="claude:search" content="A visual white paper in the style of a technical manifesto. It maps the past (one-drug, one-capsule and one-stool-sample gastrotract models), the present (a local 20-day feedback loop for supplement prescriptions, two patients in depth) and the future (a real-world AI layer general models cannot absorb). Mostly figures: charts, comparison grid, flow diagrams. Also known as a position paper.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#141414;--mut:#6a6a64;--tab:#f4f4ee;--rule:#cfcfc6;--food:#b9700f;--rx:#1f4fb0;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--ink:#e9e7df;--mut:#9b9a92;--tab:#1f2326;--rule:#34393d;--food:#eba43c;--rx:#7fa8ff}}
+:root[data-theme="dark"]{--bg:#15171a;--ink:#e9e7df;--mut:#9b9a92;--tab:#1f2326;--rule:#34393d;--food:#eba43c;--rx:#7fa8ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.08rem/1.6 "TeX Gyre Pagella","Palatino Linotype",Palatino,"Book Antiqua","EB Garamond",Georgia,serif}
+.run{font-variant:small-caps;letter-spacing:.14em;font-size:.82rem;color:var(--mut);text-align:right;padding:14px 22px;border-bottom:1px solid var(--rule)}
+article{max-width:35em;margin:0 auto;padding:0 20px 80px}
+.cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font:400 2.3rem/1.2 inherit;letter-spacing:.32em;margin:.7em 0 .2em;font-variant:small-caps}
+.cover .st{font-size:1.5rem;margin:0 0 2.5rem}
+p{margin:0 0 .9em;hyphens:auto}
+h2{font:italic 400 1.75rem/1.25 inherit;margin:3.2em 0 .8em}
+.lead{font-weight:600}
+.ep{margin:1.6em 0 1.8em 2.4em;font-size:.95rem}
+.ep div{border-top:1px solid var(--ink);padding-top:.4em;text-align:right;font-variant:small-caps;letter-spacing:.05em}
+.mn{float:right;clear:right;width:12.5em;margin-right:-14.8em;font-size:.78rem;line-height:1.4;color:var(--mut)}
+.tab{background:var(--tab);padding:1.3em 1.1em 1.1em;margin:1.6em 0 .4em;display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:1.1em;text-align:center;break-inside:avoid}
+.tab h4{grid-column:1/-1;margin:0;text-align:left;font:600 .95rem/1.2 inherit}
+.tab b{display:block;font-weight:400;font-size:2rem;line-height:1.1}
+.tab span{display:block;font-size:.82rem;color:var(--mut);line-height:1.3;margin-top:.3em}
+.fig{background:var(--tab);padding:1em 1em .6em;margin:1.6em 0 .4em;break-inside:avoid}
+.fig h4{margin:0 0 .3em;font:600 .95rem/1.2 inherit}
+.fig .k{font-size:.8rem;color:var(--mut);margin:0 0 .4em}
+.fig .k i:empty{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:-1px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.6em}
+.pair h5{margin:.2em 0 0;font:600 .85rem/1.2 inherit}
+svg{width:100%;height:auto;display:block}
+.cap{font-size:.78rem;line-height:1.4;color:var(--mut);margin:0 0 1.6em}
+.toc{margin:1.4em 0 2em;padding-left:0;list-style:none;font-style:italic}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8rem;line-height:1.35;margin:1.2em 0 .4em;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+th{border-bottom:1px solid var(--ink)}
+th,td{padding:.35em .5em;text-align:left;vertical-align:top}
+.mix td{text-align:center;font-size:.82rem}
+.mix td:first-child,.mix th:first-child{text-align:left;font-weight:600}
+.mix .t{background:var(--tab);color:var(--mut)}
+.mix .o1{background:color-mix(in srgb,var(--food) 22%,transparent)}
+.mix .o2{background:color-mix(in srgb,var(--rx) 22%,transparent)}
+.mix .o3{background:color-mix(in srgb,var(--food) 40%,transparent)}
+.bar{display:flex;height:34px;margin:.6em 0 .3em;font-size:.78rem;line-height:34px;color:#fff}
+.bar b{display:block;background:var(--rx);padding:0 8px;white-space:nowrap;font-weight:400;overflow:hidden;min-width:2.5em}
+.bar s{display:flex;flex:1;gap:3px;padding:0 3px;align-items:center;background:var(--tab)}
+.bar s u{flex:1;height:22px;background:var(--food);text-decoration:none}
+.fine{font-variant:small-caps;letter-spacing:.08em;font-size:.85rem;color:var(--mut)}
+@media (max-width:62em){.mn{float:none;width:auto;margin:0 0 1em;padding-left:.8em;border-left:2px solid var(--rule)}}
+@media print{html,body{display:none!important;visibility:hidden!important}}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.nop article,body.nop .run{visibility:hidden}
+
+.grid td{font-size:.76rem}
+.grid .f{background:color-mix(in srgb,var(--rx) 26%,transparent)}
+.grid .h{background:color-mix(in srgb,var(--food) 20%,transparent)}
+.grid .n{background:var(--tab);color:var(--mut)}
+.lg{display:flex;align-items:center;gap:.6em;margin:.35em 0;font-size:.85rem}
+.lg i{flex:0 0 1.6em;text-align:right;font-style:normal;font-weight:600}
+.lg u{display:block;height:20px;background:var(--rx);text-decoration:none}
+.lg em{font-style:normal;color:var(--mut);font-size:.8rem;white-space:nowrap}
+.lane{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em}
+.lane div{position:relative;padding:.6em .5em;font-size:.8rem;line-height:1.3;text-align:center;background:var(--bg);border:1px solid var(--rule)}
+.lane.b div{border-color:var(--rx);border-width:1.5px}
+.lane div:not(:last-child):after{content:"\203A";position:absolute;right:-.85em;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.3rem}
+@media (max-width:40em){.lane{grid-template-columns:1fr}.lane div:not(:last-child):after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.25em;transform:translateX(-50%)}}
+.bar b{color:var(--bg)}
+.ends{display:flex;justify-content:space-between;gap:1em;font-size:.78rem;color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;margin:.4em 0 .6em}
+.three div{border-top:4px solid var(--mut);padding-top:.5em}.three .n{border-color:var(--rx)}.three .f{border-color:var(--food)}
+.three h5{margin:0;font:600 .78rem/1.2 inherit;letter-spacing:.1em;font-variant:small-caps;color:var(--mut)}
+.three b{display:block;font:400 1.6rem/1.2 inherit;margin:.15em 0}
+.three span{display:block;font-size:.8rem;line-height:1.35;color:var(--mut)}
+.gv td,.gv th{text-align:center;font-size:.8rem}.gv td:first-child{text-align:left}.gv .r{color:var(--rx)}
+.gv td:last-child,.gv th:last-child{background:color-mix(in srgb,var(--rx) 12%,transparent)}
+.o{display:inline-block;width:17px;height:17px;border-radius:50%;border:1.8px solid var(--ink);vertical-align:middle;background:transparent}
+.o.f{background:var(--ink)}.o.h{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.gv td:last-child .o{border-color:var(--rx)}.gv td:last-child .o.f{background:var(--rx)}
+.lane b{display:block;font-weight:600;font-size:.84rem}.lane small{display:block;font-size:.72rem;color:var(--mut);margin-top:.25em;line-height:1.3}
+.lane .hi{border-color:var(--rx);border-width:1.5px}
+.src div:not(:last-child):after{content:"+"!important}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;margin:.9em 0 .6em;font-size:.78rem;align-items:center}.chips span{border:1px solid var(--rule);background:var(--bg);padding:.2em .7em;border-radius:99px}
+.lp{border:1.5px dashed var(--food);padding:.5em;text-align:center;font-size:.8rem;margin:.6em 0}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:.6em;font-size:.78rem;line-height:1.3;margin-bottom:.5em}.hs div{background:var(--bg);border:1px solid var(--rule);padding:.5em}.hs b{display:block}
+.nd{margin:0 auto;max-width:27em;padding:.6em .8em;text-align:center;font-size:.82rem;line-height:1.35;background:var(--bg);border:1.5px solid var(--food)}
+.nd.m{background:var(--rx);color:var(--bg);border-color:var(--rx)}
+.dn{text-align:center;color:var(--mut);font-size:1.2rem;line-height:1.5}
+.tab.pt{grid-template-columns:1fr 1fr;text-align:left;gap:.9em}.tab.pt b{font-size:1.35rem}.tab.pt .cx{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.4}
+.tl{display:grid;grid-template-columns:6.5em 1fr;gap:.6em;align-items:center;margin:.45em 0;font-size:.82rem}
+.tl .r{display:flex;gap:3px}.tl .r span{flex:1;padding:.45em .3em;font-size:.72rem;line-height:1.25;text-align:center;background:var(--bg);border:1px solid var(--rule)}
+.tl .g{background:var(--rule)!important}
+.tl .a1{background:color-mix(in srgb,var(--food) 24%,transparent)!important}.tl .a2{background:color-mix(in srgb,var(--rx) 22%,transparent)!important}.tl .a3{background:color-mix(in srgb,var(--food) 42%,transparent)!important}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:.8em}.vs>div{padding:.6em;background:var(--bg);border-top:4px solid var(--mut)}.vs .b{border-color:var(--rx)}
+.vs h5{margin:0 0 .4em;font:600 .85rem/1.2 inherit}.vs span{display:block;font-size:.8rem;padding:.3em 0;border-bottom:1px solid var(--rule)}
+.loc{display:grid;grid-template-columns:3fr auto 2fr;gap:.6em;align-items:center}
+.loc .in{border:1.5px dashed var(--rx);padding:.6em}.loc .out{border:1px solid var(--rule);padding:.6em;background:var(--bg)}
+.loc h5{margin:0 0 .4em;font:600 .85rem/1.2 inherit}.loc span{display:block;font-size:.8rem;padding:.15em 0}.loc .x{color:var(--food);font-size:1.6rem}
+.mo{display:grid;grid-template-columns:8em 1fr;gap:.6em;align-items:center;margin:.5em 0;font-size:.82rem}
+.mo u{display:block;text-decoration:none;padding:.5em .7em;font-size:.8rem;line-height:1.3}.mo .s{width:24%;min-width:11em;background:var(--food);color:#141414}.mo .l{background:var(--rx);color:var(--bg)}
+@media (min-width:40.01em){.l3{grid-template-columns:repeat(3,1fr)}.l4{grid-template-columns:repeat(4,1fr)}.l5{grid-template-columns:repeat(5,1fr);gap:.9em}}
+@media (max-width:40em){.three,.vs,.loc,.hs,.tab.pt,.tl,.mo{grid-template-columns:1fr}.loc .x{text-align:center}.tl .r{flex-wrap:wrap}.ends{flex-direction:column;gap:.2em}.gv{font-size:.72rem}}
+.mp{display:grid;grid-template-columns:6.2em 1fr 1fr;gap:3px;font-size:.8rem;line-height:1.3}.mp div{padding:.5em .6em;background:var(--bg)}
+.mp .h{font-weight:600;background:none;font-variant:small-caps;letter-spacing:.06em}.mp .l{color:var(--mut);background:none;font-weight:600}.mp .r{border-left:3px solid var(--rx)}
+@media (max-width:40em){.mp{grid-template-columns:5.4em 1fr 1fr;font-size:.72rem}}
+.io{display:grid;grid-template-columns:1.3fr auto 1fr auto 1fr;gap:.5em;align-items:stretch}
+.io .in2{display:flex;flex-direction:column;gap:3px}.io .in2 div{background:var(--bg);border:1px solid var(--rule);padding:.35em .55em;font-size:.74rem;line-height:1.25}.io .in2 b{display:block;font-size:.8rem}
+.io .sim,.io .out2{background:var(--bg);padding:.6em;display:flex;flex-direction:column;justify-content:center;font-size:.8rem;line-height:1.35}
+.io .sim{border:1.5px solid var(--rx);text-align:center}.io .out2{border:1.5px solid var(--food)}.io .sim b,.io .out2 b{font-size:.92rem}
+.io .ar{align-self:center;color:var(--mut);font-size:1.5rem}
+@media (max-width:40em){.io{grid-template-columns:1fr}.io .ar{text-align:center;transform:rotate(90deg)}}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}.ph>div{background:var(--bg);border:1px solid var(--rule);padding:.55em;text-align:center}
+.ph em{font-style:normal;font-size:.78rem;color:var(--mut);display:block}.ph b{display:block;font-size:1.5rem;font-weight:400;margin:.1em 0}
+.ph i{display:block;height:10px;background:var(--rule);margin:.4em 0}.ph u{display:block;height:100%;background:var(--rx)}.ph span{font-size:.72rem;color:var(--mut);display:block;line-height:1.25}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}.hub>div{background:var(--bg);border:1px solid var(--rule);padding:.7em .4em;text-align:center;font-size:.82rem;line-height:1.25}
+.hub small{display:block;color:var(--mut);font-size:.68rem;margin-top:.2em}.hub .c{background:var(--rx);color:var(--bg);border-color:var(--rx);font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mt{display:grid;grid-template-columns:6.5em 1fr 1fr;gap:3px;font-size:.8rem;line-height:1.3}.mt>div{padding:.45em .6em;background:var(--bg)}
+.mt .h{font-weight:600;background:none;font-variant:small-caps;letter-spacing:.06em}.mt .l{color:var(--mut);background:none;font-weight:600}.mt .x{grid-column:1/-1;background:var(--rx);color:var(--bg);text-align:center;font-weight:600}
+@media (max-width:40em){.ph{grid-template-columns:1fr 1fr}.mt{grid-template-columns:5em 1fr 1fr;font-size:.74rem}.hub{font-size:.75rem}}
+.rp{display:grid;grid-template-columns:minmax(9em,13em) 1fr;gap:1.2em;align-items:center}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.dots i{aspect-ratio:1;background:var(--rule)}.dots i.on{background:var(--rx)}.rt{display:grid;grid-template-columns:1fr 1fr;gap:.9em}
+.rt b{display:block;font-weight:400;font-size:1.5rem;line-height:1.1}.rt span{display:block;font-size:.78rem;line-height:1.3;color:var(--mut);margin-top:.2em}
+@media (max-width:40em){.rp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="run">Relay | The Layer Beneath the Plate</div>
+<article>
+
+<div class="cover">
+<i>Orcasho</i>
+<h1>RELAY</h1>
+<p class="st">The Layer Beneath the Plate</p>
+<p style="font-size:.95rem">Our own AI layer for the gastrotract, built from our supplement prescriptions, our patients and our simulator. Two of our 300 patients, picked at random, in depth as examples. Names withheld.</p>
+<p class="fine" style="margin-top:4rem">December 2026 | &copy; Orcasho | Proprietary</p>
+</div>
+
+<p class="lead">Frontier AI learns from text. Relay learns from patients, twenty days at a time.</p>
+<div class="tab"><div><b>~300</b><span>Patients</span></div><div><b>1,510+</b><span>Prescription to Feedback loops</span></div><div><b>20 days</b><span>Per cycle</span></div><div><b>101+</b><span>Supplement compounds</span></div></div>
+<div class="nd m" style="max-width:none;font-size:1rem;margin:1.4em 0"><b>No diet change. No restrictions.</b><br>Patients eat out, travel and keep their festivals. The protocol adapts around their lifestyle.</div>
+
+<div class="fig"><h4>Figure 1: Where we are on the map</h4>
+<div class="three">
+<div><h5>Past</h5><b>1 snapshot</b><span>One component, one capsule, one stool sample. The patient adapts: restrict food, avoid triggers.</span></div>
+<div class="n"><h5>Present: Relay</h5><b>20 days</b><span>Supplements chosen against the meal, alcohol, pharma medicines and the patient’s condition, re-read every cycle. The protocol adapts. No diet restrictions.</span></div>
+<div class="f"><h5>Future</h5><b>The layer</b><span>Real-world, local, ours. Other models plug into it. General AI cannot absorb it.</span></div>
+</div></div>
+
+<h2>I. The Problem</h2>
+<p class="lead">Oral compounds, supplements and drugs alike, are dosed one component at a time. Nobody shows what the same pill does inside different people (Figure 2), or how one drug behaves from one person and one day to the next (Figure 3).</p>
+<div class="fig"><h4>Figure 2: One pill, four stomachs</h4>
+<div class="ph">
+<div><em>Very high acid</em><b>pH 1.0</b><i><u style="width:1%"></u></i><span>Under 1% changed</span></div>
+<div><em>Healthy, fasted</em><b>pH 2.5</b><i><u style="width:2%"></u></i><span>2% changed</span></div>
+<div><em>Low acid</em><b>pH 4.5</b><i><u style="width:67%"></u></i><span>67% changed</span></div>
+<div><em>On a PPI</em><b>pH 5.0</b><i><u style="width:86%"></u></i><span>86% changed</span></div>
+</div>
+<p class="k" style="margin:.6em 0 0">Same pill, same dose. How far a compound changes decides how it dissolves, binds and moves, and the pH of the stomach sets how far. Bars show how much of the compound changes at each pH.</p></div>
+
+<div class="fig"><h4>Figure 3: The same metformin, two different days</h4>
+<div class="mt">
+<div class="h"></div><div class="h">Person A</div><div class="h">Person B</div>
+<div class="l">Stomach acid</div><div>Very high</div><div>Low</div>
+<div class="l">Food</div><div>South Indian, home-cooked</div><div>Western, fatty</div>
+<div class="l">Age</div><div>30s</div><div>70s</div>
+<div class="l">Location</div><div>India</div><div>UK</div>
+<div class="l">Also taking</div><div>Cholesterol medicine</div><div>A PPI</div>
+<div class="l">This week</div><div>Well</div><div>Fever</div>
+<div class="x">Same metformin. Different reaction. Change the food and it changes again.</div>
+</div></div>
+
+
+<h2>II. The Solution</h2>
+<p class="lead">We replace one component with the whole history (Figure 4). The simulator reads everything the person lives with (Figure 5) and re-chooses the supplements every twenty days (Figure 6).</p>
+<div class="fig"><h4>Figure 4: From one component to the whole history</h4>
+<p class="k" style="margin:.3em 0">How oral compounds are dosed today</p>
+<div class="lane l4 a"><div>One compound, for example magnesium or metformin</div><div>One dose, the same for everyone</div><div>Hope it works</div><div>No view of ion transfer in the gastrotract</div></div>
+<p class="k" style="margin:.8em 0 .3em">Relay</p>
+<div class="lane l4 b"><div>The person’s full history</div><div>Every item simulated together, gate by gate</div><div>We see how each one interacts with the rest</div><div>The right supplements, re-read every 20 days</div></div>
+<p class="k" style="margin:.6em 0 0">A supplement with a drug, with a fever, with a different meal: each case is simulated on its own. Any person, any meal, any combination.</p></div>
+
+<div class="fig"><h4>Figure 5: What the simulator reads, and what it chooses</h4>
+<div class="io">
+<div class="in2">
+<div><b>Food and alcohol</b>Indian, Japanese, Mexican, Russian and US dishes, beer and wine. Bland, spicy or fatty. Timing around the meal.</div>
+<div><b>Pharma medicines</b>PPIs, metformin, statins, blood pressure, thyroid. Dose and frequency. Interactions flagged.</div>
+<div><b>The patient</b>Reflux, bloating, constipation. Stomach acid level. Own past and feedback.</div>
+<div><b>Supplements</b>The candidates: 101+ compounds, dose and number of pills.</div>
+<div><b>The gastrotract reference</b>Probe values from healthy volunteers set the pH at each gate.</div>
+</div>
+<div class="ar">›</div>
+<div class="sim"><b>Simulator</b>Stomach › Duodenum<br>Small intestine › Colon<br>Markers at each gate<br><i>Runs locally</i></div>
+<div class="ar">›</div>
+<div class="out2"><b>Supplements: the actuators</b>The next combination, chosen from the 101+ compounds. A doctor signs it.</div>
+</div>
+<div class="lp" style="margin-top:.8em">Everything is read. Only supplements are chosen. The model never changes a pharma medicine. Any change is the patient’s own decision, read from the blood report.</div></div>
+<div class="fig"><h4>Figure 6: One 20-day cycle</h4>
+<div class="lane l5 b">
+<div><b>1 Feedback</b><small>A care team member speaks with the patient. Our own language analysis reads it with the last prescription.</small></div>
+<div><b>2 Simulator</b><small>Predicts the next supplement combination from the patient’s state and the record.</small></div>
+<div><b>3 Doctor</b><small>Verifies and signs the supplements.</small></div>
+<div><b>4 Real life</b><small>20 days, no diet restrictions. Food and travel carry on. Medicines carry on, and the patient decides any change from the blood report.</small></div>
+<div><b>5 Response</b><small>Read against the day-one target, hit or miss.</small></div>
+</div>
+<div class="chips"><span>Stomach</span>›<span>Duodenum</span>›<span>Small intestine</span>›<span>Colon</span><em style="font-size:.76rem;color:var(--mut)">the four gates the simulator runs</em></div>
+<div class="lp">↺ Back to 1, about every 20 days. Every cycle joins the history of all patients.</div>
+<div class="hs"><div><b>Prescription 1</b>The history of all patients</div><div><b>Every prescription after</b>That history plus this patient’s own past</div></div></div>
+
+<h2>III. The Gap</h2>
+<p class="lead">Chemistry alone is not the real gastrotract. We closed the difference with real patients (Figure 7), in a space no trial can walk (Figure 8). Care sees 25 days a year and life is the other 340 (Figure 9). Other tools model one slice each (Figure 10), and a trial freezes the mix while life moves (Figure 11).</p>
+<div class="fig"><h4>Figure 7: How the gap between chemistry and the real gastrotract is closed</h4>
+<div class="lane l3 src">
+<div><b>1 · Chemistry</b><small>Gastrotract chemistry built gate by gate from first principles</small></div>
+<div><b>2 · Academic values</b><small>Realistic probe values from decades of published data</small></div>
+<div class="hi"><b>3 · The real world</b><small>Prescription plus feedback, 3.5+ years, our team, B2C patients</small></div>
+</div>
+<div class="dn">↓</div>
+<div class="nd"><b>The gap we closed</b><br>Where the real gastrotract differs from chemistry and from academic values</div>
+<div class="dn">↓</div>
+<div class="nd m"><b>The Orcasho model</b><br>Tuned to the real gastrotract, and re-tuned with every patient and every cycle</div></div>
+<div class="tab" style="grid-template-columns:1fr"><h4>Figure 8: The search space</h4>
+<div><b>4 × 10²⁴</b><span>Ways to pick 3 to 27 supplements from 101, before dose, timing, the meal or pharma medicines. The library is already larger.</span></div></div>
+<p class="cap">No trial can walk that space and no static dataset covers it. Only a simulator whose rules are physical chemistry, calibrated by a loop that keeps meeting patients, can search it.</p>
+<div class="fig"><h4>Figure 9: A year of a patient’s life</h4>
+<div class="bar"><b style="flex:0 0 7%">25</b><s class="cyc"></s></div>
+<div class="ends"><span>Days care can see</span><span>340 days of real life. Each orange block is one Relay cycle</span></div></div>
+<div class="fig"><h4>Figure 10: Five conditions of real life, scored</h4>
+<div class="tw"><table class="gv">
+<tr><th></th><th>PK and PBPK</th><th>Capsule twin</th><th>Microbiome test</th><th class="r">Relay</th></tr>
+<tr><td>Food changes daily</td><td><i class="o h"></i></td><td><i class="o h"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>A combination of 10 to 27 supplements</td><td><i class="o"></i></td><td><i class="o h"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Nothing inside the gastrotract at home</td><td><i class="o f"></i></td><td><i class="o"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Decision repeats for 9 to 24 months</td><td><i class="o"></i></td><td><i class="o h"></i></td><td><i class="o"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Judged against own baseline</td><td><i class="o"></i></td><td><i class="o f"></i></td><td><i class="o h"></i></td><td><i class="o f"></i></td></tr>
+<tr><td>Pharma medicines taken too</td><td><i class="o h"></i></td><td><i class="o"></i></td><td><i class="o"></i></td><td><i class="o f"></i></td></tr>
+</table></div>
+<p class="k" style="margin-top:.6em"><i class="o f" style="width:11px;height:11px;margin:0 4px 0 0"></i>Built <i class="o h" style="width:11px;height:11px;margin:0 4px 0 12px"></i>Partly <i class="o" style="width:11px;height:11px;margin:0 4px 0 12px"></i>Not built</p></div>
+<p class="cap">In our December 2026 review of PK and PBPK, capsule twin and microbiome approaches, we found none that models a multi-supplement prescription along the whole gastrotract, tests it against meals and closes the loop with patient reports.</p>
+<div class="fig"><h4>Figure 11: Life keeps changing. A trial freezes the mix.</h4>
+<div class="tl"><em>Real life</em><div class="r"><span>Reflux</span><span>Food changes</span><span>New medicine</span><span>Fever, travel</span><span>Something new</span></div></div>
+<div class="tl"><em>Controlled trial</em><div class="r"><span class="g">Supplement mix ABC, held fixed</span></div></div>
+<div class="tl"><em>Orcasho</em><div class="r"><span class="a1">ABC</span><span class="a2">ABD</span><span class="a3">BDE</span><span class="a1">CDE</span><span class="a2">Next</span></div></div>
+<p class="k" style="margin:.5em 0 0">Day 0, 20, 40, 60, then onward.</p></div>
+<p class="cap">94.3% of real patients take other medicines, and many trials exclude them (Tan et al., Lancet Healthy Longevity, 2022). Regulators now accept changes planned in advance (FDA 2019 and 2024, ICH draft 2025).</p>
+
+<h2>IV. The Proof: Two Patients</h2>
+<p class="lead">Two of our 300 patients, picked at random, taken as examples (Figure 12). Neither was put on a diet: Patient 1’s food barely moved, Patient 2’s changed completely with a move to the UK, and the result held. Before the prescription the plate decided the result. After it, every meal gave nearly the same one (Figure 13), and the stomach resilience rose (Figure 14).</p>
+<div class="fig"><h4>Figure 12: The two patients</h4>
+<div class="pair">
+<div class="tab pt"><h4>Patient 1 · India</h4>
+<div><b>1.4 → 9.5</b><span>Stomach resilience over 385 days</span></div>
+<div><b>20 → 10 mg</b><span>PPI, cut by the patient, step by step</span></div>
+<div><b>21%</b><span>Of meals eaten out</span></div>
+<div><b>1.000</b><span>Dose held through a week of dengue</span></div>
+<p class="cx">Arrived with a failed eradication kit, 13 years of daily antacid and severe constipation. The diet barely moved. Antacid is now once or twice in 20 days.</p></div>
+<div class="tab pt"><h4>Patient 2 · Malaysia to the UK</h4>
+<div><b>1.2 → 8.6</b><span>Stomach resilience over 263 days</span></div>
+<div><b>4 → 0</b><span>Daily acid symptoms</span></div>
+<div><b>26%</b><span>Of meals eaten out</span></div>
+<div><b>0.981</b><span>Dose held through three days of diarrhoea</span></div>
+<p class="cx">Arrived with severe reflux, very high acid and 4 months of PPIs and antacids. She stopped them herself on day 1. Her food changed completely in the move (Indian home-style 69% to 53%, 18% Western added) and the resilience kept rising.</p></div>
+</div></div>
+<div class="fig"><h4>Figure 13: Every meal, one result</h4>
+<p class="k"><i style="background:var(--food)"></i>Food alone<i style="background:var(--rx)"></i>With the prescription. Score for how settled the gastrotract is, 0 to 1.</p>
+<div class="pair"><div><h5>Patient 1</h5><svg id="m1" viewBox="0 0 360 265" role="img" aria-label="Patient 1 gastrotract score by meal. Food alone: spicy 0.355, fatty 0.236, feast 0.170, restaurant 0.203. With prescription: 0.239, 0.228, 0.228, 0.231."></svg></div>
+<div><h5>Patient 2</h5><svg id="m2" viewBox="0 0 360 265" role="img" aria-label="Patient 2 gastrotract score by meal. Food alone: spicy 0.301, fatty 0.106, feast 0.120, restaurant 0.183. With prescription: 0.206, 0.196, 0.186, 0.198."></svg></div></div></div>
+<p class="cap">Food alone ranged 0.10 to 0.44 (Patient 1) and 0.03 to 0.42 (Patient 2). With the prescription: 0.22 to 0.24 and 0.19 to 0.22. Restaurant against home meals: 0.231 and 0.233, 0.198 and 0.208. 2,837 and 1,821 engine runs.</p>
+<div class="fig"><h4>Figure 14: The stomach resilience rose, and the acid symptoms and acid medicine came down</h4>
+<h5>Patient 1</h5><svg id="ppi" viewBox="0 0 700 330" role="img" aria-label="Patient 1 stomach resilience rising from 1.4 to 9.5 over 385 days, with antacid and PPI reductions marked"></svg>
+<h5>Patient 2</h5><svg id="vrx" viewBox="0 0 700 330" role="img" aria-label="Patient 2 stomach resilience rising from 1.2 to 8.6 over 263 days, with acid symptoms going from four to none"></svg></div>
+<div class="tab"><h4>Figure 15: The numbers that hold across both patients</h4>
+<div><b>18x</b><span>Stomach resilience with the supplements against the meal alone (9.52 against 0.54, 8.54 against 0.48)</span></div>
+<div><b>≤ 0.01</b><span>Gap between restaurant and home meals</span></div>
+</div>
+<div class="fig"><h4>Figure 16: Repeat orders, 91 for every 100 new patients</h4>
+<div class="rp"><div class="dots" id="dots"></div>
+<div class="rt">
+<div><b>0.91</b><span>Repeat orders per new patient</span></div>
+<div><b>267 of 293</b><span>Repeat orders on first orders, since January 2023</span></div>
+<div><b>38%</b><span>Of patients (112 of 293) ordered again at least once</span></div>
+<div><b>48%</b><span>Of all 560 orders are repeat orders</span></div>
+</div></div>
+<p class="k" style="margin:.7em 0 0">Each filled square is one repeat order for every 100 first orders.</p></div>
+<p class="cap">Every patient is counted, including those who miss their target.</p>
+
+<h2>V. The Moat</h2>
+<p class="lead">Frontier labs are building intelligence that learns by doing. So are we, in the real world (Figure 17).</p>
+<p>Leopold Aschenbrenner’s <i>Situational Awareness</i> (June 2024) argues that frontier models are hitting a data wall, so labs move to self-play, reinforcement learning and simulated worlds, and guard their weights above all. We are building the same kind of intelligence, for one domain. Where they simulate, we have patients. It holds whatever else the patient takes (cholesterol, blood pressure or thyroid medicines), whatever the meal, whatever the country.</p>
+<div class="fig"><h4>Figure 17: The same recipe, in the real world</h4>
+<div class="mp">
+<div class="h"></div><div class="h">A frontier lab</div><div class="h">Relay, our own intelligence</div>
+<div class="l">The wall</div><div>Internet text runs out</div><div class="r">Our data was never online</div>
+<div class="l">Learning</div><div>Self-play and RL: try, fail, feedback</div><div class="r">20-day loop: supplements, reply, next supplements</div>
+<div class="l">The world</div><div>Simulated environments</div><div class="r">A real patient with real food and medicines</div>
+<div class="l">The twin</div><div>Simulation for physical science</div><div class="r">Four-gate simulator, tuned on real patients</div>
+<div class="l">Weights</div><div>Guarded by the lab</div><div class="r">Set by us, run locally</div>
+</div>
+<p class="k" style="margin:.5em 0 0">Left column: ideas from Aschenbrenner, <i>Situational Awareness</i>, 2024 (data wall, learning by doing, weights).</p></div>
+<div class="fig"><h4>Figure 18: Real patients, living in the real world</h4>
+<div class="mp">
+<div class="h"></div><div class="h">Physical AI and hospital records</div><div class="h">Relay</div>
+<div class="l">The source</div><div>Sensors and machines, or records kept to a standard</div><div class="r">A real patient living in the real world</div>
+<div class="l">The protocol</div><div>Standard protocols and standard medications</div><div class="r">No standard. We adapt to the real world and its real changes</div>
+<div class="l">Over time</div><div>Records with gaps</div><div class="r">9 to 24 months of the same people, across hundreds of patients, a reply every 20 days</div>
+<div class="l">The limit</div><div>You cannot put a sensor into a patient</div><div class="r">Nobody can buy the record</div>
+</div>
+<p class="k" style="margin:.5em 0 0">Others plug frontier models into sensors and machines to pull in physical-world data. Hospital records are built to a standard, so they follow the standard. Ours follows the patient.</p></div>
+<p>The combination space is new. Nobody else treats supplements as one combination against the meal and the patient’s pharma medicines, and nobody holds the record of changing one item and waiting twenty days.</p>
+<div class="fig"><h4>Figure 19: Where the line is</h4>
+<div class="loc">
+<div class="in"><h5>Local, always</h5><span>Every decision</span><span>The simulator</span><span>The feedback record</span></div>
+<div class="x">✕</div>
+<div class="out"><h5>Cloud AI, workflow only</h5><span>Reminders</span><span>Support triage</span><span>Scheduling</span></div>
+</div></div>
+<p class="cap">Cloud AI never touches the decision. What stays undisclosed is listed in Figure 21.</p>
+<div class="fig"><h4>Figure 20: Time is the moat</h4>
+<div class="mo"><em>Copy the infrastructure</em><div><u class="s">Intake, dashboard, go-to-market</u></div></div>
+<div class="mo"><em>Build the record</em><div><u class="l">3.5+ years of 20-day cycles · about 300 patients · 1,510+ Prescription to Feedback loops</u></div></div>
+<p class="k" style="margin:.4em 0 0">Capital buys the first bar. Only time buys the second, because biology does not run faster with more money.</p></div>
+<div class="fig"><h4>Figure 21: How to read the terms</h4>
+<div class="vs">
+<div><h5>Standard terms, used as in any textbook</h5><span>pH</span><span>Absorption</span><span>Acid level</span><span>Probe values</span></div>
+<div class="b"><h5>Orcasho terms, named here and not defined</h5><span>The scores and units we report (stomach resilience, settled score, dose held)</span><span>Markers</span><span>Internal encodings and mappings</span><span>Thresholds, scoring, parameters and weights</span><span>Selection rules</span><span>The language analysis and its method</span></div>
+</div>
+<div class="lp" style="margin-top:.8em">&copy; Orcasho 2026. Relay, its simulator and its methods are proprietary and protected. This paper reports structure and results, not implementation. No licence to use or reproduce any method is given or implied.</div></div>
+<p class="fine" style="margin-top:2em">Relay | December 2026 | Protocol details withheld</p>
+</article>
+
+
+<script>
+const NS="http://www.w3.org/2000/svg",FF='Palatino Linotype,Palatino,EB Garamond,Georgia,serif';
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function T(p,x,y,s,o={}){return el(p,'text',{x,y,'font-size':o.size||13,'text-anchor':o.a||'middle',fill:o.c||'var(--ink)','font-weight':o.w||400,'font-family':FF},s)}
+document.querySelectorAll('.cyc').forEach(c=>{for(let i=0;i<17;i++)c.appendChild(document.createElement('u'))});
+function meals(id,rows){
+ const s=document.getElementById(id),base=225,sc=180/0.4;
+ el(s,'line',{x1:30,x2:352,y1:base,y2:base,stroke:'var(--rule)'});
+ [.1,.2,.3,.4].forEach(v=>{const y=base-v*sc;el(s,'line',{x1:30,x2:352,y1:y,y2:y,stroke:'var(--rule)','stroke-dasharray':'3 4'});T(s,24,y+4,v.toFixed(1),{a:'end',size:12,c:'var(--mut)'})});
+ rows.forEach((m,i)=>{const cx=76+i*84;
+  [[m[1],'var(--food)',-17],[m[2],'var(--rx)',17]].forEach(b=>{const h=b[0]*sc;el(s,'rect',{x:cx+b[2]-15,y:base-h,width:30,height:h,fill:b[1]});T(s,cx+b[2],base-h-6,b[0].toFixed(2),{size:12.5,w:600})});
+  T(s,cx,base+22,m[0],{size:13.5})});
+}
+meals('m1',[['Spicy',.355,.239],['Fatty',.236,.228],['Feast',.170,.228],['Restaurant',.203,.231]]);
+meals('m2',[['Spicy',.301,.206],['Fatty',.106,.196],['Feast',.120,.186],['Restaurant',.183,.198]]);
+
+function area(s,days,buf,X,Y,end,lab){
+ el(s,'line',{x1:50,x2:670,y1:150,y2:150,stroke:'var(--rule)'});
+ [0,5,10].forEach(v=>{el(s,'line',{x1:50,x2:670,y1:Y(v),y2:Y(v),stroke:'var(--rule)','stroke-dasharray':'3 4'});T(s,42,Y(v)+4,v,{a:'end',size:12,c:'var(--mut)'})});
+ let d='M'+X(days[0])+' '+Y(buf[0]);for(let i=1;i<days.length;i++)d+=' L'+X(days[i])+' '+Y(buf[i]);
+ el(s,'path',{d:d+' L'+X(end)+' 150 L'+X(0)+' 150 Z',fill:'var(--rx)',opacity:.14});
+ el(s,'path',{d:d,fill:'none',stroke:'var(--rx)','stroke-width':3.5,'stroke-linejoin':'round'});
+ T(s,58,22,lab,{a:'start',size:13,c:'var(--rx)',w:600});
+}
+function events(s,X,ev){ev.forEach(e=>{const x=X(e[0]);
+ el(s,'line',{x1:x,x2:x,y1:150,y2:e[3]-16,stroke:'var(--food)','stroke-width':1.5});el(s,'circle',{cx:x,cy:150,r:5,fill:'var(--food)'});
+ const a=e[4]||'start',o=a=='start'?-4:0;T(s,x+o,e[3]-2,e[1],{a,size:13.5,w:600,c:'var(--food)'});if(e[2])T(s,x+o,e[3]+15,e[2],{a,size:12.5,c:'var(--mut)'})})}
+(function(){
+ const s=document.getElementById('ppi'),X=d=>50+d/385*620,Y=v=>150-v/10*120;
+ const days=[0,7,28,80,110,133,162,184,205,227,247,248,273,299,322,343,363,385],buf=[1.35,3.99,4.61,3.94,4.00,4.64,5.73,6.45,6.41,6.41,6.61,6.55,6.55,6.74,6.98,8.18,9.52,9.53];
+ area(s,days,buf,X,Y,385,'Stomach resilience (higher = steadier)');
+ T(s,X(0)+4,Y(1.35)-10,'1.4',{a:'start',size:14,w:600,c:'var(--rx)'});T(s,X(385),Y(9.53)-10,'9.5',{a:'end',size:14,w:600,c:'var(--rx)'});
+ events(s,X,[[27,'Antacid every morning','for 13 years',210],[131,'Antacid 1 to 2 times','in 20 days',210],[183,'PPI 20 mg','almost daily',262,'middle'],[204,'PPI cut to 10 mg','',296],[268,'5 mg trial, nausea,','back to 10 mg, settled',230,'middle']]);
+ ['Oct 2025','Feb 2026','Jun 2026','Oct 2026'].forEach((m,i)=>T(s,X([0,113,226,350][i]),168,m,{size:12,c:'var(--mut)'}));
+})();
+(function(){
+ const s=document.getElementById('vrx'),X=d=>50+d/263*620,Y=v=>150-v/10*120;
+ const days=[0,6,28,55,81,106,121,142,168,191,212,236,263],buf=[1.22,2.49,4.80,3.48,3.49,5.13,5.15,6.48,7.12,7.81,8.48,8.60,8.60];
+ const dd=[0],bb=[buf[0]];for(let i=1;i<days.length;i++){dd.push(days[i],days[i]);bb.push(buf[i-1],buf[i])}
+ area(s,dd,bb,X,Y,263,'Stomach resilience (higher = steadier)');
+ T(s,X(0)+4,Y(1.22)-10,'1.2',{a:'start',size:14,w:600,c:'var(--rx)'});T(s,X(263),Y(8.6)-10,'8.6',{a:'end',size:14,w:600,c:'var(--rx)'});
+ T(s,670,14,'Off PPIs and antacids from day 1',{a:'end',size:12.5,c:'var(--mut)'});
+ events(s,X,[[0,'All 4 acid symptoms','present at first call',295],[27,'Burning and tongue','swelling gone',255],[55,'Acidity down to 1 to 2','times in 20 days',215],[141,'No acid symptoms','from 14 Aug on',255],[190,'Moved to the UK,','food changed',215]]);
+ [['Apr',6],['Jun',67],['Aug',128],['Oct',189],['Dec',250]].forEach(m=>T(s,X(m[1]),168,m[0],{size:12,c:'var(--mut)'}));
+})();
+(function(){const d=document.getElementById('dots');if(!d)return;for(let i=0;i<100;i++){const e=document.createElement('i');if(i<91)e.className='on';d.appendChild(e)}})();
+</script>
+<script>
+(function(){
+var d=document;
+function stop(e){e.preventDefault();e.stopPropagation();return false}
+d.addEventListener('contextmenu',stop,true);
+['copy','cut','dragstart','selectstart'].forEach(function(t){d.addEventListener(t,stop,true)});
+d.addEventListener('keydown',function(e){
+ var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+ if(m&&['p','s','u'].indexOf(k)>-1||k==='f12'||(m&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)||k==='printscreen'){stop(e)}
+},true);
+window.addEventListener('beforeprint',function(){d.body.classList.add('nop')});
+window.addEventListener('afterprint',function(){d.body.classList.remove('nop')});
+window.print=function(){};
+})();
+</script>
+</body>
+</html>
