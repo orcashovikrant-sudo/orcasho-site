@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drill Down | Orcasho</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=2"> 
+<style>
+:root{--bg:#f3f3ed;--ink:#1d1d1b;--mute:#6a6a64;--line:#d2d2c6;--blue:#1f4fb0;--amber:#b8690f;--panel:#e9ece5;--card:#fbfbf7;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#16171a;--ink:#ecebe4;--mute:#a3a39a;--line:#34352f;--blue:#7fa2f0;--amber:#e0954a;--panel:#202226;--card:#1c1e21;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:860px;margin:0 auto;padding:0 22px 64px}
+a{color:var(--blue)}
+header{padding:64px 0 28px;border-bottom:1px solid var(--line)}
+.brand{font-style:italic;color:var(--mute)}
+h1{font-size:clamp(44px,9vw,84px);letter-spacing:.14em;margin:6px 0 2px;font-weight:700;line-height:1}
+.sub{font-size:clamp(20px,3.4vw,28px);margin:0 0 18px}
+.lede{max-width:64ch;margin:0 0 10px}
+.meta{color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:26px 0 0}
+.stats b{display:block;font-size:30px;color:var(--blue);line-height:1.1}
+.stats span{font-size:14px;color:var(--mute)}
+h2{font-size:26px;margin:56px 0 10px}
+p{max-width:68ch}
+figure{margin:24px 0;background:var(--panel);padding:20px 22px 16px;border-radius:2px}
+figcaption{font-weight:700;font-size:16px;margin:0 0 14px}
+.note{font-size:14.5px;color:var(--mute);margin:12px 0 0;max-width:none}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.flow div.c{background:var(--card);border:1px solid var(--line);padding:12px 14px;font-size:15.5px}
+.flow .c b{display:block;margin-bottom:4px}
+.flow .a{align-self:center;color:var(--mute);font-size:24px}
+.flow .new{border-color:var(--blue);border-width:2px}
+@media(max-width:680px){.flow{grid-template-columns:1fr}.flow .a{transform:rotate(90deg);text-align:center}}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:700}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);padding:14px 16px;font-size:15.5px}
+.box b.big{display:block;font-size:26px;color:var(--blue)}
+.box.amber b.big{color:var(--amber)}
+.bars .r{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr auto;gap:12px;align-items:center;padding:7px 0;font-size:15.5px}
+.bars .t{height:14px;background:var(--line)}
+.bars .t i{display:block;height:100%;background:var(--blue)}
+.bars .amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars .tot{border-top:2px solid var(--ink);font-weight:700;margin-top:6px;padding-top:10px}
+@media(max-width:680px){.bars .r{grid-template-columns:1fr auto}.bars .t{grid-column:1/3;order:3}}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:13px "Palatino Linotype",Palatino,Georgia,serif}
+svg .m{fill:var(--mute)}
+.line{stroke:var(--mute);stroke-width:2}
+.dotb{fill:var(--blue)}
+.tk{stroke:var(--amber);stroke-width:3}
+.sq{fill:var(--amber)}
+.tag{color:var(--amber);font-weight:700}
+.hit{color:var(--blue);font-weight:700}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+header{text-align:center}h1{font-size:clamp(38px,9vw,84px)}.lede,.sub{margin-inline:auto}
+h2{text-align:center;margin-top:72px}p{margin-inline:auto}.note{margin-top:14px}
+.box b{display:block;margin-bottom:4px}.box b.big{margin:0}
+.stats b{font-size:38px}
+.path{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:28px 0 0;font-size:15px}
+.path span{border:2px solid var(--amber);padding:6px 12px;background:var(--card)}
+.path span.o{border-color:var(--blue);background:var(--blue);color:var(--bg)}
+.row{display:grid;grid-template-columns:150px 1fr auto 1fr;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.num{font-size:34px;line-height:1.1;color:var(--blue);text-align:center}.num small{display:block;font-size:13px;color:var(--mute)}
+.q{border:2px dashed var(--blue);padding:10px 12px}
+.dots{display:grid;grid-template-columns:repeat(5,22px);gap:8px;margin:10px 0}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--blue)}.est i{background:var(--ink)}
+.tl{position:relative;height:150px;margin:0 14px;font-size:13px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:72px;height:2px;background:var(--mute)}
+.tl>*{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sqm{top:24px;width:10px;height:10px;background:var(--ink)}
+.dr{top:61px;width:24px;height:24px;border-radius:50%;background:var(--blue)}
+.tick{top:90px;width:3px;height:18px;background:var(--amber)}.mo{top:122px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;font-size:14px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chips span{background:var(--card);border:1px solid var(--line);padding:6px 12px;font-size:15px}
+.chips em{font-style:normal;font-weight:700;color:var(--blue);margin-left:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:13px;line-height:1.35;text-align:center}
+.cal div{background:var(--card);border-top:4px solid var(--ink);padding:8px 4px}.cal div.d{border-color:var(--blue)}
+.cal b{display:block;font-size:22px}
+@media(max-width:680px){.row{grid-template-columns:1fr;text-align:center}.row>.a{transform:rotate(90deg)}.cal{grid-template-columns:1fr 1fr}.bars .tot .amt{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">Orcasho</div>
+<h1>DRILL DOWN</h1>
+<p class="sub">From the gut to the blood</p>
+<p class="lede">Does the change we see upstream show up in stool and blood? We ask 16VC (Founder Grants 2027) for $10,000, spent entirely on tests.</p>
+<p class="meta">January 2027 | Vikrant Mahesh Babu, Orcasho | <a href="https://orcasho.com/paper">The Relay paper</a></p>
+<div class="path"><span>Stomach</span>›<span>Duodenum</span>›<span>Small intestine</span>›<span>Colon</span>›<span class="o">Stool + blood</span></div>
+<div class="stats">
+<div><b>$10,000</b><span>The ask, all of it on tests</span></div>
+<div><b>20</b><span>Patients followed</span></div>
+<div><b>6 months</b><span>Baseline to final draw</span></div>
+<div><b>120</b><span>Lab results (60 stool, 60 blood)</span></div>
+<div><b>Monthly</b><span>Written update to 16VC</span></div>
+</div>
+</header>
+<h2>I. The question</h2><p>About 300 patients, across 1,510+ feedback loops, report that reflux, burning, bloating and constipation are better or stable, and most are cutting down on acid medicine. Those are strong results upstream. Now we get to show the other half: what happens downstream.</p>
+<figure><figcaption>Figure 1: What we see today, and what this study adds</figcaption><div class="flow">
+<div class="c"><b>Upstream, what we control</b>Four gates: stomach, duodenum, small intestine, colon. A new supplement combination every 20 days.</div>
+<div class="a">›</div>
+<div class="c"><b>What we record today</b>Symptoms, PPI, antacid and laxative use, and blood markers when a patient shares them.</div>
+<div class="a">›</div>
+<div class="c new"><b>What Drill Down adds</b>Shotgun stool microbiome and a fixed blood panel, drawn at the same three points for every patient.</div>
+</div>
+</figure>
+<h2>II. What is known, and what is not</h2><figure><figcaption>Figure 2: From the evidence to the gap</figcaption><div class="row"><div class="num">1,815<small>people, 3 cohorts</small></div><div>PPI use: lower diversity, 20% of taxa changed, more oral <i>Rothia</i> in stool (Imhann, Gut, 2016).</div><div class="a">›</div><div class="q">Do they move back when patients cut acid medicine, and how fast?</div></div><div class="row"><div class="num">9<small>healthy volunteers</small></div><div>Diversity lost on a PPI came back in some, not all, within a month (Seto, Microbiome, 2014).</div><div class="a">›</div><div class="q">What happens after 6 to 15 years on these medicines, living normally?</div></div><div class="row"><div class="num">Fixed<small>usual trial design</small></div><div>Protocol fixed, patient restricted.</div><div class="a">›</div><div class="q">Protocol changes every 20 days, nothing restricted.</div></div><p class="note">In our search we found no study tracking stool and blood at fixed intervals on an adaptive, doctor-signed supplement protocol with no diet restriction. We will say so if corrected.</p></figure>
+<h2>III. The study</h2><figure><figcaption>Figure 3: Two groups, one protocol</figcaption><div class="grid2"><div class="box"><b>10 new patients</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>Baseline before prescription 1. Target: on a PPI or antacid at intake.</div><div class="box"><b>10 established patients</b><div class="dots est"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>12+ months with us. Our reference for a settled gut.</div></div><p class="note">Care stays the same apart from the tests. Everyone enrolled is counted, including dropouts and missed targets.</p></figure>
+<figure><figcaption>Figure 4: Six months, three draws, nine cycles</figcaption><div class="tl" role="img" aria-label="Six month timeline: draws at months 0, 3 and 6, updates monthly from month 0, nine 20-day cycles"><i class="sqm" style="left:0.00%"></i><span class="mo" style="left:0.00%">0</span><i class="sqm" style="left:16.67%"></i><span class="mo" style="left:16.67%">1</span><i class="sqm" style="left:33.33%"></i><span class="mo" style="left:33.33%">2</span><i class="sqm" style="left:50.00%"></i><span class="mo" style="left:50.00%">3</span><i class="sqm" style="left:66.67%"></i><span class="mo" style="left:66.67%">4</span><i class="sqm" style="left:83.33%"></i><span class="mo" style="left:83.33%">5</span><i class="sqm" style="left:100.00%"></i><span class="mo" style="left:100.00%">6</span><i class="tick" style="left:0.00%"></i><i class="tick" style="left:11.11%"></i><i class="tick" style="left:22.22%"></i><i class="tick" style="left:33.33%"></i><i class="tick" style="left:44.44%"></i><i class="tick" style="left:55.56%"></i><i class="tick" style="left:66.67%"></i><i class="tick" style="left:77.78%"></i><i class="tick" style="left:88.89%"></i><i class="dr" style="left:0.00%"></i><i class="dr" style="left:50.00%"></i><i class="dr" style="left:100.00%"></i></div><div class="key"><span><i style="background:var(--blue);border-radius:50%"></i>Stool + blood draw</span><span><i></i>Update to 16VC</span><span><i style="background:var(--amber);width:4px"></i>20-day cycle</span></div><p class="note">Month 0 is planned for February 2027 if funded. Sequencing takes 2 to 3 weeks.</p></figure>
+<figure><figcaption>Figure 5: What we measure, fixed in advance</figcaption><b>Stool, shotgun sequencing</b><div class="chips"><span>Shannon diversity<em>↑</em></span><span><i>Rothia</i><em>↓</em></span><span>Streptococcaceae<em>↓</em></span><span>Bifidobacteriaceae<em>↑</em></span></div><b>Blood panel</b><div class="chips"><span>Ferritin<em></em></span><span>B12<em></em></span><span>Magnesium<em></em></span><span>HbA1c<em></em></span><span>Lipids<em></em></span><span>TSH<em></em></span><span>hs-CRP<em></em></span></div><b>Every 20 days</b><div class="chips"><span>PPI, antacid, laxative use<em></em></span><span>Symptom scores<em></em></span></div><p class="note">Out-of-range blood markers should move toward range; others should hold. Bigger drops in acid medicine should line up with bigger gut shifts. Our physician signs off the panel before enrolment. We log antibiotics, outside probiotics, illness and travel, and report with and without affected samples.</p></figure>
+<h2>IV. How we will call it</h2><div class="grid2"><div class="box"><b class="hit">✓ What counts as a hit</b>A pre-set marker moves the expected way by month 6. We report the share of patients who hit, for every marker.</div><div class="box"><b class="tag">✕ What we will not claim</b>Cause. This is a single-arm, real-world study of 20. It shows whether the signal is there, its size and consistency, to design a controlled comparison.</div></div>
+<p>Informed consent, de-identified data, and ethics committee review before the first draw. We tell 16VC about any changes it asks for.</p>
+<h2>V. Where the $10,000 goes</h2><p>Tests, samples and checks only. No salaries, marketing or overhead.</p><figure><figcaption>Figure 6: The budget</figcaption><div class="bars">
+<div class="r"><span>Shotgun stool sequencing, 60 samples</span><div class="t"><i style="width:63%"></i></div><span class="amt">₹6,00,000 | $6,320</span></div>
+<div class="r"><span>Blood panels, 60 draws</span><div class="t"><i style="width:16%"></i></div><span class="amt">₹1,50,000 | $1,580</span></div>
+<div class="r"><span>Replacement samples and dropouts</span><div class="t"><i style="width:7%"></i></div><span class="amt">₹70,000 | $730</span></div>
+<div class="r"><span>Independent statistical review</span><div class="t"><i style="width:6%"></i></div><span class="amt">₹60,000 | $630</span></div>
+<div class="r"><span>Ethics review and registration</span><div class="t"><i style="width:4%"></i></div><span class="amt">₹40,000 | $420</span></div>
+<div class="r"><span>Collection kits, cold chain, courier</span><div class="t"><i style="width:3%"></i></div><span class="amt">₹30,000 | $320</span></div>
+<div class="r tot"><span>Total</span><span class="amt">₹9,50,000 | $10,000</span></div>
+</div>
+<p class="note">Planning basis: ₹95 to the dollar, and ₹10,000 per shotgun sample. Indian listings for shotgun gut microbiome tests run from about ₹6,900 to ₹15,000 (DNA Labs India, BugSpeaks, MapmyBiome, FM Diagnostics, Yaazh), and we will seek a bulk quote. The blood panel price is our estimate at ₹2,500 per draw and will be confirmed by quotation before enrolment. Savings go to more patients, not to anything else.</p></figure>
+<h2>VI. What you will see, and when</h2><figure><figcaption>Figure 7: Month by month</figcaption><div class="cal"><div class="d"><b>0</b>Protocol, enrolment, baseline draws</div><div class=""><b>1</b>Baseline results</div><div class=""><b>2</b>Acid medicine and symptoms</div><div class="d"><b>3</b>Second draw, dropouts</div><div class=""><b>4</b>Month 3 vs baseline</div><div class=""><b>5</b>Cycle data, plan changes</div><div class="d"><b>6</b>Final draw</div></div><p class="note">Final report about four weeks after the last results, with de-identified tables. Updates arrive on a fixed day, good news or not.</p></figure>
+<h2>VII. Why this grant matters to us</h2><p>Patient revenue has funded us since 2022, plus one small early round from a family friend. We are raising a $2M seed to take Relay into US clinics, and our results are strong. This study looks at the part we are not seeing yet, the downstream effects, and gives us the chance to prove them.</p><figure><figcaption>Figure 8: The grant next to our year</figcaption><div class="bars"><div class="r"><span>Our yearly revenue</span><div class="t"><i style="width:100%;background:var(--ink)"></i></div><span class="amt">about $10,000</span></div><div class="r"><span>This grant, one question</span><div class="t"><i style="width:100%"></i></div><span class="amt">$10,000</span></div></div></figure>
+<figure><figcaption>Figure 9: How one study feeds the loop</figcaption><div class="flow">
+<div class="c"><b>The loop today</b>Supplements, reply, next supplements. About 300 patients, 1,510+ loops, 3.5 years.</div>
+<div class="a">›</div>
+<div class="c new"><b>Drill Down</b>A second, independent read on the same patients: stool and blood at baseline, month 3 and month 6.</div>
+<div class="a">›</div>
+<div class="c"><b>A stronger record</b>Prescriptions, replies and lab results tied together. Each cycle then checks the simulator against biology, not only against what the patient says.</div>
+</div>
+<p class="note">Frontier AI learns from text. Relay learns from patients, 20 days at a time. Drill Down adds what happened in the body.</p></figure>
+<h2>VIII. Whatever the result, you get the answer</h2><div class="grid2"><div class="box"><b class="hit">If the signal is there</b>First downstream evidence, a sharper US pilot case, and a controlled study design.</div><div class="box"><b class="tag">If it is weaker</b>We publish that too, and fix those layers before spending seed capital.</div></div><p>We are a team of three. Thank you for reading.</p>
+<footer>
+Vikrant Mahesh Babu, CEO, Orcasho. <a href="mailto:vikrant@orcasho.com">vikrant@orcasho.com</a> | <a href="https://orcasho.com/paper">orcasho.com/paper</a><br>
+© Orcasho 2027. Relay, its simulator and its methods are proprietary. This page reports the study design, not implementation. Protocol details withheld.
+</footer>
+</main>
+</body>
+</html>
